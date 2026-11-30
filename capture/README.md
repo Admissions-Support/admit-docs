@@ -1,7 +1,7 @@
 # Screenshots and clips
 
 Every image and clip in the Knowledge Base is declared in `capture/shots/`, one file per section
-(`parents.mjs`, `staff.mjs`, `partner-providers.mjs`, `reference.mjs`), each exporting `SHOTS`.
+(`parents.mjs`, `staff-applications.mjs`, `staff-setup.mjs`, `partner-providers.mjs`, `reference.mjs`), each exporting `SHOTS`.
 `npm run capture` takes them all; `npm run capture -- <page or id>` takes some. How the run works,
 and what to do when a shot fails: `UPDATING.md`, step 4.
 

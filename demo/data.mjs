@@ -205,8 +205,12 @@ export const FAMILIES = [
   { key: 'duncan', parent: { firstName: 'Kirsty', lastName: 'Duncan' }, street: '3 Rowan Terrace', postcode: 'KB3 9YZ',
     trustedContact: { firstName: 'Margaret', lastName: 'Duncan', relationship: 'Grandparent' },
     children: [{ key: 'ella', firstName: 'Ella', sex: 'female', born: (Y) => [Y - 3, 10, 7] }] },
-].map((f) => ({
+].map((f, i) => ({
   ...f,
+  // A made-up British National Grid reference for the home, near one point: school scoring
+  // needs one (real parents get it from the address lookup, which can't find Kirkbrae)
+  eastings: 301000 + i * 150,
+  northings: 668000 + i * 120,
   email: `e2e+demo-parent-${f.key}@e2e.admit.app`,
   vaultItem: `Admit demo – parent ${f.key}`,
   children: f.children.map((c) => ({ ...c, lastName: f.parent.lastName })),
@@ -218,6 +222,8 @@ export const DUPLICATE_FAMILY = {
   parent: { firstName: 'Yusuf', lastName: 'Rahman' },
   street: '7 Burnside Crescent',
   postcode: 'KB1 3EF',
+  eastings: 301000,
+  northings: 668000,
   email: 'e2e+demo-parent-rahman2@e2e.admit.app',
   vaultItem: 'Admit demo – parent rahman2',
   children: [{ key: 'zaraAgain', firstName: 'Zara', lastName: 'Rahman', sex: 'female', born: (Y) => [Y - 4, 5, 14] }],

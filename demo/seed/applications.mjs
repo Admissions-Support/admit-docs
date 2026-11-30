@@ -65,7 +65,7 @@ export async function seedApplications({ state, log }) {
 
     await parent.patch(`/applications/${id}`, {
       homeStatus: 'LIVING',
-      address: { lineOne: family.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: family.postcode, uprn: null, eastings: null, northings: null },
+      address: { lineOne: family.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: family.postcode, uprn: null, eastings: family.eastings, northings: family.northings },
     });
 
     if (p.choices) {
@@ -78,6 +78,8 @@ export async function seedApplications({ state, log }) {
         })),
       });
     } else {
+      // The school form asks which stage the child goes into; matching reads it
+      await parent.patch(`/applications/${id}`, { yearStage: p.form === 'primary' ? 'primaryOne' : 'secondaryOne' });
       await parent.patch(`/applications/${id}/school-choices`, {
         choices: p.schools.map((school, i) => ({ schoolId: ids.schools[school], nbPreference: i + 1, type: 'USER_DEFINED' })),
       });
@@ -121,6 +123,9 @@ export async function seedDecisions({ admin, state, log }) {
 
 /** The council runs Primary 1 matching for next year; S1 is left waiting for its own run */
 export async function seedSchoolMatching({ admin, state, log }) {
+  // School choices are scored (distance, catchment) before matching can place them
+  const primary = PLAN.filter((p) => p.form === 'primary').map((p) => state.ids.applications[p.child])
+  await admin.post('/scoring/score', { applicationIds: primary, applicationType: 'primary' })
   await admin.post('/matching', { choiceIndex: 0, schoolYearId: state.ids.years.schoolsNext, type: 'primary' })
   log('Primary 1 matching run for next year')
 }
@@ -154,7 +159,7 @@ export async function seedSuspectedDuplicate({ state, log, organisationId }) {
   ids.applications[f.children[0].key] = id;
   await parent.api.patch(`/applications/${id}`, {
     homeStatus: 'LIVING',
-    address: { lineOne: f.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: f.postcode, uprn: null, eastings: null, northings: null },
+    address: { lineOne: f.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: f.postcode, uprn: null, eastings: f.eastings, northings: f.northings },
   });
   await parent.api.post(`/applications/${id}/choices`, {
     choices: [{ locationId: ids.nurseries.riverside, nbPreference: 1, type: 'USER_DEFINED', sessions: week(ids.sessions.riverside.elcCurrent.mornings, 'mornings') }],
