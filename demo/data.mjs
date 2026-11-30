@@ -154,7 +154,8 @@ export const ROLES = [
   },
   {
     key: 'partner',
-    name: 'Partner provider',
+    // Exactly this: Admit shows the partner provider screens only to a role with this name
+    name: 'Partner Provider',
     description: 'Staff at a partner provider nursery',
     permissions: ['location:fetch', 'location:update', 'location:create', 'location:delete', 'organisation:users:list', 'users:fetch'],
   },
