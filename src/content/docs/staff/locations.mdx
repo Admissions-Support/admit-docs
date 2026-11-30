@@ -1,0 +1,251 @@
+---
+title: Locations
+description: Add and set up the council's nurseries, childminders and schools, with their sessions, places and closures.
+audience: staff
+appRoutes:
+  - /locations
+  - /locations/new
+  - /locations/new-school
+  - /locations/:locationId/overview
+  - /locations/:locationId/edit
+  - /locations/:locationId/applications
+  - /locations/:locationId/capacity
+  - /locations/:locationId/resources
+  - /locations/:locationId/sessions
+  - /locations/:locationId/non-operating-days
+  - /locations/:locationId/funded-hours
+  - /locations/:schoolId/school-overview
+  - /locations/:schoolId/school-applications
+  - /locations/:schoolId/school-stages
+  - /locations/:schoolId/edit-school
+sidebar:
+  order: 50
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Locations** lists every nursery, childminder and school parents can choose. Each location holds its own details, sessions, places and closed days, set up for each school year.
+
+## Before you start
+
+What you can do depends on your user group's permissions under **Location management** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+| Permission | What it lets you do |
+| --- | --- |
+| **View location** | See **Locations** in the sidebar and open a location |
+| **Create location** | Add a location |
+| **Update location** | Edit a location, change its status and its set-up |
+| **Delete location** | Delete a location |
+
+Staff limited to some locations see only those. Staff with one location go straight to it when they open **Locations**.
+
+A location is built from settings you make first: [session types](/staff/settings/session-types/), [week models](/staff/settings/week-models/) and [ratios](/staff/settings/ratios/). Without them, the location's tabs say what to add and link to it.
+
+## The Locations list
+
+![The Locations list with 4 nurseries and 3 schools, each with its type, area and status](./img/locations-list.png)
+
+- Search by **Name, town or postcode**.
+- **Filters** narrow the list by type, provider and status.
+- **Location type** shows **Council**, **Partner provider** or **Childminder** for a nursery, and **Denominational** or **Non-denominational** for a school.
+- **Area** is the location's group. Groups are set in [Location grouping](/staff/settings/location-grouping/).
+- Select a row to open the location.
+
+## Add a nursery or childminder
+
+<Steps>
+
+1. Open **Locations** and select **Add location**.
+
+2. Under **Location details**, fill in **Location name**, then choose **Type** **ELC** and a **Provider type**: **Council**, **Partner provider** or **Childminder**.
+
+3. Fill in the **Service provider number**, **Care Inspectorate number**, address and **Seed code**.
+
+4. Under **Key contact**, give the name and email of the person who gets updates about this location.
+
+5. Under **Areas**, choose the location's area. To make a new one, type its name.
+
+6. Select **Create**.
+
+</Steps>
+
+A new location is set up for every school year the council has. Admit copies in the council-wide closed days from each school year. It also switches extra hours on for every school year that hasn't ended. Turn extra hours off on the location's **Overview** if it doesn't sell them (see [Extra hours](/staff/extra-hours/)).
+
+The seed code must be different from every other location's. Childminders can share one: Admit adds an ending such as `_CM-1`.
+
+## Add a school
+
+<Steps>
+
+1. Open **Locations** and select **Add location**.
+
+2. Choose **Type** **Primary** or **Secondary**. The form changes to the school form.
+
+3. Choose whether the school is **Non-denominational** or **Denominational**. You can't change this later.
+
+4. Fill in the details, the address and the **Key contact**.
+
+5. Under **Feeder schools**, choose where the school's children usually come from: nurseries for a primary, primary schools for a secondary.
+
+6. Select **Create**.
+
+</Steps>
+
+A new school gets a place count of 0 for every year stage in every school year. Set its places on **Stages** (see [Schools](#schools)).
+
+## A location's status
+
+The status shows beside the location's name. With **Update location**, select it to change it:
+
+- **Active**: **Location can accept applications**.
+- **Inactive**: **Location cannot accept applications**.
+- **Archived**: **Location no longer in use**. Admit asks you to confirm.
+
+Parents and staff can only choose active locations on an application. Applications that already chose the location keep it.
+
+## A nursery's tabs
+
+A nursery's page has a **School year** picker at the top. Every tab shows the set-up for the school year chosen there. If the location isn't set up for that year, the tab says **Not set up for** the year.
+
+![Meadowbank Nursery's Overview tab, with its details, notes, settings and extra hours availability](./img/locations-overview.png)
+
+### Overview
+
+- **Details** come from the location record. Change them with **Edit location**.
+- **Notes** are for staff only.
+- **Settings** save straight away:
+  - **Defer to waiting list**: when on, matching doesn't give places here. It puts each choice of this location on the waiting list instead. For a nursery, it is set for each school year.
+  - **Populate location** (partner providers and childminders only): fills an empty school year for you. It adds large place counts, a resource group for each session type, and a session for each session type and week model. It only runs on a year with no sessions, ratios or resources.
+- **BENH availability** turns extra hours on or off for each school year, from a date. BENH is the old name for extra hours. [Extra hours](/staff/extra-hours/#switch-extra-hours-on-at-a-nursery) explains it.
+
+### Applications
+
+The nursery applications that chose this location, for the school year. **Export to CSV** downloads the list.
+
+### Capacity
+
+**Physical capacity** records what the building is registered for.
+
+- **Placements available for**: tick each age group (ratio) the nursery takes.
+- **Show on application form**: a nursery appears in a parent's choices only for children whose age group is ticked here.
+- **Max physical capacity**: the most children of any age, as registered with the Care Inspectorate.
+- **Max registered capacity**: the most children of each age group. Admit warns, but still saves, if this is more than the physical capacity.
+
+These figures are for planning. Matching doesn't use them: it uses the places on **Resource**.
+
+If you untick an age group that is already saved, Admit asks first and names what will be removed. After matching has run for the school year, you can't remove an age group.
+
+### Resource
+
+**Spaces available** sets the places matching can fill. A resource group is one or more session types that share places. For each age group, it sets the places for each weekday.
+
+![The Resource tab with one resource group for Mornings, Afternoons and Two full days, and the places used each day](./img/locations-resources.png)
+
+<Steps>
+
+1. Select **Add resource**.
+
+2. Choose the **Session type** that uses these places.
+
+3. For each age group, enter the places. Turn off **Same places every day** to give each day its own number.
+
+4. To change the places from a later date, select **Schedule a change** and choose the date it starts.
+
+5. Select **Save**.
+
+</Steps>
+
+Rules:
+
+- A session type can be in only one resource group at a location.
+- You can't set a day's places below the places already used.
+- A scheduled change must start in the future. The first period can't be deleted.
+- You can't delete a resource group while children are allocated to it.
+- Changes affect future matching only. Places already confirmed stay.
+
+### Sessions
+
+A session is what parents choose: a session type, at this location, with a week model and times. **Sessions** lists them for the school year.
+
+<Steps>
+
+1. Select **Add session**.
+
+2. Give it a **Session name**. Only staff see it.
+
+3. Choose the **Session type** and the **Model** (week model).
+
+4. Choose the **Equivalent session in next school year**. When a child's application moves on to the next year, it gets this session.
+
+5. Enter the **Start and end time**. Untick **Use the same start and end time** to give each day its own times.
+
+6. Select **Save**.
+
+</Steps>
+
+You can't delete a session while an application uses it, or while an extra hours product is made from it.
+
+### Non Operating Days
+
+Days the location is closed, such as in-service days.
+
+![The Add non-operating day dialog with Name, Start date, End date and Funding patterns](./img/locations-add-non-operating-day.png)
+
+<Steps>
+
+1. Select **Add non-operating day**.
+
+2. Enter a **Name**, a **Start date** and an **End date**. Both dates must be in the school year.
+
+3. Choose **Funding patterns** to close only for children on those week models. Leave it empty to close for everyone.
+
+4. Select **Save**.
+
+</Steps>
+
+The list also shows the closed days set for the whole council on the [school year](/staff/settings/school-years/). Changes to those on the school year reach every location.
+
+A closed day:
+
+- doesn't count towards a child's funded hours
+- can't be booked for extra hours
+- shows on the parent's session calendar
+- doesn't change the location's places
+
+### Purchase Extra Hours
+
+Shown to staff with the **Extra hours** permission. [Extra hours](/staff/extra-hours/) explains the tab.
+
+### Funded Hours
+
+Partner providers and childminders only. **Funding requests** lists each request for funded hours sent to the location, the nursery's answer and the hours agreed. A request shows **Waiting for the nursery**, **Accepted, details needed**, **Accepted** or **Rejected**.
+
+## Schools
+
+A school's page has three tabs, for the school year chosen at the top:
+
+- **Overview**: the details, notes and **Defer to waiting list** (see [Overview](#overview)). For a school, it applies in every school year.
+- **Applications**: the applications that chose the school.
+- **Stages**: **Max physical capacity (building)**, and the **Placement capacity** for each year stage, such as Primary 1. Each stage shows how many places are used.
+
+## Delete a location
+
+You need **Delete location**.
+
+<Steps>
+
+1. Change the location's status to **Inactive** or **Archived**. You can't delete an active location.
+
+2. Open the location and select **Edit location**.
+
+3. Under **Delete**, select **Delete location**.
+
+4. Type DELETE and confirm.
+
+</Steps>
+
+You can't delete a location that has any applications. Archive it instead.
+
+## What nursery staff see
+
+Staff limited to one nursery, such as nursery staff, go straight to that nursery. Without **Update location**, they see its tabs but no **Edit location**, and the status can't be changed.
