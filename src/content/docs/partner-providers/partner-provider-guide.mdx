@@ -1,0 +1,199 @@
+---
+title: Partner provider guide
+description: How staff at a partner provider nursery answer the council's funding requests and keep their nursery's details and closure days up to date in Admit.
+audience: partner-providers
+appRoutes:
+  - /auth/sign-in
+  - /partner-provider/:locationId/funding-list
+  - /partner-provider/:locationId/details
+  - /partner-provider/:locationId/non-operating-days
+sidebar:
+  order: 1
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+This page is for staff at a partner provider: a private nursery or childminder that gives children their funded early learning and childcare (ELC) hours on the council's behalf. You use Admit for 3 things:
+
+- answering the council's **funding requests**: does the child attend your nursery, and for how many hours
+- keeping your nursery's contact details and capacity up to date
+- recording the days your nursery is closed
+
+You don't see applications, parents or other nurseries. The council does that part.
+
+## Sign in
+
+The council sets up your account. Sign in at the council's Admit staff address, the one in your invitation email.
+
+<Steps>
+
+1. Enter your **Email** and **Password**, then select **Sign in**.
+
+2. Under **Enter code**, type the 6-digit code from your authenticator app, email or text message. Admit signs you in as soon as you type the last digit.
+
+</Steps>
+
+Admit opens your nursery's **Funding list**. Your nursery's name is at the top, with the school year under it, such as **Nursery 2026-27**. The funding list, your nursery's details and its closure days all belong to the school year you choose there.
+
+To sign out, select your name at the top right, then **Log out**.
+
+:::note[Two-factor authentication]
+Admit asks for a code as well as your password. The first time you sign in, Admit asks you to choose how to get your codes: **Email**, **Authenticator app**, or a text message (**Use SMS instead**).
+:::
+
+## The funding list
+
+When the council gives a child a place at your nursery, it sends you a funding request. The request asks you to confirm that the child attends and how long they attend each day. The council uses your answer to work out the child's funded hours, and to pay you for them.
+
+When the council sends requests, it can email your nursery's key contact. The email has a link to Admit.
+
+![The Funding list for Little Acorns Nursery. A tag reads 1 needs your answer, and Noah Johnston's row shows his start date, Funding pattern Not set, Status Needs your answer, and the buttons Accept and Reject.](./img/partner-provider-guide-funding-list.png)
+
+Each row is one child. The columns are:
+
+- **Child**: the child's name and date of birth
+- **Eligible from**: the start date asked for in the child's application
+- **Start date**: the date the child starts, including any change the council has made
+- **Funding pattern**: the funding pattern you confirm, or **Not set**
+- **Status**: where the request stands (see below)
+- **Funded hours**: the child's funded hours at your nursery, once you have confirmed their details
+
+The tags above the list count the requests in each status. To find a child, type their name in **Search by child's name**. On a phone, scroll the list sideways to see the buttons.
+
+### What each status means
+
+| Status | What it means | What you can do |
+| --- | --- | --- |
+| **Needs your answer** | The council is waiting for you to accept or reject the request. | **Accept** or **Reject** |
+| **Accepted, details needed** | You accepted, but haven't confirmed the child's details yet. The child has no funded hours until you do. | **Confirm details** or **Reject** |
+| **Accepted** | You accepted and confirmed the details. Admit has worked out the funded hours. | **View**, **Edit** or **Reject** |
+| **Rejected** | You rejected the request. | **View** or **Accept** |
+
+## Accept a funding request
+
+Accept a request when the child attends, or will attend, your nursery.
+
+<Steps>
+
+1. In the **Funding list**, find the child and select **Accept**.
+
+2. Admit asks you to confirm. Read the message, then select **Accept**.
+
+   ![The dialog Accept funded hours for Noah Johnston. It says that accepting means Little Acorns Nursery provides this child's funded hours from 12/08/2026, and that next you confirm their start date, funding pattern and hours each day.](./img/partner-provider-guide-accept.png)
+
+3. Admit opens **Confirm details**. Check the **Start date**. Add an **End date (optional)** if the child is leaving.
+
+4. Choose the **Funding pattern**.
+
+5. Under **How long the child attends each day**, enter how long the child is at your nursery on each day. This is a length of time, not a time of day: 06:30 means six and a half hours. Leave the days they don't attend empty.
+
+6. Check **Hours a week**, then select **Save**.
+
+</Steps>
+
+### What happens next
+
+- The child's status changes to **Accepted**, and Admit shows their **Funded hours**.
+- The council sees that you accepted, in the child's application.
+- To see how the hours are worked out, select **View**. It shows a **Term breakdown** and a **Weekly breakdown**.
+- If the child's days or hours change, select **Edit** and change them.
+- If you close **Confirm details** without saving, the status is **Accepted, details needed**. Select **Confirm details** to finish.
+
+## Reject a funding request
+
+Reject a request when the child doesn't attend your nursery, or you can't give them the place asked for.
+
+<Steps>
+
+1. In the **Funding list**, find the child and select **Reject**.
+
+2. In **Why are you rejecting it?**, say why. You must give a reason.
+
+   ![The dialog Reject funded hours for Noah Johnston, with a reason typed in: there is no space on Mondays and Tuesdays, the days asked for. The note under it says the council sees this reason. Below are Cancel and Reject request.](./img/partner-provider-guide-reject.png)
+
+3. Select **Reject request**.
+
+</Steps>
+
+The council sees your reason in the child's application, and may contact you about it. The child's status in your list changes to **Rejected**.
+
+## Rules for funding requests
+
+- **Only the council sends funding requests.** You can't add a child to the list yourself. If a child at your nursery is missing, contact the council.
+- **You answer only for your own nursery.** Some children split their week between 2 settings. Each setting accepts or rejects its own part, and enters its own hours.
+- **A reason is needed to reject.** The council sees it.
+- **Rejecting an accepted request stops the funding.** The hours you entered for that child are removed.
+- **You can change your mind.** A rejected request can be accepted again.
+- **Funding has a weekly limit.** The funding pattern sets the most hours a week that funding pays for. If the child attends for longer, Admit warns you. The hours over the limit are not funded. The council can set a different limit for one child.
+- **The council's own nurseries come first.** If a child also attends a council nursery, those hours use up the child's entitlement first. Your nursery's funded hours are what is left, so they can change when the council changes the child's other place.
+- **Closure days are not funded.** Funded hours aren't counted on your nursery's non-operating days (see below).
+- **The council decides the rest:** its funding patterns, the yearly funded hours, and when it sends requests.
+
+## Your nursery's details
+
+Select **Location details** to see and change what the council knows about your nursery, for the school year you have chosen.
+
+![Location details for Little Acorns Nursery. Overview shows the service provider number, seed code, contact number, website and key contact email. Operation shows the funding pattern, placements for 2 year olds and 3 to 5 year olds, and the capacity for each, each with an Edit button.](./img/partner-provider-guide-location-details.png)
+
+**Overview** has your registration numbers and contact details:
+
+- **Service provider number** and **Seed code**. Only the council can change these.
+- **Contact number** and **Key contact email**. You must fill these in. Funding request emails go to the key contact email.
+- **Website**.
+
+**Operation** has what your nursery offers this school year:
+
+- **Funding pattern (week model)**: the funding patterns you offer.
+- **Placements for**: the age groups you take.
+- **Max physical capacity (building)**: the most children your building takes, of any age.
+- A row for each age group, with the most children of that age you are registered for.
+
+To change a value:
+
+<Steps>
+
+1. Select **Edit** next to it.
+
+2. Change the value.
+
+3. Select **Save**, or **Cancel** to leave it as it was.
+
+</Steps>
+
+Each row saves on its own, and the council sees the change straight away.
+
+## Days your nursery is closed
+
+Select **Non-operating days** to record the days your nursery is closed, such as holidays and in-service days. Funded hours aren't counted on these days.
+
+![The Non-operating days list for Little Acorns Nursery, with Christmas holidays and Spring holidays, each for all funding patterns, and the button Add non-operating day.](./img/partner-provider-guide-non-operating-days.png)
+
+<Steps>
+
+1. Select **Add non-operating day**.
+
+2. Enter a **Name**, such as "In-service day".
+
+3. Enter the **Start date** and **End date**. For one day, use the same date for both.
+
+4. Under **Funding patterns**, choose the funding patterns the closure applies to. Leave it empty to close for every funding pattern.
+
+5. Select **Save**.
+
+</Steps>
+
+![The Add non-operating day dialog, with In-service day typed as the name, empty start and end dates, and Funding patterns left empty.](./img/partner-provider-guide-add-non-operating-day.png)
+
+To change a closure, select its edit button. To remove it, select its delete button, then confirm.
+
+### Rules for closure days
+
+- The dates must be inside the school year you have chosen. Add next year's closures under next year.
+- The end date can't be before the start date.
+- A closure for some funding patterns only affects children on those patterns.
+
+## If something goes wrong
+
+- **Your account isn't linked to a nursery yet**: the council hasn't linked your account to your nursery. Ask the council to do it.
+- **A child is missing from the funding list**: check the school year under your nursery's name. If the child still isn't there, the council hasn't sent a request for them. Contact the council.
+- **Something on a page doesn't work**: select **Report a problem** at the bottom of the page. **Copy support details** copies the page, the time and your browser, ready to paste into a message.

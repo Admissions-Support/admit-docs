@@ -1,34 +1,108 @@
 ---
-title: "Frequently Asked Questions (FAQ)"
+title: Frequently asked questions
+description: Short answers to the questions parents, carers and council staff ask most about Admit.
 audience: everyone
 appRoutes: []
 sidebar:
-  order: 5
+  order: 4
 ---
-## General Questions
+
+Short answers to the questions people ask most. The first part is for everyone, then parents and carers, then council staff.
+
+## About Admit
 
 ### What is Admit?
 
-Admit is a platform and service designed to support education departments within local authorities in the UK. Its main purpose is to digitise and streamline the management of school admissions, nursery placements, and potentially other childcare and education-related services.
+Admit is the website councils use for nursery and school places. Parents and carers apply for places, book extra nursery hours and message the council. Council staff look after applications, places, nurseries and schools. Private nurseries that give funded hours for the council answer its funding requests.
 
-It acts as a central hub where parents, nurseries, schools, and local authority administrators can interact efficiently. The platform supports applications, messaging, file uploads, notifications, and status tracking for education-related processes.
+### Who can use Admit?
 
-### Who can use this platform?
-Parents and Carers can create an account and access their interface. Local authority staff access is invite only and permissions vary depending on their role and requirements.
+- **Parents and carers** create their own account on their council's Admit site.
+- **Council staff** are invited by their council. What each person can see depends on the permissions the council gives them.
+- **Partner provider staff**, at private nurseries and childminders, are invited by the council too.
 
-### I can not see a section of the platform?
-Local authority users should start by reviewing their permissions. Not all parts of the platform may be available to you. Access can be granted and revoked at any time, please review with your supervisors. If you think this is a technical problem, contact our support team at [help@admit.app](mailto:help@admit.app).
+### Is Admit the same for every council?
 
-## Technical Support
+The screens are the same, but each council sets Admit up its own way. Your council decides when you can apply, the questions on the form and how places are given out. It also sets the prices of extra hours. Each council has its own Admit site, and your children and applications are on your council's site only.
 
-### The platform isn't loading properly. What should I do?
-Try clearing your browser cache or using a different browser. If the problem persists, contact our support team at [help@admit.app](mailto:help@admit.app).
+### Which browsers does Admit work in?
 
-### How can I report a bug?
-Please email us at [bugs@admit.app](mailto:bugs@admit.app) with a detailed description of the issue, steps to reproduce it, and any relevant screenshots.
+Recent versions of Edge, Chrome, Firefox and Safari, on a computer, tablet or phone. Read [Browsers and devices](/reference/browsers-and-devices/) for the versions, and what happens in an older browser.
 
----
+## Parents and carers
 
-Still have questions?  
-Feel free to [contact our support team](mailto:help@admit.app)!
+### Who do I contact about my application?
 
+Your council's admissions team. Send them a message in Admit, from **Messages**.
+
+### How many choices can I make?
+
+Up to 3 nurseries or schools, in the order you want them. Put the one you want most first. Councils give out places one choice at a time. A child who put a nursery first can get it before a child who put it second.
+
+### When will I find out if my child has a place?
+
+Your council decides when it gives out places. When the council grants or refuses a place, you usually get an email, and your application in Admit shows the result.
+
+### What is my child's place on the waiting list?
+
+There isn't one. A waiting list in Admit is not a queue. Each time the council gives out places, every child waiting for that nursery or school is ranked again. A child who applied later can be placed first.
+
+### Can I change my application after I send it?
+
+Yes, by asking the council. On **Home**, your application's card has **Ask for a change**.
+
+### Can someone else help with my child?
+
+Yes. You can add a trusted contact, such as a grandparent. You choose whether they can manage applications, book extra hours, or both, for one child.
+
+### How do I pay for extra hours?
+
+Admit doesn't take payments itself. When you have something to pay, **Home** shows **Make a payment**. It asks how you want to pay, then shows you what to do next. Your council decides which ways to pay you can use.
+
+### I cancelled extra hours I had paid for. Where is the money?
+
+It becomes credit for your child. Admit uses the credit to pay for their next bookings.
+
+### Can I withdraw my application?
+
+Yes, until your council's application deadline. After the deadline, send the council a message and ask them to withdraw it.
+
+### Can I cancel extra hours?
+
+Yes, if the session is more than 28 days away. Each booked session shows the last day you can cancel it. Closer to the day, send the council a message.
+
+### Why do I need a code to sign in?
+
+Admit asks for a code as well as your password, to keep your account safe. This is called two-factor authentication. You get the code by email, from an authenticator app, or by text.
+
+### I forgot my password
+
+On the sign-in page, select **Forgot your password?** and follow the steps.
+
+## Council staff
+
+### I can't see part of Admit
+
+What you see depends on your user group, the set of permissions the council gives you. Some staff only see some nurseries or schools. If you need more, ask a colleague who manages **Platform users**. After they change your permissions, sign out and sign in again.
+
+### Where do I find what changed in the new version of Admit?
+
+In Admit itself: select **What's new** in the menu under your name, at the bottom of the sidebar.
+
+### How do I report a problem with Admit?
+
+Select **Report a problem** at the bottom of any page. To give the support team the details they need, select **Copy support details** and paste them into your message: it copies the page, the time, your browser and the last error.
+
+## When something doesn't work
+
+### A page doesn't load
+
+1. Reload the page.
+2. Check your browser is recent enough: read [Browsers and devices](/reference/browsers-and-devices/).
+3. Try another browser.
+
+If it still doesn't work, staff can select **Report a problem** at the bottom of the page. Parents and carers can send the council a message.
+
+### Admit says my browser is too old
+
+Update your browser, or use a recent version of Edge, Chrome, Firefox or Safari. Read [Browsers and devices](/reference/browsers-and-devices/).
