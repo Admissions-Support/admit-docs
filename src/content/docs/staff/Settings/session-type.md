@@ -3,7 +3,7 @@ title: "Session Types"
 audience: staff
 appRoutes: ["/settings/session-types"]
 sidebar:
-  order: 3
+  order: 11
 ---
 The Session Types section explains how to define the different session options available to children attending Early Learning and Childcare (ELC) settings. Session types help manage how children are allocated across available days and locations, taking into account flexible placements and additional sessions where needed. In the following guide, you’ll learn how to create, edit, and manage session types, ensuring the system accurately reflects the session offerings at your nurseries and supports both structured and flexible childcare needs.
 

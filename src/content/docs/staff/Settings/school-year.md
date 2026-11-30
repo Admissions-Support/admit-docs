@@ -3,7 +3,7 @@ title: "School Year Setup"
 audience: staff
 appRoutes: ["/settings/school-years"]
 sidebar:
-  order: 4
+  order: 10
 ---
 The School Year Setup section guides you through configuring the academic structure for both Early Learning and Childcare (ELC) and Primary/Secondary schools. Setting up school years accurately is essential to manage eligibility, cohorts, and intakes throughout the year. In this guide, you’ll learn how to create school years, assign cohorts, and define eligibility criteria to ensure that applications, placements, and intakes align properly with each child’s stage of education.
 

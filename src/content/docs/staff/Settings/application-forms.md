@@ -3,7 +3,7 @@ title: "Application Forms"
 audience: staff
 appRoutes: ["/settings/application-forms"]
 sidebar:
-  order: 6
+  order: 13
 ---
 This guide outlines the steps for creating a new application form and customising its questions.
 

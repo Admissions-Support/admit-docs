@@ -3,7 +3,7 @@ title: "Structural Elements"
 audience: staff
 appRoutes: ["/settings"]
 sidebar:
-  order: 1
+  order: 12
 ---
 The Structural Elements section covers the key building blocks that define how your system is organised. Each element — from catchment areas to week models, cohorts, location groupings, and ratios — plays an important role in how your locations and services are structured and managed. Below, you’ll learn how to create, edit, and manage these elements, ensuring that your platform reflects the real-world structure of your organisation.
 
