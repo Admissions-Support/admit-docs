@@ -11,7 +11,7 @@ import { api } from './lib/api.mjs';
 import { signIn, staffUsername } from './lib/cognito.mjs';
 import { demoOrganisationId, withDevDatabase } from './lib/mongo.mjs';
 import { seedBookings, seedExtraHours, seedFunding, seedMessages, seedTrustedContacts } from './seed/activity.mjs';
-import { seedApplications, seedDecisions } from './seed/applications.mjs';
+import { seedApplications, seedDecisions, seedSchoolMatching, seedSuspectedDuplicate } from './seed/applications.mjs';
 import { seedFamilies, seedStaff } from './seed/people.mjs';
 import { seedFormsAndTags, seedNurseryYears, seedSchoolStages, seedStructure } from './seed/structure.mjs';
 
@@ -29,6 +29,8 @@ const STAGES = [
   ['funding', seedFunding],
   ['trusted-contacts', seedTrustedContacts],
   ['messages', seedMessages],
+  ['school-matching', seedSchoolMatching],
+  ['suspected-duplicate', seedSuspectedDuplicate],
 ];
 
 const statePath = new URL('./.seed-state.json', import.meta.url);

@@ -211,3 +211,14 @@ export const FAMILIES = [
   vaultItem: `Admit demo – parent ${f.key}`,
   children: f.children.map((c) => ({ ...c, lastName: f.parent.lastName })),
 }));
+
+/** Zara Rahman's father, who registers her a second time from his own account (seedSuspectedDuplicate) */
+export const DUPLICATE_FAMILY = {
+  key: 'rahman2',
+  parent: { firstName: 'Yusuf', lastName: 'Rahman' },
+  street: '7 Burnside Crescent',
+  postcode: 'KB1 3EF',
+  email: 'e2e+demo-parent-rahman2@e2e.admit.app',
+  vaultItem: 'Admit demo – parent rahman2',
+  children: [{ key: 'zaraAgain', firstName: 'Zara', lastName: 'Rahman', sex: 'female', born: (Y) => [Y - 4, 5, 14] }],
+};

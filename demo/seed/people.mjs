@@ -50,21 +50,26 @@ function confirmationCode(text) {
   throw new Error(`No confirmation code in the email:\n${text.slice(0, 1000)}`);
 }
 
+/** A parent registers, confirms their email from the test mailbox and sets up two-factor */
+export async function registerParent(f, organisationId) {
+  const password = ensureVaultLogin(f.vaultItem, { username: f.email, notes: vaultNote(`${f.parent.firstName} ${f.parent.lastName}, a parent`) });
+  const since = new Date();
+  await api().post('/parents', { firstName: f.parent.firstName, lastName: f.parent.lastName, email: f.email, password, organisationId });
+  const mail = await waitForMail(f.email, { since });
+  await api().post('/parents/confirm-account', { confirmationCode: confirmationCode(mail.text_body), organisationId });
+  const { accessToken } = await signIn({ kind: 'parent', username: f.email, vaultItem: f.vaultItem, email: f.email });
+  const parent = api(accessToken);
+  const me = await parent.get('/parents/profile');
+  return { api: parent, id: String(me.id ?? me._id) };
+}
+
 export async function seedFamilies({ state, log, organisationId }) {
   const ids = state.ids;
   ids.parents = {};
   ids.children = {};
   for (const f of FAMILIES) {
-    const password = ensureVaultLogin(f.vaultItem, { username: f.email, notes: vaultNote(`${f.parent.firstName} ${f.parent.lastName}, a parent`) });
-    const since = new Date();
-    await api().post('/parents', { firstName: f.parent.firstName, lastName: f.parent.lastName, email: f.email, password, organisationId });
-    const mail = await waitForMail(f.email, { since });
-    await api().post('/parents/confirm-account', { confirmationCode: confirmationCode(mail.text_body), organisationId });
-
-    const { accessToken } = await signIn({ kind: 'parent', username: f.email, vaultItem: f.vaultItem, email: f.email });
-    const parent = api(accessToken);
-    const me = await parent.get('/parents/profile');
-    ids.parents[f.key] = String(me.id ?? me._id);
+    const { api: parent, id } = await registerParent(f, organisationId);
+    ids.parents[f.key] = id;
     for (const c of f.children) {
       const [y, m, d] = c.born(CURRENT_YEAR_START);
       const child = await parent.post('/children', {

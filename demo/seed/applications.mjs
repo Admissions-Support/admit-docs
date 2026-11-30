@@ -1,7 +1,8 @@
 // Applications in every status, made the way they happen in Admit: parents start, fill in and
 // submit them; the council runs matching; staff place, grant, refuse or put children on the
 // waiting list; a parent withdraws one. Both school years, nurseries and schools.
-import { FAMILIES, SESSION_TYPES } from '../data.mjs';
+import { DUPLICATE_FAMILY, FAMILIES, SESSION_TYPES } from '../data.mjs';
+import { CURRENT_YEAR_START, date, iso } from '../lib/dates.mjs';
 import { api } from '../lib/api.mjs';
 import { signIn } from '../lib/cognito.mjs';
 
@@ -22,8 +23,9 @@ export const PLAN = [
   { child: 'isla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'twoFullDays']], outcome: 'MARKED_AS_REJECTED', reasons: ['NO_CAPACITY'] },
   { child: 'mateo', year: 'elcNext', form: 'nursery', choices: [['riverside', 'afternoons']], outcome: 'WITHDRAWN' },
   { child: 'layla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'mornings']], outcome: 'DRAFT' },
-  { child: 'idris', year: 'schoolsNext', form: 'primary', schools: ['kirkbraePrimary'], outcome: 'SUBMITTED' },
-  { child: 'erin', year: 'schoolsNext', form: 'primary', schools: ['stBrides', 'kirkbraePrimary'], outcome: 'SUBMITTED' },
+  // Primary 1 is matched (seedSchoolMatching); S1 waits for its matching run
+  { child: 'idris', year: 'schoolsNext', form: 'primary', schools: ['kirkbraePrimary'], outcome: 'MATCHED' },
+  { child: 'erin', year: 'schoolsNext', form: 'primary', schools: ['stBrides', 'kirkbraePrimary'], outcome: 'MATCHED' },
   { child: 'lewis', year: 'schoolsNext', form: 'secondary', schools: ['kirkbraeHigh'], outcome: 'SUBMITTED' },
 ];
 
@@ -115,4 +117,48 @@ export async function seedDecisions({ admin, state, log }) {
     }
   }
   log('matching run for both nursery years; places, grants, a waiting list, a refusal and a withdrawal');
+}
+
+/** The council runs Primary 1 matching for next year; S1 is left waiting for its own run */
+export async function seedSchoolMatching({ admin, state, log }) {
+  await admin.post('/matching', { choiceIndex: 0, schoolYearId: state.ids.years.schoolsNext, type: 'primary' })
+  log('Primary 1 matching run for next year')
+}
+
+/**
+ * Zara's father registers her again from his own account and applies, so the nightly duplicate
+ * check (3am on dev) flags the two as a suspected duplicate for staff to compare and merge. The
+ * flag appears the morning after a seed.
+ */
+export async function seedSuspectedDuplicate({ state, log, organisationId }) {
+  const { ids } = state;
+  const f = DUPLICATE_FAMILY;
+  const { registerParent } = await import('./people.mjs');
+  const parent = await registerParent(f, organisationId);
+  ids.parents[f.key] = parent.id;
+  const [y, m, d] = f.children[0].born(CURRENT_YEAR_START);
+  const child = await parent.api.post('/children', {
+    firstName: f.children[0].firstName,
+    lastName: f.children[0].lastName,
+    dateOfBirth: iso(date(y, m, d)),
+    sex: f.children[0].sex,
+    attachments: [],
+  });
+  ids.children[f.children[0].key] = String(child.id ?? child._id);
+  const application = await parent.api.post('/applications/initialise', {
+    schoolYearId: ids.years.elcCurrent,
+    childId: ids.children[f.children[0].key],
+    templateId: ids.forms.nursery,
+  });
+  const id = String(application.id ?? application._id);
+  ids.applications[f.children[0].key] = id;
+  await parent.api.patch(`/applications/${id}`, {
+    homeStatus: 'LIVING',
+    address: { lineOne: f.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: f.postcode, uprn: null, eastings: null, northings: null },
+  });
+  await parent.api.post(`/applications/${id}/choices`, {
+    choices: [{ locationId: ids.nurseries.riverside, nbPreference: 1, type: 'USER_DEFINED', sessions: week(ids.sessions.riverside.elcCurrent.mornings, 'mornings') }],
+  });
+  await parent.api.patch(`/applications/${id}`, { isSubmittingApplication: true });
+  log("Zara registered again by her father, with a submitted application: flagged as a suspected duplicate overnight");
 }

@@ -84,9 +84,10 @@ one after. The town, Kirkbrae, and everyone in it are made up (`demo/data.mjs`).
 | Isla Grant | Hamish Grant | Nursery, next year, Meadowbank two full days | Refused (no capacity) |
 | Mateo Pereira | Ana Pereira | Nursery, next year, Riverside afternoons | Withdrawn by the parent |
 | Layla Al-Sayed | Mohammed Al-Sayed | Nursery, next year, Meadowbank mornings | Draft |
-| Idris Rahman | Aisha Rahman | Primary 1, next year, Kirkbrae Primary | Submitted |
-| Erin Kelly | Siobhan Kelly | Primary 1, next year, St Bride's then Kirkbrae Primary | Submitted |
-| Lewis Grant | Hamish Grant | S1, next year, Kirkbrae High School | Submitted; an open conversation |
+| Idris Rahman | Aisha Rahman | Primary 1, next year, Kirkbrae Primary | Matched (Primary 1 matching has run) |
+| Erin Kelly | Siobhan Kelly | Primary 1, next year, St Bride's then Kirkbrae Primary | Matched |
+| Lewis Grant | Hamish Grant | S1, next year, Kirkbrae High School | Submitted (S1 matching not run); an open conversation |
+| Zara Rahman (again) | Yusuf Rahman | Nursery, this year, Riverside mornings | Submitted from her father's account: flagged as a suspected duplicate of Zara by the nightly check (3am), so the morning after a seed |
 
 To show something the seed doesn't make, add it to the seed (`demo/seed/`) rather than by hand,
 so the next update has it too.
