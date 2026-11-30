@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "demo:bootstrap": "node demo/bootstrap.mjs"
+    "demo:bootstrap": "node demo/bootstrap.mjs",
+    "demo:check": "node demo/check.mjs"
   },
   "engines": {
     "node": "24.x"
