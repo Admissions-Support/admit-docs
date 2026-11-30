@@ -11,7 +11,9 @@
     "check": "astro check",
     "astro": "astro",
     "demo:bootstrap": "node demo/bootstrap.mjs",
-    "demo:check": "node demo/check.mjs"
+    "demo:check": "node demo/check.mjs",
+    "demo:reset": "node demo/reset.mjs",
+    "demo:seed": "node demo/seed.mjs"
   },
   "engines": {
     "node": "24.x"

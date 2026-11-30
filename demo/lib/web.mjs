@@ -50,31 +50,61 @@ async function webEnv() {
   };
 }
 
-/** Starts the app and waits until it answers. Returns a function that stops it. */
-export async function startWeb() {
-  const dir = webDir();
-  const child = spawn('npx', ['vite', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], {
-    cwd: dir,
-    env: { ...process.env, ...(await webEnv()), __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: '.admit.test' },
-    stdio: ['ignore', 'pipe', 'pipe'],
+function waitFor(child, pattern, label, getOutput, ms) {
+  return new Promise((resolveWait, reject) => {
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(new Error(`${label} took over ${ms / 1000}s:\n${getOutput().slice(-2000)}`));
+    }, ms);
+    const check = () => {
+      if (pattern.test(getOutput())) {
+        clearTimeout(timer);
+        resolveWait();
+      }
+    };
+    child.stdout.on('data', check);
+    child.stderr.on('data', check);
+    child.once('exit', (code) => {
+      clearTimeout(timer);
+      if (pattern.test(getOutput())) resolveWait();
+      else reject(new Error(`${label} stopped (exit ${code}):\n${getOutput().slice(-2000)}`));
+    });
   });
+}
+
+function run(dir, args, env) {
+  const child = spawn('npx', args, { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   child.stdout.on('data', (d) => (output += d));
   child.stderr.on('data', (d) => (output += d));
-  const deadline = Date.now() + 120_000;
-  for (;;) {
-    if (child.exitCode !== null) throw new Error(`The web app stopped:\n${output.slice(-2000)}`);
-    if (/ready in/i.test(output)) break;
-    if (Date.now() > deadline) {
-      child.kill();
-      throw new Error(`The web app didn't start in 2 minutes:\n${output.slice(-2000)}`);
-    }
-    await new Promise((r) => setTimeout(r, 500));
+  return { child, output: () => output };
+}
+
+/**
+ * Starts the app and waits until it answers. Returns a function that stops it.
+ * `production` (the default) builds the app as it ships and serves that build, so screenshots
+ * show no development-only tools; `dev` runs the dev server, which starts faster.
+ */
+export async function startWeb({ mode = process.env.ADMIT_WEB_MODE ?? 'production' } = {}) {
+  const dir = webDir();
+  const env = { ...process.env, ...(await webEnv()), __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: '.admit.test' };
+  const serve = ['--host', '127.0.0.1', '--port', String(PORT), '--strictPort'];
+  let server;
+  if (mode === 'dev') {
+    server = run(dir, ['vite', ...serve], env);
+  } else {
+    const outDir = `${dir}/dist-docs-capture`;
+    const build = run(dir, ['vite', 'build', '--outDir', outDir, '--emptyOutDir'], { ...env, NODE_ENV: 'production' });
+    await waitFor(build.child, /built in/i, 'Building the web app', build.output, 600_000);
+    server = run(dir, ['vite', 'preview', '--outDir', outDir, ...serve], env);
   }
-  return () => new Promise((done) => {
-    child.once('exit', done);
-    child.kill('SIGTERM');
-  });
+  await waitFor(server.child, /Local:|ready in/i, 'Starting the web app', server.output, 120_000);
+  return () =>
+    new Promise((done) => {
+      if (server.child.exitCode !== null) return done();
+      server.child.once('exit', done);
+      server.child.kill('SIGTERM');
+    });
 }
 
 /** A browser that reaches the local app at the demo council's names */

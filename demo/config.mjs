@@ -20,6 +20,13 @@ export const DEMO = Object.freeze({
   },
 });
 
+/**
+ * Every demo account's address starts with this, and nothing else's does: it is how a reset finds
+ * the demo parents, whose logins aren't tied to one council. Mail to them lands in the E2E test
+ * mailbox.
+ */
+export const DEMO_ACCOUNT_PREFIX = 'e2e+demo-';
+
 /** The first Admin of the demo council. Every other demo account is invited by this one. */
 export const DEMO_ADMIN = Object.freeze({
   email: 'e2e+demo-admin@e2e.admit.app',

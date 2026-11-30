@@ -13,3 +13,6 @@
 .env*
 !.env.example
 npm-debug.log*
+
+# Demo seed state (ids from the last run)
+demo/.seed-state.json

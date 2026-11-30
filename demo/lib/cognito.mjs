@@ -28,7 +28,21 @@ async function pool(kind) {
  * two-factor yet gets an authenticator set up, as the app's first sign-in does, and its secret
  * goes on the vault item. Returns the session's access token.
  */
-export async function signIn({ kind, username, vaultItem, email }) {
+export async function signIn(options) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await signInOnce(options);
+    } catch (err) {
+      // Cognito takes each authenticator code once: a second sign-in in the same 30 seconds
+      // has to wait for the next code
+      if (err?.code !== 'ExpiredCodeException' || attempt > 2) throw err;
+      const wait = 31 - (Math.floor(Date.now() / 1000) % 30);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
+}
+
+async function signInOnce({ kind, username, vaultItem, email }) {
   const user = new CognitoUser({ Username: username, Pool: await pool(kind) });
   const details = new AuthenticationDetails({ Username: username, Password: vaultField(vaultItem, 'password') });
 
