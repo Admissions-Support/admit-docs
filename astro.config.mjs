@@ -49,7 +49,7 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         Footer: './src/components/Footer.astro',
       },
-      social: [{ icon: 'email', label: 'Email support', href: 'mailto:support@admit.app' }],
+      social: [{ icon: 'email', label: 'Email support', href: 'mailto:help@admit.app' }],
       lastUpdated: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       expressiveCode: {

@@ -24,6 +24,10 @@ Each page is for one of these groups. Say which at the top of the page if it isn
 - Write numbers as digits ("3 choices"), dates as "19 November 2026", and times as the screen shows them.
 - Use "select" for clicking or tapping. Use "tap" only for something that only happens on a phone.
 
+## Getting help
+
+Admit's support address is **help@admit.app**, the same one the app gives. Use it everywhere; never support@ or bugs@ (Josh, 30 November 2026).
+
 ## Words we use
 
 Use the same word for the same thing everywhere. When the screen uses a different word, use the screen's word and explain it once.
