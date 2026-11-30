@@ -28,7 +28,7 @@ Browsers update themselves, so most people already have a version that works. To
 
 ## Phones and tablets
 
-Admit works on phones and tablets as well as computers. The parent and carer pages are built to be used on a phone: the pages fit a small screen, a phone number box opens the number keypad, and your phone can fill in your email and password.
+Admit works on phones and tablets as well as computers. The parent and carer pages are built for phones. The pages fit a small screen, and a phone number box opens the number keypad. Your phone can also fill in your email and password.
 
 On an older iPhone or iPad, one that can't update to iOS 16.4, some parts of Admit may not look right. Try another device. Parents and carers can also send the council a message.
 
@@ -44,7 +44,7 @@ In a very old browser, such as Safari on iOS 15.3 or earlier, Admit opens withou
 
 ### Previews of uploaded files
 
-Admit shows a preview of the first page of an uploaded PDF in Chrome and Edge 119, Firefox 121 and Safari 17.4, and later versions. In older browsers you see the file's icon instead. The file itself is not affected: you can still open and download it.
+Admit shows a preview of the first page of an uploaded PDF. This needs Chrome or Edge 119, Firefox 121 or Safari 17.4, or later. In older browsers you see the file's icon instead. The file itself is not changed.
 
 ## Internet Explorer
 
@@ -58,4 +58,4 @@ Admit needs JavaScript turned on. If it is turned off, you see **JavaScript is t
 
 ## Accessibility
 
-You can use Admit with a keyboard and with a screen reader. Buttons and fields have names a screen reader can read out, and after a dialog closes, you go back to where you were.
+You can use Admit with a keyboard and with a screen reader. Buttons and fields have names a screen reader can read out. When a dialog closes, you go back to where you were.
