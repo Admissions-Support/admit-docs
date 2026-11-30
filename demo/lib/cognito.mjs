@@ -68,7 +68,8 @@ async function signInOnce({ kind, username, vaultItem, email }) {
     });
   });
 
-  if (kind === 'staff' && !(await hasTotp(user))) await setUpTotp(user, { vaultItem, email });
+  // Admit refuses every signed-in request from an account without two-factor, parents' too
+  if (!(await hasTotp(user))) await setUpTotp(user, { vaultItem, email });
   return { user, accessToken: session.getAccessToken().getJwtToken() };
 }
 

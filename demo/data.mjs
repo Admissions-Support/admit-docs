@@ -131,3 +131,83 @@ export const FORMS = [
   { key: 'primary', name: 'Primary 1 application', applicationType: 'PRIMARY', cohorts: ['primary'], description: 'For a place in Primary 1' },
   { key: 'secondary', name: 'S1 application', applicationType: 'SECONDARY', cohorts: ['secondary'], description: 'For a place in S1' },
 ];
+
+/** Roles besides Admin, with West Lothian's permissions for the same jobs */
+export const ROLES = [
+  {
+    key: 'nursery',
+    name: 'Nursery staff',
+    description: 'Applications, extra hours and messages for their own nursery',
+    permissions: ['application:fetch', 'application:update', 'location:fetch', 'extra-hours', 'messaging:fetch', 'messaging:create'],
+  },
+  {
+    key: 'school',
+    name: 'School staff',
+    description: 'Applications for their own school',
+    permissions: ['application:fetch', 'application:update', 'location:fetch'],
+  },
+  {
+    key: 'readOnly',
+    name: 'Read only',
+    description: 'Can look at applications, locations and reports',
+    permissions: ['application:fetch', 'location:fetch', 'reporting'],
+  },
+  {
+    key: 'partner',
+    name: 'Partner provider',
+    description: 'Staff at a partner provider nursery',
+    permissions: ['location:fetch', 'location:update', 'location:create', 'location:delete', 'organisation:users:list', 'users:fetch'],
+  },
+];
+
+/** Staff besides the first Admin. `role` is a ROLES key, or 'Admin'; `locations` are place keys */
+export const STAFF = [
+  { key: 'officer', firstName: 'Jordan', lastName: 'Reid', role: 'Admin', locations: [] },
+  { key: 'nursery', firstName: 'Hannah', lastName: 'Brodie', role: 'nursery', locations: ['meadowbank'] },
+  { key: 'school', firstName: 'Callum', lastName: 'Watt', role: 'school', locations: ['kirkbraePrimary'] },
+  { key: 'readonly', firstName: 'Leah', lastName: 'Thomson', role: 'readOnly', locations: [] },
+  { key: 'partner', firstName: 'Priya', lastName: 'Nair', role: 'partner', locations: ['acorns'] },
+].map((s) => ({ ...s, email: `e2e+demo-${s.key}@e2e.admit.app`, vaultItem: `Admit demo – ${s.key}` }));
+
+/**
+ * Families. A child's date of birth is worked out from the year the current school year starts
+ * (Y), so the same child is the same age in every seed. What happens to each child's
+ * applications is in seed/applications.mjs, by child key.
+ */
+export const FAMILIES = [
+  { key: 'rahman', parent: { firstName: 'Aisha', lastName: 'Rahman' }, street: '7 Burnside Crescent', postcode: 'KB1 3EF',
+    children: [
+      { key: 'zara', firstName: 'Zara', sex: 'female', born: (Y) => [Y - 4, 5, 14] },
+      { key: 'idris', firstName: 'Idris', sex: 'male', born: (Y) => [Y - 4, 11, 2] },
+    ] },
+  { key: 'mackenzie', parent: { firstName: 'Tom', lastName: 'Mackenzie' }, street: '15 Loch View', postcode: 'KB3 4GH',
+    children: [{ key: 'ruby', firstName: 'Ruby', sex: 'female', born: (Y) => [Y - 2, 4, 21] }] },
+  { key: 'kowalska', parent: { firstName: 'Olivia', lastName: 'Kowalska' }, street: '2 Elm Row', postcode: 'KB1 6JK',
+    children: [{ key: 'leo', firstName: 'Leo', sex: 'male', born: (Y) => [Y - 2, 6, 9] }] },
+  { key: 'okafor', parent: { firstName: 'Chidi', lastName: 'Okafor' }, street: '31 Kirk Street', postcode: 'KB1 2LM',
+    children: [{ key: 'amara', firstName: 'Amara', sex: 'female', born: (Y) => [Y - 2, 5, 30] }] },
+  { key: 'kelly', parent: { firstName: 'Siobhan', lastName: 'Kelly' }, street: '9 Glebe Road', postcode: 'KB3 7NP',
+    children: [
+      { key: 'finn', firstName: 'Finn', sex: 'male', born: (Y) => [Y - 2, 7, 3] },
+      { key: 'erin', firstName: 'Erin', sex: 'female', born: (Y) => [Y - 4, 6, 18] },
+    ] },
+  { key: 'alsayed', parent: { firstName: 'Mohammed', lastName: 'Al-Sayed' }, street: '48 Bridge Street', postcode: 'KB3 1QR',
+    children: [{ key: 'layla', firstName: 'Layla', sex: 'female', born: (Y) => [Y - 2, 3, 12] }] },
+  { key: 'johnston', parent: { firstName: 'Emma', lastName: 'Johnston' }, street: '5 Orchard Gardens', postcode: 'KB1 8ST',
+    children: [{ key: 'noah', firstName: 'Noah', sex: 'male', born: (Y) => [Y - 4, 2, 25] }] },
+  { key: 'grant', parent: { firstName: 'Hamish', lastName: 'Grant' }, street: '22 Whinhill Road', postcode: 'KB2 3UV',
+    children: [
+      { key: 'isla', firstName: 'Isla', sex: 'female', born: (Y) => [Y - 2, 8, 1] },
+      { key: 'lewis', firstName: 'Lewis', sex: 'male', born: (Y) => [Y - 11, 9, 15] },
+    ] },
+  { key: 'pereira', parent: { firstName: 'Ana', lastName: 'Pereira' }, street: '11 Castle Wynd', postcode: 'KB2 5WX',
+    children: [{ key: 'mateo', firstName: 'Mateo', sex: 'male', born: (Y) => [Y - 2, 4, 4] }] },
+  { key: 'duncan', parent: { firstName: 'Kirsty', lastName: 'Duncan' }, street: '3 Rowan Terrace', postcode: 'KB3 9YZ',
+    trustedContact: { firstName: 'Margaret', lastName: 'Duncan', relationship: 'Grandparent' },
+    children: [{ key: 'ella', firstName: 'Ella', sex: 'female', born: (Y) => [Y - 3, 10, 7] }] },
+].map((f) => ({
+  ...f,
+  email: `e2e+demo-parent-${f.key}@e2e.admit.app`,
+  vaultItem: `Admit demo – parent ${f.key}`,
+  children: f.children.map((c) => ({ ...c, lastName: f.parent.lastName })),
+}));

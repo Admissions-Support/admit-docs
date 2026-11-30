@@ -10,6 +10,7 @@ import { DEMO_ADMIN } from './config.mjs';
 import { api } from './lib/api.mjs';
 import { signIn, staffUsername } from './lib/cognito.mjs';
 import { demoOrganisationId, withDevDatabase } from './lib/mongo.mjs';
+import { seedFamilies, seedStaff } from './seed/people.mjs';
 import { seedFormsAndTags, seedNurseryYears, seedSchoolStages, seedStructure } from './seed/structure.mjs';
 
 const STAGES = [
@@ -17,6 +18,8 @@ const STAGES = [
   ['nursery-years', seedNurseryYears],
   ['school-stages', seedSchoolStages],
   ['forms', seedFormsAndTags],
+  ['staff', seedStaff],
+  ['families', seedFamilies],
 ];
 
 const statePath = new URL('./.seed-state.json', import.meta.url);

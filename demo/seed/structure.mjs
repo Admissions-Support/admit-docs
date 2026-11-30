@@ -32,8 +32,8 @@ function elcYear(y, ids) {
       { name: 'Spring holidays', startsAt: iso(date(y + 1, 4, 3)), endsAt: iso(date(y + 1, 4, 17)) },
     ],
     cohorts: [
-      { id: ids.cohorts.twos, name: '2 year olds', start: iso(date(y - 3, 3, 1)), end: iso(date(y - 2, 2, 28)) },
-      { id: ids.cohorts.threeFour, name: '3 and 4 year olds', start: iso(date(y - 5, 3, 1)), end: iso(date(y - 3, 2, 28)) },
+      { id: ids.cohorts.twos, name: '2 year olds', start: iso(date(y - 2, 3, 1)), end: iso(date(y - 1, 2, 28)) },
+      { id: ids.cohorts.threeFour, name: '3 and 4 year olds', start: iso(date(y - 5, 3, 1)), end: iso(date(y - 2, 2, 28)) },
       { id: ids.cohorts.deferred, name: 'Deferred entry', start: iso(date(y - 6, 1, 1)), end: iso(date(y - 5, 2, 28)) },
     ],
     intakes: [
@@ -43,7 +43,7 @@ function elcYear(y, ids) {
         start: iso(start),
         deadline: iso(date(y + 1, 3, 15)),
         end: iso(date(y + 1, 4, 1)),
-        cohortEligibility: [twos(date(y - 3, 3, 1), date(y - 3, 8, 31)), threeFour(date(y - 5, 3, 1), date(y - 3, 8, 31))],
+        cohortEligibility: [twos(date(y - 2, 3, 1), date(y - 2, 8, 31)), threeFour(date(y - 5, 3, 1), date(y - 3, 8, 31))],
       },
       {
         name: 'January intake',
@@ -51,7 +51,7 @@ function elcYear(y, ids) {
         start: iso(date(y + 1, 1, 6)),
         deadline: iso(date(y + 1, 3, 15)),
         end: iso(date(y + 1, 4, 15)),
-        cohortEligibility: [twos(date(y - 3, 9, 1), date(y - 3, 12, 31)), threeFour(date(y - 3, 9, 1), date(y - 3, 12, 31))],
+        cohortEligibility: [twos(date(y - 2, 9, 1), date(y - 2, 12, 31)), threeFour(date(y - 3, 9, 1), date(y - 3, 12, 31))],
       },
       {
         name: 'April intake',
@@ -59,7 +59,7 @@ function elcYear(y, ids) {
         start: iso(date(y + 1, 4, 22)),
         deadline: iso(date(y + 1, 6, 15)),
         end: iso(end),
-        cohortEligibility: [twos(date(y - 2, 1, 1), date(y - 2, 2, 28)), threeFour(date(y - 2, 1, 1), date(y - 2, 2, 28))],
+        cohortEligibility: [twos(date(y - 1, 1, 1), date(y - 1, 2, 28)), threeFour(date(y - 2, 1, 1), date(y - 2, 2, 28))],
       },
     ],
   };
