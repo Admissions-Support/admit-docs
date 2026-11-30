@@ -1,0 +1,111 @@
+---
+title: Matching and placing
+description: Run matching for a school year, check the result, then place and grant places so parents are told.
+audience: staff
+appRoutes: ["/applications", "/applications-primary", "/applications-secondary"]
+sidebar:
+  order: 8
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Matching gives out the places at each nursery or school to the children with the highest scores. It doesn't tell anyone: after matching, staff check the matched children, place them, then grant the places, which emails the parents.
+
+There are three steps, and each has its own status:
+
+| Step | Who does it | Choice becomes | Parent is told |
+| --- | --- | --- | --- |
+| Match | Admit, when you run matching | **Matched** | No |
+| Place | Staff | **Placed** | No |
+| Grant | Staff | **Granted** | Yes, by email, unless you untick it |
+
+## Before you start
+
+- You need the **Create application** permission to run matching, and **Update application** to place and grant.
+- Applications must be submitted. Matching skips drafts, and prescribed placements (places the council offered that the parent didn't choose).
+
+## Run matching
+
+Matching runs for one school year and one round of choices at a time. The rounds are the 1st choices, then the 2nd, then the 3rd.
+
+<Steps>
+
+1. Open **ELC Applications**, **Primary Applications** or **Secondary Applications**.
+
+2. Select **Run matching**.
+
+3. Check the **School year**, and choose the **Choice** round: **1st choice**, **2nd choice** or **3rd choice**. Under it, Admit says when that round last ran.
+
+4. Tick **Optimise flexible schedules?** to make room for children who weren't matched. Admit then moves children with flexible placement to other sessions at the same setting.
+
+5. Select **Run matching**.
+
+</Steps>
+
+![The Run matching dialog for Nursery 2027-28, with the 1st choice round chosen](./img/matching-and-placing-run-matching.png)
+
+## The result
+
+Admit shows each stage as it runs. The result says how many choices were **Matched**, put on the **Waiting list** or **Not matched**. **Run 2nd choices next** (or 3rd) starts the next round from the same dialog, and **View applications** closes it.
+
+The result also lists what to **Check before you place**, each with **Review**, which opens the children on **All Children**:
+
+- matched children who may be a duplicate
+- matched children with criteria evidence to verify
+- matched children with proof of baptism to check
+- matched children not linked to a parent
+- children not matched
+
+When there is nothing to check, it says **Nothing to check before you place**.
+
+The last result stays in the sidebar as **Last matching**, so you can open it again. It is kept in your browser only.
+
+## Place matched children
+
+Place them one at a time from the quick view, or many at once.
+
+**One at a time:** in the [quick view](/staff/the-application-quick-view/), the matched choice shows **Confirm placement at** the nursery or school under **Needs attention**. Select the choice's status, then **Placed**. It saves straight away.
+
+**Many at once:**
+
+<Steps>
+
+1. On the list, tick the applications. Use **Filters**, **Choice statuses**, **Matched** to find them.
+
+2. Select **Actions**, then **Apply actions**.
+
+3. Choose **Placement decision**, then **Place**. Admit says how many of the selected applications are matched: only those are placed.
+
+4. Select **Place** with the number of applications.
+
+</Steps>
+
+![Apply an action with Placement decision and Place chosen, ready to place 1 application](./img/matching-and-placing-place.png)
+
+## Grant places
+
+Granting confirms the place and emails the parent or carer.
+
+**One at a time:** select a placed choice's status, then **Granted**. Admit asks **Grant the place at** the setting, with **Send email to parent/carer** ticked. Untick it to grant without the email, then select **Grant place**.
+
+![The Grant the place at Riverside Early Learning Centre dialog, with Send email to parent/carer ticked](./img/matching-and-placing-grant.png)
+
+**Many at once:** in **Apply an action**, choose **Placement decision**, then **Grant**. Grant reaches only placed applications. **Email each parent or carer about their granted place** is ticked, with a preview of the email. The email goes as soon as you grant.
+
+## What happens next
+
+- Granting emails the parent the council's placement email (**Notify about placement**), unless you untick it. The parent sees the place as **Granted** on their account.
+- Placing doesn't tell the parent. On their account the application still reads "Application processing".
+- Each change is logged in the application's **Activity**.
+
+## Rules
+
+- Matching ranks the applications for each nursery or school by score, highest first. The council's application forms decide what scores points. Admit adds no tie-break of its own, such as date of birth, unless the form scores it.
+- A nursery choice is matched only if the setting has room for the child's age group in their sessions. A school choice is matched only if the year group has places left.
+- Some settings send everyone to the waiting list, or have no places. Every child who chose one of them goes on the waiting list.
+- Matching a round again first frees every place it matched in that round, then matches again.
+- A match on an earlier choice replaces a match on a later one, and frees that place.
+- Only one matching run can go at a time for a school year. While one runs, Admit won't start another, and says **Matching didn't run** with the reason.
+- Applications submitted after matching has first run for the school year are flagged, so you can find them.
+- Placing a nursery choice by hand checks there is still room. Placing a school choice by hand doesn't: check the school's numbers first.
+- Placing many at once doesn't check room again. Applications without a choice in the right status are left unchanged.

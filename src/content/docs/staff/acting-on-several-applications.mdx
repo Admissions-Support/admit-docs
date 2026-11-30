@@ -1,0 +1,82 @@
+---
+title: Acting on several applications
+description: Select applications on a list and apply one action to them all, such as placing, granting, emailing, progressing, requesting funding or rescoring.
+audience: staff
+appRoutes: ["/applications", "/applications-primary", "/applications-secondary"]
+sidebar:
+  order: 10
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Apply an action** does one thing to every application you select on an applications list. For example, it places them, emails the parents or works out their scores again.
+
+## Apply an action
+
+<Steps>
+
+1. On **ELC Applications**, **Primary Applications** or **Secondary Applications**, tick the applications. Use **Filters** to narrow the list first.
+
+2. To include every application that matches your filters, not only this page, select **Actions**, then **Select all** with the number of applications.
+
+3. Select **Actions**, then **Apply actions**. **Apply an action** says how many applications you chose.
+
+4. Choose the **Action**. Its options appear under it.
+
+5. Select the button at the bottom. It says what it will do, such as **Rescore 2 applications**.
+
+</Steps>
+
+![Two applications ticked on ELC Applications, with the Actions menu open at Apply actions](./img/acting-on-several-applications-actions.png)
+
+![Apply an action with Rescore applications chosen, ready to rescore 2 applications](./img/acting-on-several-applications-rescore.png)
+
+The result names each child, grouped by what happened: done, skipped, or couldn't be done, with the reason.
+
+## The actions
+
+You see only the actions your role allows.
+
+| Action | Lists | What it does | Permission |
+| --- | --- | --- | --- |
+| **Placement decision** | All | **Place** matched applications, or **Grant** placed ones. See [Matching and placing](/staff/matching-and-placing/) | Update application |
+| **Message applicants** | All | Emails the parents one of the council's emails, with a preview | Update application |
+| **Export applications** | All | Downloads the selected applications as a CSV file | View application |
+| **Progress applications** | ELC | Moves children to a later school year and stage, with a place (below) | Update application |
+| **Invite to apply for primary school** (ELC) or **secondary school** (primary) | ELC and primary | Emails parents an invitation to apply for the next stage of school | Update application |
+| **Request funding** | ELC | Asks partner providers to fund the placed children (below) | Create application |
+| **Rescore applications** | All | Works out the scores again with the current scoring rules | Create application |
+
+### Message applicants
+
+Choose the **Email template**:
+
+- **Invite parent to application**: asks the parent to take over an application staff started.
+- **Notify about placement**: tells the parent about their place.
+- **Notify about refusal**: tells the parent a choice was refused. It doesn't list the reasons.
+- **Send account statement**: sends the parent their account statement.
+- **Custom message**: your own **Message**.
+
+Check the preview, then select **Send message**.
+
+### Progress applications
+
+Choose the **School year to progress to** and the **Stage to progress to**, then select **Progress** with the number of applications.
+
+- Each child gets a new application in that school year, which takes up a place straight away. The application is **Submitted**, with its first choice **Placed**.
+- Only a child with a granted place can be progressed.
+- If there isn't room for them, nothing is progressed.
+- A child already progressed to that school year is skipped, with the reason **Already progressed to that school year**.
+
+### Invite to apply for school
+
+Parents are emailed an invitation to apply. Where Admit can, their application starts with the details it already holds.
+
+### Request funding
+
+Creates a funding request for each placed child at a partner provider. Each setting's key contact is emailed about the request, unless you untick the box. Admit skips an application that was in an earlier request, or has no choice at a private setting. It also skips one that isn't placed, granted or reserved.
+
+## Rules
+
+- **Placement decision** doesn't check for room again, and leaves unchanged any application without a choice in the right status.
+- Tags are added one application at a time, in the [quick view](/staff/the-application-quick-view/), not here.

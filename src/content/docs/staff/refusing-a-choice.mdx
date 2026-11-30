@@ -1,0 +1,68 @@
+---
+title: Refusing a choice
+description: Refuse a nursery or school choice with the legal reasons, what the parent sees, and what happens to the application.
+audience: staff
+appRoutes: ["/applications/:id/overview", "/applications-primary/:id/overview", "/applications-secondary/:id/overview"]
+sidebar:
+  order: 9
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+When the council can't offer a place at a nursery or school the parent chose, you refuse that choice and record why. The reasons follow section 28A(3), as set out in the Scottish Government's guide to choosing a school.
+
+## Before you start
+
+You need the **Update application** permission.
+
+## Refuse a choice
+
+<Steps>
+
+1. Open the application's [quick view](/staff/the-application-quick-view/).
+
+2. Under **Choices**, select the status on the choice you are refusing.
+
+3. Choose **Placement rejected**. **Reasons for refusal** opens.
+
+4. Tick each reason that applies.
+
+5. Select **Reject placement**.
+
+</Steps>
+
+![The Reasons for refusal dialog with the five reasons to tick](./img/refusing-a-choice-reasons.png)
+
+## The reasons
+
+Each reason begins "(a) if placing the child in the specified school would:". The dialog shows the words of the law under each one.
+
+| Reason | What the law says |
+| --- | --- |
+| **Require hiring an additional teacher** | It would make it necessary for the authority to take an additional teacher into employment. |
+| **Lead to significant school expansion costs** | It would give rise to significant expenditure on extending or altering the school's accommodation or facilities. |
+| **Disrupt the child's education** | It would be likely to be seriously detrimental to the educational well-being of pupils attending the school. This is about the effect of admitting another pupil, not a comment on the child. |
+| **Require an extra class or teacher in the future** | The school's capacity in pupil numbers would be exceeded. |
+| **Exceed the school's capacity** | Accepting a placing request from outside the catchment area would stop the council keeping reserved places at the school. |
+
+## What the parent sees
+
+- The application reads **Not placed** on the parent's account.
+- The choice's **Placement details** show the parent each reason you ticked. Each starts "(a) if placing the child in the specified school would:". A link takes them to the Scottish Government's guide to choosing a school.
+- Refusing doesn't email the parent. To email them, select the application on the list and open [Apply an action](/staff/acting-on-several-applications/). Use **Message applicants** with the **Notify about refusal** email. That email doesn't list the reasons.
+
+## Refuse without telling the parent yet
+
+Choose **Marked as rejected** instead of **Placement rejected** when the council has decided but tells families another way, such as by letter. It asks for no reasons, and the parent's account still reads "Application processing". Change it to **Placement rejected** when you are ready for the parent to see the reasons.
+
+## What happens next
+
+- The refused choice frees any place it held.
+- The parent's other choices don't change.
+- The application becomes **Placement rejected**, unless another of its choices still holds a place.
+- A **Placement rejected** application is left out of later matching rounds, so its other choices aren't matched. Place them by hand if you need to.
+
+## Rules
+
+- The council can turn on **Waitlist policy** ("Put refused applications on a waiting list automatically") in its organisation details settings. Then, once every choice on an application is refused, its first choice goes back on the **Waiting list**. Matching can reach it again. The parent still sees the reasons.
+- Every refusal is logged in the application's **Activity**.
