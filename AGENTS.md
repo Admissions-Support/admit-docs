@@ -53,7 +53,7 @@ In this order:
 
 - Capture from the **Admit demo council** on dev (`demo-dev`), with its made-up data only. `UPDATING.md` says how to rebuild it and lists who and what is in it. Never capture real or anonymised council data (staging's West Lothian data included) for a public page.
 - Before capturing, check dev runs the new version of Admit (sentence-case labels and the **Overview** page for staff). If it still shows the old version, stop and ask Josh.
-- Capture with a script, not by hand, so shots can be taken again after the next change: declare the shot in `capture/shots.mjs` and run `npm run capture` (`UPDATING.md`, step 4).
+- Capture with a script, not by hand, so shots can be taken again after the next change: declare the shot in its section's file in `capture/shots/` and run `npm run capture` (`UPDATING.md`, step 4).
 - Name images `<page>-<what-it-shows>.png` and save them in an `img/` folder beside the page.
 - Sign in with the test accounts David gives you. Never commit passwords, codes or saved sign-in state. Keep them outside the repo.
 - Videos: under 15 seconds, silent, MP4 (H.264), under 2 MB, embedded with `<video controls muted loop playsInline>`.

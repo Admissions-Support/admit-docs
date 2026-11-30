@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Takes every screenshot and clip declared in capture/shots.mjs from Admit running locally as
+// Takes every screenshot and clip declared in capture/shots/ from Admit running locally as
 // the demo council (see demo/lib/web.mjs), signed in as the demo accounts. Each shot does the
 // steps its page describes, so a shot whose steps no longer work fails, and the page needs
 // checking. Run after `npm run demo:reset -- --yes && npm run demo:seed`.
@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { DEMO_ADMIN } from '../demo/config.mjs';
 import { FAMILIES, STAFF } from '../demo/data.mjs';
 import { launchBrowser, newContext, PARENT_URL, signInOnScreen, STAFF_URL, startWeb } from '../demo/lib/web.mjs';
-import { SHOTS } from './shots.mjs';
+import { readdirSync } from 'node:fs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
@@ -100,7 +100,18 @@ async function take(browser, shot) {
 }
 
 const filters = process.argv.slice(2);
-for (const s of SHOTS) s.id = `${s.page}#${s.name}`;
+// Each file in capture/shots/ holds one section's shots (see capture/README.md)
+const shotsDir = new URL('./shots/', import.meta.url);
+const SHOTS = [];
+for (const file of readdirSync(shotsDir).filter((f) => f.endsWith('.mjs')).sort()) {
+  SHOTS.push(...(await import(new URL(file, shotsDir))).SHOTS);
+}
+const ids = new Set();
+for (const s of SHOTS) {
+  s.id = `${s.page}#${s.name}`;
+  if (ids.has(s.id)) throw new Error(`Two shots are called ${s.id}`);
+  ids.add(s.id);
+}
 const shots = SHOTS.filter((s) => !filters.length || filters.some((f) => s.id.startsWith(f)));
 if (!shots.length) throw new Error(`No shots match ${filters.join(', ')}`);
 

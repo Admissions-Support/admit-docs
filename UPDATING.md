@@ -120,7 +120,7 @@ from admit-backend, and set `lastVerified` when every step on the page has been 
 
 ### 4. Take the screenshots
 
-Declare each shot in `capture/shots.mjs` (the file's comment lists the fields): the page it
+Declare each shot in its section's file in `capture/shots/` (`capture/README.md` lists the fields): the page it
 belongs to, whose screen (`as`: a demo account), where to start, and the steps the page
 describes, written with what a person sees (roles and labels). Then:
 

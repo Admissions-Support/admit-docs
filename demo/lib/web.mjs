@@ -93,7 +93,8 @@ export async function startWeb({ mode = process.env.ADMIT_WEB_MODE ?? 'productio
   if (mode === 'dev') {
     server = run(dir, ['vite', ...serve], env);
   } else {
-    const outDir = `${dir}/dist-docs-capture`;
+    // One build folder per port, so two capture runs at once don't overwrite each other's build
+    const outDir = `${dir}/dist-docs-capture-${PORT}`;
     const build = run(dir, ['vite', 'build', '--outDir', outDir, '--emptyOutDir'], { ...env, NODE_ENV: 'production' });
     await waitFor(build.child, /built in/i, 'Building the web app', build.output, 600_000);
     server = run(dir, ['vite', 'preview', '--outDir', outDir, ...serve], env);
@@ -132,9 +133,18 @@ export async function signInOnScreen(page, { site, vaultItem }) {
   await page.locator('input[name="password"]').fill(vaultField(vaultItem, 'password'));
   await page.locator('button[type="submit"]').click();
   await page.waitForURL((u) => u.pathname.startsWith('/auth/verify') || !u.pathname.startsWith('/auth/'), { timeout: 45_000 });
-  if (new URL(page.url()).pathname.startsWith('/auth/verify')) {
-    await page.locator('#code, input[autocomplete="one-time-code"]').first().fill(vaultCode(vaultItem));
-    await page.waitForURL((u) => !u.pathname.startsWith('/auth/'), { timeout: 45_000 });
+  // Cognito takes each authenticator code once: another run signing in as the same account
+  // within its 30 seconds gets it refused, so wait for the next code and try again
+  for (let attempt = 1; new URL(page.url()).pathname.startsWith('/auth/verify'); attempt++) {
+    const code = page.locator('#code, input[autocomplete="one-time-code"]').first();
+    await code.fill(vaultCode(vaultItem));
+    const signedIn = await page
+      .waitForURL((u) => !u.pathname.startsWith('/auth/'), { timeout: 15_000 })
+      .then(() => true, () => false);
+    if (signedIn) break;
+    if (attempt >= 3) throw new Error(`${vaultItem}: the authenticator code was refused three times`);
+    await page.waitForTimeout((31 - (Math.floor(Date.now() / 1000) % 30)) * 1000);
+    await code.fill('');
   }
   await page.getByRole('heading', { level: 1 }).first().waitFor({ timeout: 45_000 });
 }
