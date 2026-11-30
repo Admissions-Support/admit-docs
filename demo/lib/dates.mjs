@@ -30,9 +30,13 @@ export function weekdayOnOrAfter(d) {
   return out;
 }
 
-/** A time of day as Admit stores session times: a date-time on a fixed day */
+/**
+ * A time of day as Admit stores session times: a date-time on a fixed day. Not 1970: the UK
+ * kept British Standard Time (GMT+1) all that year, so 08:30 GMT on 1 January 1970 shows as
+ * 09:30 in a UK browser.
+ */
 export function timeOfDay(hhmm) {
-  return `1970-01-01T${hhmm}:00.000Z`;
+  return `2000-01-01T${hhmm}:00.000Z`;
 }
 
 /** A date of birth that makes a child `years` and `months` old on a given date */

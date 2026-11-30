@@ -81,7 +81,7 @@ one after. The town, Kirkbrae, and everyone in it are made up (`demo/data.mjs`).
 | Leo Kowalska | Olivia Kowalska | Nursery, next year, Meadowbank then Riverside | Matched |
 | Amara Okafor | Chidi Okafor | Nursery, next year, Riverside then Little Acorns | Placed; a closed conversation about her start date |
 | Finn Kelly | Siobhan Kelly | Nursery, next year, Meadowbank afternoons | Waiting list; a conversation in progress |
-| Isla Grant | Hamish Grant | Nursery, next year, Meadowbank two full days | Refused (no capacity) |
+| Isla Grant | Hamish Grant | Nursery, next year, Meadowbank two full days | Placement rejected: refused by the council, reason no capacity; Admit then moved her choice to the waiting list (the council's "move to the waiting list" setting is on) |
 | Mateo Pereira | Ana Pereira | Nursery, next year, Riverside afternoons | Withdrawn by the parent |
 | Layla Al-Sayed | Mohammed Al-Sayed | Nursery, next year, Meadowbank mornings | Draft |
 | Idris Rahman | Aisha Rahman | Primary 1, next year, Kirkbrae Primary | Matched (Primary 1 matching has run) |

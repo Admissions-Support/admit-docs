@@ -20,7 +20,8 @@ export const PLAN = [
   { child: 'leo', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'mornings'], ['riverside', 'mornings']], outcome: 'MATCHED' },
   { child: 'amara', year: 'elcNext', form: 'nursery', choices: [['riverside', 'fullWeek'], ['acorns', 'fullWeek']], outcome: 'PLACED' },
   { child: 'finn', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'afternoons']], outcome: 'WAITING_LIST' },
-  { child: 'isla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'twoFullDays']], outcome: 'MARKED_AS_REJECTED', reasons: ['NO_CAPACITY'] },
+  // A council refusal with its reason is "Placement rejected" (MARKED_AS_REJECTED is something else)
+  { child: 'isla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'twoFullDays']], outcome: 'PLACEMENT_REJECTED', reasons: ['NO_CAPACITY'] },
   { child: 'mateo', year: 'elcNext', form: 'nursery', choices: [['riverside', 'afternoons']], outcome: 'WITHDRAWN' },
   { child: 'layla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'mornings']], outcome: 'DRAFT' },
   // Primary 1 is matched (seedSchoolMatching); S1 waits for its matching run

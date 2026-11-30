@@ -24,7 +24,8 @@ function elcYear(y, ids) {
     type: 'elc',
     startDate: iso(start),
     endDate: iso(end),
-    applicationDeadline: iso(date(y + 1, 3, 15)),
+    // Applications close in March, before the year starts in August
+    applicationDeadline: iso(date(y, 3, 15)),
     fundedHoursCap: 1140,
     freezeAfterDeadline: false,
     nonOperatingDays: [
@@ -221,9 +222,10 @@ export async function seedNurseryYears({ admin, state, log }) {
       const opId = String(operation.id ?? operation._id);
       const open = { start: timeOfDay('08:00'), end: timeOfDay('18:00') };
       await admin.patch(`/operations/${opId}`, {
+        // showOnApplicationForm: the nursery is offered to parents choosing where to apply
         ratios: [
-          { ratioId: ids.ratios.twos, maxCapacity: n.capacity.twos },
-          { ratioId: ids.ratios.threeFive, maxCapacity: n.capacity.threeFive },
+          { ratioId: ids.ratios.twos, maxCapacity: n.capacity.twos, showOnApplicationForm: true },
+          { ratioId: ids.ratios.threeFive, maxCapacity: n.capacity.threeFive, showOnApplicationForm: true },
         ],
         maxPhysicalCapacity: n.capacity.twos + n.capacity.threeFive,
         openingHours: Object.fromEntries(allDays.map((d) => [d, weekdays.includes(d) ? open : null])),
