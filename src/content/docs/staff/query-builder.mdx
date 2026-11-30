@@ -1,0 +1,90 @@
+---
+title: Query Builder
+description: Build your own list of applications, locations, extra hours bookings or payments, then save it as a template and export it.
+audience: staff
+appRoutes:
+  - /reporting
+  - /reporting/query-builder/new
+  - /reporting/query-builder/:id
+  - /reporting/query-builder/:id/run
+sidebar:
+  order: 70
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The Query Builder makes a list of your own: you choose what to list, add rules to narrow it down, and pick the columns. Save it as a template to run it again, and export it as a CSV file. For the ready-made reports, see [Reports](/staff/reports/).
+
+You need the **Reporting** permission (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+
+## Build and run a query
+
+<Steps>
+
+1. Open **Reporting** and select **Launch query builder**.
+
+2. Under **Step 1**, choose what to **Report on**:
+   - **Applications**, for **ELC**, **Primary** or **Secondary**
+   - **Locations**, for **ELC** or **School**
+   - **Extra Nursery Bookings**
+   - **Transactions**: extra hours payments and refunds
+
+3. Under **Step 2**, choose a condition in **Select a Condition…** and the value it must have. For example, **School Year** and the year.
+
+4. To add another rule, select **Add rule**. To give a choice of rules, select **Or group** and add the rules inside it.
+
+5. Select **Run query**, or press Ctrl and Enter (⌘ and Enter on a Mac).
+
+</Steps>
+
+![The Query Builder listing ELC applications for one school year, with the results below](./img/query-builder-results.png)
+
+The results show under **Output**, with how many rows matched.
+
+## How rules combine
+
+- The rules in the main list must all be true.
+- Inside an **Or group**, any one rule can be true. The group as a whole must be true along with the main list.
+- If the main list has the same condition twice, only the last one counts. **Location**, **Choice**, **Choice Status** and **Session Type** are the exception: they describe one choice, so repeating them means "any of these".
+- Archived applications are always left out.
+
+## Choose the columns
+
+<Steps>
+
+1. Select **Toggle columns**.
+
+2. Tick the columns you want. **Search columns** finds one, and **Select all** ticks a whole section.
+
+3. Select **Save columns** to keep them in the template.
+
+</Steps>
+
+The same columns go into the export.
+
+## Save a query as a template
+
+<Steps>
+
+1. Select **Save template**.
+
+2. Enter a **Template name**.
+
+3. Choose who can use it:
+   - **Organisation wide**: everyone with **Reporting** can see, run and change it.
+   - **Nursery wide**: only nursery staff can see it. A council can have one.
+   - Neither: only you.
+
+4. Select **Save**.
+
+</Steps>
+
+![The Save template dialog with a template name and the Organisation wide and Nursery wide options](./img/query-builder-save-template.png)
+
+Saved templates are listed under **Query builder templates** on **Reporting**. **Include organisation-wide templates** shows other people's shared templates too. Each row has **View**, to change it, and **Run**, which runs it straight away.
+
+Only the person who made a template can change or delete it, unless it is shared. Anyone else who opens it can use **Clone template** to make their own copy.
+
+## Export the results
+
+Select **Export to CSV**. Admit exports every matching row, not only the page on screen, with the columns you chose. A large export can take a while: **Cancel** stops it.
