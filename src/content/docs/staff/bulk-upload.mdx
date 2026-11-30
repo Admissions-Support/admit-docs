@@ -1,0 +1,112 @@
+---
+title: Bulk upload
+description: Add many nursery, primary or secondary applications at once from a CSV file, and fix the rows Admit can't take.
+audience: staff
+appRoutes: ["/applications/bulk-upload", "/applications-primary/bulk-upload", "/applications-secondary/bulk-upload"]
+sidebar:
+  order: 11
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Bulk upload adds many applications at once from a spreadsheet saved as a CSV file. Nursery uploads and school uploads work differently, so each has its own section.
+
+## Before you start
+
+- You need the **Create application** permission.
+- Save your spreadsheet as a CSV file of 10 MB or less. In Excel, choose File, Save As, "CSV UTF-8 (Comma delimited)".
+- Parents aren't emailed by an upload. To tell them, invite them afterwards (see [What happens next](#what-happens-next)).
+
+## Nursery applications
+
+The nursery upload checks every row first and saves nothing until you import.
+
+<Steps>
+
+1. On **ELC Applications**, select **New application**, then **Bulk upload**. **Upload nursery applications** opens.
+
+2. Choose the **School year to import into**.
+
+3. Select **Download the template** and fill it in, one row per child. Keep the column headings; the columns can be in any order. The example row, marked EXAMPLE, is always skipped.
+
+4. Select **Choose file**, or drag the file onto the box. Admit checks each row against your nurseries, sessions and cohorts for that school year.
+
+5. Read the result: how many rows are ready and how many to fix. Each row to fix shows its **Row**, **Child** and **What to fix**.
+
+6. Select **Import** with the number of rows ready. The other rows aren't imported.
+
+7. Fix the other rows: download the rows to fix, correct them in Excel and upload that file the same way.
+
+</Steps>
+
+![Upload nursery applications, with the school year, Download the template and the box to choose a file](./img/bulk-upload-nursery.png)
+
+### The columns every row needs
+
+- Child Surname, Child Forename, Child DOB, Child Gender
+- Cohort Name, Looked After Child (LAC)
+- Postcode, House number, Street, City, Address is in Local Authority
+- 1st Choice SEED Code, 1st Choice session name, 1st Choice 2FD days requested (if applicable)
+
+The values must be in these forms:
+
+- Dates are day first, such as 05/03/2021 or 5-Mar-21.
+- Gender: male or female, M or F, or boy or girl.
+- Yes or no columns: TRUE or FALSE, or Yes, No, Y or N.
+
+### Children already in Admit
+
+Admit adds the application to a child it already holds only when it is sure. That needs one of:
+
+- the same SEEMiS number, name and date of birth
+- the same name and date of birth, and the same postcode or carer email
+
+When only the name and date of birth match, the row comes back to fix. It names the child and says: "Check it is the same child, then add the application by hand."
+
+### Why a row comes back to fix
+
+Each reason names the column. For example:
+
+- a required column is empty
+- the postcode isn't a UK postcode
+- the cohort isn't one of the council's cohorts
+- the child's date of birth doesn't fit the school year
+- the ID number already belongs to another child
+- the child is on an earlier row of the same file
+- the child already has an application for that school year
+- a choice, session, day or allowance doesn't fit the nursery
+
+## Primary and secondary applications
+
+<Steps>
+
+1. On **Primary Applications** or **Secondary Applications**, select **New application**, then **Bulk upload**. **Upload applications** opens.
+
+2. Choose the **School year to import into**.
+
+3. Select **Download the sample CSV**. Your file must have the same columns as the sample, in the same order.
+
+4. Select **Choose file**, or drag the file onto the box.
+
+5. Select **Add applications**.
+
+</Steps>
+
+![Upload applications for schools, with the school year, Download the sample CSV and the box to choose a file](./img/bulk-upload-school.png)
+
+Every row needs Year Stage, Surname, Forename, DOB, Gender, Postcode, House number/name, Street, City, a valid UPRN, Eastings and Northings.
+
+- If any value in the file is wrong, nothing is added. Admit lists each problem with the application, the field and the value.
+- A row can still be skipped. For example, it has no street, no cohort fits the child or the year stage isn't valid.
+- School uploads don't look for children already in Admit: every row adds a new child.
+
+## What happens next
+
+- Each imported application is **Submitted**. A nursery row with a choice allocated in the file is placed straight away.
+- New children are added with the carer email from the file. When a parent signs up with that email, the child moves to their account.
+- To invite parents now, select the applications on the list and open [Apply an action](/staff/acting-on-several-applications/). Use **Message applicants** with **Invite parent to application**.
+
+## Rules
+
+- One nursery import runs at a time for each school year. If someone else is importing, Admit says **An import is already running**.
+- A nursery import that stops making progress for 15 minutes is marked as stopped. Start a new upload; rows already imported stay.
