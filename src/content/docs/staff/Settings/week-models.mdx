@@ -1,0 +1,45 @@
+---
+title: Week models
+description: Set the attendance years nurseries offer, such as term time or 50 weeks, and the funded hours each gives.
+audience: staff
+appRoutes:
+  - /settings/week-models
+  - /settings/week-models/new
+  - /settings/week-models/:id
+sidebar:
+  order: 102
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A week model is the shape of a child's year at nursery, such as term time or all year. Some screens call it a funding pattern. Each nursery session uses a week model (see [Locations](/staff/locations/#sessions)), and parents choose a session. Admit works out a child's funded hours from the week model and the days the nursery is closed.
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create setting** to add a week model
+- **Update setting** to change one
+- **Delete setting** to delete one
+
+## Add or change a week model
+
+<Steps>
+
+1. Open **Settings** and select **Week Models**.
+
+2. Select **Add model**, or select a week model to change it. A panel opens.
+
+3. Enter the **Week model name** and the **Hours per week**: the funded hours it gives each week.
+
+4. Optionally, add a link in **Additional reading**. Parents open it from the model's name.
+
+5. Select **Create**, or **Save**.
+
+</Steps>
+
+![The Edit week model panel for 38 weeks (term time), with 30 hours per week](./img/week-models-edit.png)
+
+## Delete a week model
+
+Open it and select **Delete week model**. You can't delete a week model while a location's session uses it.

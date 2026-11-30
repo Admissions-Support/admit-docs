@@ -1,0 +1,116 @@
+---
+title: School years
+description: Set up each school year's dates, the cohorts in it, its intakes and deadlines, closed days and funded hours.
+audience: staff
+appRoutes:
+  - /settings/terms/elc
+  - /settings/terms/elc/new
+  - /settings/terms/elc/:id
+  - /settings/terms/schools
+  - /settings/terms/schools/new
+  - /settings/terms/schools/:id
+sidebar:
+  order: 103
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A school year is the year parents apply for. It sets which children can apply (by date of birth), when they can start, and the deadlines. Nurseries and schools have their own school years:
+
+- **School Years (ELC)**: nursery school years. ELC is early learning and childcare.
+- **School Years (P/S)**: primary and secondary school years.
+
+Every application, location set-up and report belongs to a school year.
+
+![The nursery school years list with two years, their dates and a check that found 1 birth date gap](./img/school-years-list.png)
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create setting** to add a school year
+- **Update setting** to change one
+- **Delete setting** to delete one
+
+The cohorts must exist first (see [Cohorts](/staff/settings/cohorts/)).
+
+## Add the next school year
+
+The easiest way is to copy the current year.
+
+<Steps>
+
+1. Open **Settings** and select **School Years (ELC)** or **School Years (P/S)**.
+
+2. Select **Add school year**.
+
+3. Choose the **School year to copy**. The dialog lists what is copied and what isn't.
+
+4. Select **Copy school year**. To start from nothing instead, select **Set up a blank school year**.
+
+5. The copy opens. Rename it and check its dates, then save.
+
+</Steps>
+
+![The New school year dialog: it copies the cohorts, intakes, funded hours cap and each location's sessions and capacity, but not the closed days](./img/school-years-copy.png)
+
+A copy moves every date on by one year. It copies:
+
+- the cohorts and their date of birth ranges
+- the intakes, deadlines and eligibility
+- for nursery years, the funded hours cap, and each location's sessions and capacity
+
+It doesn't copy the closed days. Add them to the new year.
+
+The copy stays linked to the year it was copied from. Applications that move on to the new year keep their placement preferences.
+
+## The parts of a school year
+
+Open a school year from the list to change it. Changes reach every location and application that uses the year. Save with **Save changes** in the bar at the bottom.
+
+### School year
+
+- **School year name**, **Start date** and **End date**.
+- Names must be different from the council's other school years of the same kind. Two school years of the same kind can't overlap.
+
+### Cohorts
+
+**Cohorts to include**: the cohorts in this school year. For each, enter **Date of birth from** and **Date of birth to**: children born in that range are in the cohort.
+
+Admit checks the ranges. If some birth dates fall in no cohort, it shows **Some children aren't in any cohort** with the dates. Those children can't apply for the school year. The list shows the same check as a birth date gap.
+
+### Eligibility
+
+The **School year** card sets the dates and the **Application deadline** for cohorts that don't use intakes.
+
+**Freeze applications after deadline**: once the deadline passes, parents can't change an application they've submitted for this school year.
+
+An **Intake** is a start point during the year, such as August, January or April. Each intake has:
+
+- an **Intake name**, **Start date**, **End date** and **Application deadline**
+- under **Child eligibility**, a date of birth range for each cohort that uses intakes
+- **From child's birthday**: tick it to let a child become eligible from their birthday, rather than from the start of the intake
+
+Select **Add intake** to add one. A school year needs at least one intake. Removing a saved intake asks you to confirm.
+
+![An intake on a nursery school year, with its name, dates, application deadline and the date of birth range for 2 year olds](./img/school-years-intake.png)
+
+The council decides the deadlines. Reports count applications submitted after a deadline as **After close date** (see [Reports](/staff/reports/)).
+
+### Non-operating days (nursery years)
+
+Days every nursery is closed, such as Christmas and the school holidays. Each location gets them all, and can add its own (see [Locations](/staff/locations/#non-operating-days)).
+
+Closed days don't count towards a child's funded hours, and extra hours can't be booked on them. They don't change how many places a location has. Leave **Funding patterns** empty to close for everyone, or choose the week models a day closes for.
+
+### Funded hours cap (nursery years)
+
+The most funded hours a child gets in the school year. It is shared across the intakes by the days each is open, so a child who starts later gets a smaller share. Hours over the cap aren't blocked: they aren't funded.
+
+## Delete a school year
+
+Open it and select **Delete school year**, then type DELETE to confirm. Deleting can't be undone.
+
+:::danger[Deleting removes the year's applications]
+Deleting a school year also deletes its applications, and every location's sessions and set-up for that year.
+:::

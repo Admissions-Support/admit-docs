@@ -1,0 +1,116 @@
+---
+title: Application forms
+description: Set up the form parents fill in for each cohort and school year, its questions, and how its applications are scored for matching.
+audience: staff
+appRoutes:
+  - /settings/application-templates
+  - /settings/application-templates/new
+  - /settings/application-templates/:id/overview
+  - /settings/application-templates/:id/questions
+  - /settings/application-templates/:id/additional-questions
+  - /settings/application-templates/:id/matching-criteria
+sidebar:
+  order: 108
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+An application form is what parents fill in to apply. Each form is for a type of place (nursery, primary or secondary), for some cohorts and school years. Parents see the form for their child's cohort, in each of the form's school years, while it is shown to parents. The form also holds the matching criteria that score its applications.
+
+![Application Forms listing three forms, with their type, cohorts, school years and whether parents see them](./img/application-forms-list.png)
+
+**Parents** in the list shows **Shown to parents**, or **Staff only** for a form that is turned off.
+
+## Before you start
+
+Every member of staff can change application forms. Forms can't be deleted: turn one off instead.
+
+## Add a form
+
+<Steps>
+
+1. Open **Settings** and select **Application Forms**.
+
+2. Select **Add form**.
+
+3. Choose the **Application type**: **ELC**, **Primary** or **Secondary**.
+
+4. Enter the **Application form name** and, optionally, an **Application description**.
+
+5. Choose the **Cohort(s)** and **School year(s)** it is for.
+
+6. Select **Create**. The form opens, with four tabs.
+
+</Steps>
+
+## Overview
+
+- **Form details**: the type, name, description, cohorts and school years. Take a school year off to stop new applications on this form for that year.
+- **Additional criteria**: yes or no statements a child must meet to be eligible, beyond their date of birth. Turn on **Enable additional criteria** and choose **Any statement true** or **All statements are true**. Add each **Statement** with **Add criteria**.
+- **Availability**: **Enable template** shows the form to parents. Turned off, parents don't see it, but staff can still use it.
+
+Changing the additional criteria changes existing applications on the form. A statement you remove loses its answers. A statement you add is answered "no" on every existing application.
+
+## Questions
+
+The standard questions, by section: **Child details**, **Parent/Carer Details**, household details, **Placement Preferences** and **Additional Details**.
+
+- Questions marked **System** are always on.
+- Questions marked **Optional** can be turned on or off with **Enable**. The change saves straight away. The optional questions include **Can collect child?**, **Emergency Contact** and **Place of Work/Training/Education**.
+
+## Additional Questions
+
+Questions of your own, added to the end of the form.
+
+<Steps>
+
+1. Select **Add question**.
+
+2. Enter the **Question label**.
+
+3. Choose the **Question type**: **Checkbox**, **Radio**, **Paragraph text** or **Text input**. For **Checkbox** and **Radio**, add each answer with **Add option**.
+
+4. Select **Save**.
+
+</Steps>
+
+To remove a question, open it and select **Remove**. Admit asks you to confirm. It comes off the form straight away.
+
+## Matching criteria
+
+**Matching Criteria** sets how applications on this form are scored. Matching gives places to the highest scores first, in each round.
+
+![The Matching Criteria tab for the nursery form, with a weight out of 100 for each criterion](./img/application-forms-matching-criteria.png)
+
+<Steps>
+
+1. Open the form and select **Matching Criteria**.
+
+2. For each criterion, tick **Used for matching** and set its weight out of 100, from **Less** to **More**.
+
+3. Check **Outcome**, which shows the criteria in order of weight.
+
+4. Select **Save changes**. **Reset to default** goes back to the weights last saved.
+
+</Steps>
+
+Weights are the only thing that sets priority. A rule such as "siblings first" only holds if siblings has the highest weight. A criterion used for matching must have a weight above 0.
+
+The criteria, and the weights a new form starts with:
+
+| Criterion | Nursery forms | School forms |
+| --- | --- | --- |
+| Lives in local authority area | 100 | 100 |
+| Current location | 100 | |
+| Siblings attending | 75 | 50 |
+| Date of birth | 25 | |
+| Split placement | 25 | |
+| In catchment | | 80 |
+| Baptised (denominational schools only) | | 70 |
+| Attending feeder location | | 60 |
+| Distance to location | | 10 |
+| In associated location's catchment | 0 | |
+| Additional support needs | | 0 |
+| Ballot (random selection) | 0 | 0 |
+
+**Ballot (random selection)** is a tiebreaker: a random number that separates children with the same score. The council decides every weight.
