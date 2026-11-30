@@ -26,8 +26,10 @@ Knowledge Base, and so it can be wiped and rebuilt every time without touching a
 | Step | Command | Status |
 | --- | --- | --- |
 | Set it up (once; safe to run again) | `npm run demo:bootstrap` | Ready |
-| Wipe its data | `npm run demo:reset` | Building |
-| Fill it with made-up data | `npm run demo:seed` | Building |
+| Wipe its data (dry run without `-- --yes`) | `npm run demo:reset -- --yes` | Ready |
+| Fill it with made-up data (about 7 minutes) | `npm run demo:seed` | Ready |
+| Check each application ended where the seed meant | `npm run demo:verify` | Ready |
+| Run Admit locally as the demo council and sign in | `npm run demo:check` | Ready |
 | Retake every screenshot and clip | `npm run capture` | Building |
 
 `demo/config.mjs` names the council, its accounts and dev's settings. Every script checks it is
@@ -44,6 +46,46 @@ the API can't do them:
 2. The first Admin's invite, for the same reason. The invite is then accepted through the API's
    real sign-up, like any other.
 3. Wiping the demo council's data before a new seed (the API can't delete most records).
+
+Parents confirm their email with the code from the E2E test mailbox, as a parent would from their
+inbox. Every account, parents included, gets authenticator two-factor (Admit refuses requests from
+accounts without it); the secret goes on the account's vault item.
+
+### What the demo council holds after a seed
+
+Dates follow the day the seed runs: "this year" is the school year running now, "next year" the
+one after. The town, Kirkbrae, and everyone in it are made up (`demo/data.mjs`).
+
+- **Places:** Meadowbank Nursery and Riverside Early Learning Centre (council), Little Acorns
+  Nursery (partner provider), Hilltop Childminding (childminder), in the areas Kirkbrae North and
+  South; Kirkbrae Primary, St Bride's Primary (denominational) and Kirkbrae High School.
+- **Settings:** 2 year olds, 3 and 4 year olds, deferred entry, Primary and Secondary cohorts;
+  38 and 50 week models; ratios; Mornings, Afternoons, Two full days and Five full days; nursery
+  years with August, January and April intakes; schools years with Primary 1 and S1 intakes;
+  three application forms; three tags.
+- **Staff** (sign-ins in the vault as "Admit demo – …"): Alex Morgan and Jordan Reid (Admin),
+  Hannah Brodie (nursery staff, Meadowbank), Callum Watt (school staff, Kirkbrae Primary),
+  Leah Thomson (read only), Priya Nair (partner provider, Little Acorns).
+- **Families** (vault: "Admit demo – parent …"), and where each child's application ends up:
+
+| Child | Parent | Application | Where it ends up |
+| --- | --- | --- | --- |
+| Zara Rahman | Aisha Rahman | Nursery, this year, Meadowbank mornings | Granted; 4 extra afternoons booked, part paid, one cancelled; a conversation about them |
+| Ruby Mackenzie | Tom Mackenzie | Nursery, this year, Riverside afternoons | Granted; 2 extra mornings, paid in full |
+| Noah Johnston | Emma Johnston | Nursery, this year, Little Acorns two full days | Granted; funding request waiting for the partner provider |
+| Ella Duncan | Kirsty Duncan | Nursery, this year, Hilltop Childminding | Placed; grandmother Margaret Duncan is a trusted contact |
+| Leo Kowalska | Olivia Kowalska | Nursery, next year, Meadowbank then Riverside | Matched |
+| Amara Okafor | Chidi Okafor | Nursery, next year, Riverside then Little Acorns | Placed; a closed conversation about her start date |
+| Finn Kelly | Siobhan Kelly | Nursery, next year, Meadowbank afternoons | Waiting list; a conversation in progress |
+| Isla Grant | Hamish Grant | Nursery, next year, Meadowbank two full days | Refused (no capacity) |
+| Mateo Pereira | Ana Pereira | Nursery, next year, Riverside afternoons | Withdrawn by the parent |
+| Layla Al-Sayed | Mohammed Al-Sayed | Nursery, next year, Meadowbank mornings | Draft |
+| Idris Rahman | Aisha Rahman | Primary 1, next year, Kirkbrae Primary | Submitted |
+| Erin Kelly | Siobhan Kelly | Primary 1, next year, St Bride's then Kirkbrae Primary | Submitted |
+| Lewis Grant | Hamish Grant | S1, next year, Kirkbrae High School | Submitted; an open conversation |
+
+To show something the seed doesn't make, add it to the seed (`demo/seed/`) rather than by hand,
+so the next update has it too.
 
 `demo:bootstrap` also brings the Admin's login permission groups into line with its role, as
 Admit does when a role changes.
