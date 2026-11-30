@@ -18,11 +18,11 @@ export default defineConfig({
     '/docs/benh/benh': '/staff/extra-hours/',
     '/docs/benh/bookings': '/parents/book-extra-hours/',
     '/docs/benh/reports': '/staff/reports/',
-    '/docs/category/settings': '/staff/settings/school-year/',
+    '/docs/category/settings': '/staff/settings/school-years/',
     '/docs/Settings-pages/application-forms': '/staff/settings/application-forms/',
-    '/docs/Settings-pages/school-year': '/staff/settings/school-year/',
-    '/docs/Settings-pages/session-type': '/staff/settings/session-type/',
-    '/docs/Settings-pages/structural-elements': '/staff/settings/structural-elements/',
+    '/docs/Settings-pages/school-year': '/staff/settings/school-years/',
+    '/docs/Settings-pages/session-type': '/staff/settings/session-types/',
+    '/docs/Settings-pages/structural-elements': '/staff/settings/week-models/',
   },
   integrations: [
     starlight({
