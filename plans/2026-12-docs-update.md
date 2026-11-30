@@ -100,6 +100,12 @@ Every existing page moves into the structure above and is rewritten in the new s
 
 ## Decided
 
+- **Release date:** not set; the new version of Admit goes out in the coming weeks (Josh, 30 November 2026). The Knowledge Base goes public with it.
+- **Reports built for West Lothian** (Applications by School, Nursery Capacity by Pattern, Nursery Applications by Location) are available to every council: document them like any other report (Josh, 30 November 2026).
+- **Partner providers get one page** (Josh, 30 November 2026).
+- **Parents can apply online in production** (Josh, 30 November 2026): the parent pages describe applying.
+- **Review:** each section is drafted on its own pull request into `docs/overhaul-docs-update`, with a Vercel share link, and reviewed by David through that section's Linear ticket (GA-7196 parents, GA-7197 staff, GA-7198 partner providers, GA-7199 reference). His feedback is made on the same pull request before it merges (Josh, 30 November 2026).
+
 - **Starlight, hosted on Vercel** (Josh, 30 November 2026). The site moved from Docusaurus to Starlight on this branch. Vercel builds the previews now; `kb.admit.app` moves from Netlify to Vercel when the new version is released.
 - **Josh's agent drafts, David reviews** (Josh, 30 November 2026).
 - **Screenshots come from an Admit organisation on dev**, with made-up data modelled on West Lothian's set-up (Josh, 30 November 2026).
@@ -108,9 +114,7 @@ Every existing page moves into the structure above and is rewritten in the new s
 
 ## Open questions (for Josh)
 
-- **Release date** of the new version.
-- **Council-specific pages.** Some reports (Applications by School, Nursery Capacity by Pattern, Nursery Applications by Location) were built for West Lothian. Document them for everyone, or mark them?
-- **Partner providers.** Is a single page enough, or do they need a section?
+- (none: answered 30 November 2026, see Decided)
 
 ## Unconfirmed
 
