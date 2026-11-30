@@ -1,0 +1,77 @@
+---
+title: Applications lists
+description: The ELC, primary and secondary applications lists, what their columns and marks mean, and who sees what.
+audience: staff
+appRoutes: ["/applications", "/applications-primary", "/applications-secondary"]
+sidebar:
+  order: 5
+lastVerified: 2026-11-30
+---
+
+Admit keeps applications in three lists, one for each stage of education. Each list shows one school year at a time.
+
+| List | What it holds |
+| --- | --- |
+| **ELC Applications** | Early learning and childcare (ELC): nursery and childminder places |
+| **Primary Applications** | Primary school places, such as Primary 1 |
+| **Secondary Applications** | Secondary school places, such as S1 |
+
+![ELC Applications for next school year, with each child's status and choices](./img/applications-lists-elc.png)
+
+## Choose the school year
+
+Use **School year** at the top of the page. ELC lists use the nursery school years, and the primary and secondary lists use the schools years. Admit remembers your choice for each list in this browser, and the [Overview](/staff/overview/) counts the same year.
+
+## The columns
+
+| Column | What it shows |
+| --- | --- |
+| **Applicant** | The child's name and home address, with any marks (below) |
+| **Status** | The application's status. [Statuses](/staff/statuses/) explains each one |
+| **DOB** | The child's date of birth |
+| **Intake** (ELC) | The intake and the cohort, such as "August intake, 3 and 4 year olds" |
+| **Stage/start** (primary and secondary) | The year stage, such as Primary 1, and the start date |
+| **First choice**, **Second choice**, **Third choice** | The nursery or school, and that choice's status |
+| **Prescribed placement** | A place the council offered that the parent didn't choose |
+| **Created at** | When the application was started |
+
+**Columns** adds more, such as **To do**, **Parent/carer**, **Notes**, **Additional needs**, **Home language**, **Current setting**, **Siblings** and **Last updated**. [Tables](/staff/tables/) explains how to show, hide and order them.
+
+On the ELC list, **Layout** has **Choice days and times**, which shows each choice's days and sessions under its status.
+
+![Primary Applications with year stage, start date and each school choice's status](./img/applications-lists-primary.png)
+
+## Marks beside a name
+
+Hover over a mark to see what it means:
+
+- A note mark: something to check, such as **Address needs reviewing**, **Moving to area** or **LAC**. LAC is a looked-after child subject to a court decision.
+- A red flag: **Flagged**. Staff flag an application from its quick view. Admit also flags an application submitted after matching has first run for its school year.
+- An arrow: the child has been progressed to another school year, such as **Progressed to "Nursery 2027-28"**.
+
+## Open an application
+
+- Select a row to open its [quick view](/staff/the-application-quick-view/).
+- The row's menu (⋮) has **View child**, **Quick view**, **View full application** and **Message parent or carer**.
+
+## Filters
+
+Each list has **Filters**:
+
+- ELC: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Intakes**, **Cohorts**, **Eligible for deferral**, **DOB** and **Looked after**.
+- Primary and secondary: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Year stages**, **DOB** and **Looked after**.
+
+The search box finds an applicant by name.
+
+## Who sees what
+
+- Each list shows in the sidebar only to staff whose role covers it.
+- Nursery and school staff limited to their own nursery or school see only its applications. The list opens already filtered to it.
+- **New application** and **Run matching** need the **Create application** permission.
+- Staff without **Update application** can open and read an application, but not change it.
+
+## Related pages
+
+- [The application quick view](/staff/the-application-quick-view/)
+- [Matching and placing](/staff/matching-and-placing/)
+- [Acting on several applications](/staff/acting-on-several-applications/)

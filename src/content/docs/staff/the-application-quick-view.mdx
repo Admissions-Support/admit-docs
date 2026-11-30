@@ -1,0 +1,103 @@
+---
+title: The application quick view
+description: What the quick view shows about an application, and how to change choices, start dates, notes, tags and who it is assigned to.
+audience: staff
+appRoutes: ["/applications/:id/overview", "/applications-primary/:id/overview", "/applications-secondary/:id/overview"]
+sidebar:
+  order: 6
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The quick view opens over an applications list when you select a row. It shows what is still to do on the application and lets you work on it without leaving the list.
+
+![The quick view for Leo Kowalska, open over ELC Applications, with Needs attention at the top](./img/the-application-quick-view-leo.png)
+
+## Move through the list
+
+- The top line says where you are, such as "4 of 6 in ELC applications".
+- **Previous application** and **Next application** (the arrows), or the arrow keys, move to the next row without closing the quick view.
+- **View application** opens the full application form, and **Message parent** starts a conversation with the parent. The menu (⋮) has the rest (below).
+- Hover over a name, date of birth, email, phone number or address to copy it.
+
+## Needs attention
+
+At the top, the quick view lists what is still to do, grouped by whose move it is:
+
+- **Needs attention**: your move. For example **Confirm placement at** a matched nursery, **Verify qualifying criteria evidence**, **Resolve a suspected duplicate** or **Open message**. **Go to** takes you to the part of the quick view that deals with it, and **Open** opens the message.
+- **Waiting on parent**: such as **Accept the place at** a placed nursery.
+- **Waiting on partner provider**: a partner provider still has to approve the placement, or has rejected it.
+
+When nothing is left to do, this part doesn't show.
+
+![The quick view for Amara Okafor, waiting on the parent to accept the place](./img/the-application-quick-view-waiting-on-parent.png)
+
+## The details
+
+| Row | What it is | What you can do |
+| --- | --- | --- |
+| **Status** | The application's [status](/staff/statuses/) | Read only. Change a choice's status instead |
+| **Date of birth** | With the child's age | |
+| **Year stage** | Primary and secondary only | |
+| **Start date** | When the child starts | Select it to see **Eligible from** and **Start from**, or tick **Override start date** to set another **Start date** |
+| **Assigned to** | The parent account the application belongs to | Select it to assign it to another email (see below) |
+| **Tags** | The council's application tags | Select it to search for a tag, or type a new one |
+
+Under them, **Notes** holds the council's notes on the application. Select **Add a note** (or **Edit**), write the note and select **Save note**.
+
+### Assign the application to a parent
+
+<Steps>
+
+1. Select **Assigned to**.
+
+2. In **Invite by email**, choose one of the carers on the application or type an email address. If someone already has an account with that email, the application is assigned to them straight away.
+
+3. Select **Save email**, then confirm. The parent is emailed unless you untick the box.
+
+</Steps>
+
+When the email has no account yet, **Send invitation** (or **Resend invitation**) emails them an invitation to take over the application.
+
+## Choices
+
+**Choices** shows each choice as a card, in the parent's order, and how many are decided. Each card has:
+
+- the nursery or school, and its status. Select the status to change it: see [Statuses](/staff/statuses/).
+- for ELC, the sessions and days, such as "Mornings, 38 weeks (term time)" and the times.
+- the score, and which matching criteria the child meets.
+- **Reserve place**: holds the place whatever happens to the other choices. It saves as soon as you switch it, and switching it off puts the choice back to its status before.
+- **Override score**: tick what applies to the child for this choice, such as **Child is in catchment area**. The application isn't changed, but matching scores the child on these. Every change is logged.
+
+Refused choices, and the other choices once one is placed, fold down to one line.
+
+### Prescribed placement
+
+A prescribed placement is a place the council offers that the parent didn't choose. Select **Add** under **Prescribed placement**, choose the nursery, childminder or school, then **Add prescribed choice**. [Start an application for a family](/staff/start-an-application-for-a-family/) has the rules.
+
+## Activity
+
+**Activity** lists what happened to the application, newest first: who changed what, and when. Select the "more" link to see older entries.
+
+## The menu (⋮)
+
+| Item | What it does | Who sees it |
+| --- | --- | --- |
+| **View child** | Opens the child's page | Staff who can update applications |
+| **Download application** | Downloads the application as a PDF | Everyone who can see it |
+| **Rescore application** | Works out the scores again with the current rules | Staff who can create applications |
+| **Withdraw application** | Withdraws it, after you confirm | Staff who can update applications |
+| **Re-submit application** | Shows instead of Withdraw on a withdrawn application | Staff who can update applications |
+| **Delete application** | Deletes it, after you confirm | Staff who can delete applications |
+
+Withdrawing asks **Withdraw this application?** and says: "You can re-submit it later, but it goes through scoring and matching again."
+
+## Flag an application
+
+Select the flag beside the child's name to flag the application, and again to unflag it. A flagged application shows a red flag on the list.
+
+## Rules
+
+- Staff without **Update application** see the quick view without the controls that change things.
+- Withdrawing frees any place the application held: every choice becomes **Not matched**.
+- Parents can withdraw their own application until the school year's application deadline. After it, they have to ask the council. Staff can withdraw at any time.
