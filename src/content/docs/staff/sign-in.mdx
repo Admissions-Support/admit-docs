@@ -1,0 +1,114 @@
+---
+title: Sign in and two-factor authentication
+description: How council staff accept an invitation, sign in with a password and a code, and reset a forgotten password.
+audience: staff
+appRoutes: ["/auth/sign-in", "/auth/verify", "/auth/mfa-setup", "/auth/create-account", "/auth/forgotten-password", "/auth/reset-password", "/user-profile"]
+sidebar:
+  order: 1
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Every member of council staff signs in to Admit with their email address, a password and a code. The code comes from two-factor authentication, which every staff account must have.
+
+## Before you start
+
+You need an invitation. Staff can't create their own account: an Admin at the council invites you from **Platform Users**. The sign-in page says **Don't have an account? Contact your team administrator.**
+
+## Accept your invitation
+
+The invitation email has a link to create your account. The link works for 7 days. If it has expired, ask the Admin to send it again: a new invitation works for another 7 days.
+
+<Steps>
+
+1. Open the link in the invitation email. The page says **Hi** and your first name, then **You have been invited to create an account.**
+
+2. Check your **First name**, **Last name** and **Email**.
+
+3. Choose a password and type it again in **Confirm password**. The password rules are below.
+
+4. Tick **I have read and agree to the privacy policy**, then create your account.
+
+5. Set up two-factor authentication (see below).
+
+</Steps>
+
+If the link has expired or was already used, the page says **Invalid invitation code**. Ask the Admin for a new invitation.
+
+## Sign in
+
+![The staff sign-in page with Email, Password, Trust this device and Sign in](./img/sign-in-sign-in.png)
+
+<Steps>
+
+1. Go to your council's Admit staff address and enter your **Email** and **Password**.
+
+2. Tick **Trust this device** only if nobody else uses the computer. The page says **Only tick this if nobody else uses it.**
+
+3. Select **Sign in**.
+
+4. On **Enter your sign-in code**, enter the code. Admit says where it comes from:
+   - an authenticator app: **Open your authenticator app and enter the 6-digit code it shows for this account.**
+   - email or a text message: Admit says where it sent the code.
+
+</Steps>
+
+You land on the [Overview](/staff/overview/).
+
+## Set up two-factor authentication
+
+The first time you sign in, Admit asks how you want to get your code, on **Set up two-factor authentication**. Choose one:
+
+- **Email**: "We email you a code each time you sign in."
+- **Authenticator app**, marked **Most secure**: an app on your phone, such as Google Authenticator or Microsoft Authenticator, shows the code.
+- **Use SMS instead**, marked **Less secure**: a text message to your mobile.
+
+Follow the steps that open under your choice. If you choose an authenticator app, keep the phone: you need it every time you sign in.
+
+## Passwords
+
+Your password must have:
+
+- at least 12 characters
+- at least 1 number
+- at least 1 special character, such as ! or ?
+- at least 1 capital letter and 1 lowercase letter
+
+It must not be a common password. Admit ticks off each rule as you type.
+
+### Change your password
+
+<Steps>
+
+1. Select your name at the bottom of the sidebar, then your email address at the top of the menu. **Your Details** opens.
+
+2. Under **Change password**, enter your **Current password**, then the **New password** twice.
+
+3. Select **Update password**.
+
+</Steps>
+
+### Forgotten password
+
+<Steps>
+
+1. On the sign-in page, select **Forgot your password?**
+
+2. On **Reset your password**, enter the email you sign in with. If it has an account, Admit emails a link to set a new password.
+
+3. Open the link and **Set a new password**.
+
+</Steps>
+
+The link works for 1 hour, and only once. An old or used link shows **This link doesn't work**: ask for a new one.
+
+## Rules
+
+- Admit signs you out after 4 hours with no activity in any of your Admit tabs.
+- If you lose the phone or email you get codes on, ask an Admin to reset your two-factor authentication. Staff whose user group can suspend users can do this from **Platform Users**.
+- A change to your permissions takes effect the next time you sign in.
+
+## If something goes wrong
+
+- **Invalid invitation code**: the invitation expired (after 7 days) or was used. Ask for a new one.
+- **This link doesn't work**: the password reset link is over an hour old or was used. Ask for a new one.
