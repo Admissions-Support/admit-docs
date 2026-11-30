@@ -13,7 +13,8 @@
     "demo:bootstrap": "node demo/bootstrap.mjs",
     "demo:check": "node demo/check.mjs",
     "demo:reset": "node demo/reset.mjs",
-    "demo:seed": "node demo/seed.mjs"
+    "demo:seed": "node demo/seed.mjs",
+    "demo:verify": "node demo/verify.mjs"
   },
   "engines": {
     "node": "24.x"

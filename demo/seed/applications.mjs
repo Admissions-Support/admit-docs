@@ -1,0 +1,118 @@
+// Applications in every status, made the way they happen in Admit: parents start, fill in and
+// submit them; the council runs matching; staff place, grant, refuse or put children on the
+// waiting list; a parent withdraws one. Both school years, nurseries and schools.
+import { FAMILIES, SESSION_TYPES } from '../data.mjs';
+import { api } from '../lib/api.mjs';
+import { signIn } from '../lib/cognito.mjs';
+
+/**
+ * What happens to each child. `choices` are [place, session type] in order of preference, or
+ * school keys; `outcome` is where the staff leave the first choice (or the application).
+ */
+export const PLAN = [
+  // This school year: children at nursery now
+  { child: 'zara', year: 'elcCurrent', form: 'nursery', choices: [['meadowbank', 'mornings']], outcome: 'GRANTED' },
+  { child: 'ruby', year: 'elcCurrent', form: 'nursery', choices: [['riverside', 'afternoons']], outcome: 'GRANTED' },
+  { child: 'noah', year: 'elcCurrent', form: 'nursery', choices: [['acorns', 'twoFullDays']], outcome: 'GRANTED' },
+  { child: 'ella', year: 'elcCurrent', form: 'nursery', choices: [['hilltop', 'twoFullDays']], outcome: 'PLACED' },
+  // Next school year: this round of applications
+  { child: 'leo', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'mornings'], ['riverside', 'mornings']], outcome: 'MATCHED' },
+  { child: 'amara', year: 'elcNext', form: 'nursery', choices: [['riverside', 'fullWeek'], ['acorns', 'fullWeek']], outcome: 'PLACED' },
+  { child: 'finn', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'afternoons']], outcome: 'WAITING_LIST' },
+  { child: 'isla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'twoFullDays']], outcome: 'MARKED_AS_REJECTED', reasons: ['NO_CAPACITY'] },
+  { child: 'mateo', year: 'elcNext', form: 'nursery', choices: [['riverside', 'afternoons']], outcome: 'WITHDRAWN' },
+  { child: 'layla', year: 'elcNext', form: 'nursery', choices: [['meadowbank', 'mornings']], outcome: 'DRAFT' },
+  { child: 'idris', year: 'schoolsNext', form: 'primary', schools: ['kirkbraePrimary'], outcome: 'SUBMITTED' },
+  { child: 'erin', year: 'schoolsNext', form: 'primary', schools: ['stBrides', 'kirkbraePrimary'], outcome: 'SUBMITTED' },
+  { child: 'lewis', year: 'schoolsNext', form: 'secondary', schools: ['kirkbraeHigh'], outcome: 'SUBMITTED' },
+];
+
+const weekdays = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+const familyOf = (childKey) => FAMILIES.find((f) => f.children.some((c) => c.key === childKey));
+
+/** A week of the chosen session: every weekday, or the first `allowance` days for full days */
+function week(sessionId, typeKey) {
+  const { allowance } = SESSION_TYPES.find((t) => t.key === typeKey);
+  const days = weekdays.slice(0, allowance);
+  return Object.fromEntries([...weekdays, 'saturday', 'sunday'].map((d) => [d, days.includes(d) ? sessionId : null]));
+}
+
+async function parentApi(family, cache) {
+  if (!cache.has(family.key)) {
+    const { accessToken } = await signIn({ kind: 'parent', username: family.email, vaultItem: family.vaultItem, email: family.email });
+    cache.set(family.key, api(accessToken));
+  }
+  return cache.get(family.key);
+}
+
+export async function seedApplications({ state, log }) {
+  const { ids } = state;
+  ids.applications = {};
+  const parents = new Map();
+
+  for (const p of PLAN) {
+    const family = familyOf(p.child);
+    const parent = await parentApi(family, parents);
+    const application = await parent.post('/applications/initialise', {
+      schoolYearId: ids.years[p.year],
+      childId: ids.children[p.child],
+      templateId: ids.forms[p.form],
+    });
+    const id = String(application.id ?? application._id);
+    ids.applications[p.child] = id;
+
+    await parent.patch(`/applications/${id}`, {
+      homeStatus: 'LIVING',
+      address: { lineOne: family.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: family.postcode, uprn: null, eastings: null, northings: null },
+    });
+
+    if (p.choices) {
+      await parent.post(`/applications/${id}/choices`, {
+        choices: p.choices.map(([place, type], i) => ({
+          locationId: ids.nurseries[place],
+          nbPreference: i + 1,
+          type: 'USER_DEFINED',
+          sessions: week(ids.sessions[place][p.year][type], type),
+        })),
+      });
+    } else {
+      await parent.patch(`/applications/${id}/school-choices`, {
+        choices: p.schools.map((school, i) => ({ schoolId: ids.schools[school], nbPreference: i + 1, type: 'USER_DEFINED' })),
+      });
+    }
+
+    if (p.outcome !== 'DRAFT') await parent.patch(`/applications/${id}`, { isSubmittingApplication: true });
+  }
+  log(`${PLAN.length} applications started by parents, ${PLAN.filter((p) => p.outcome !== 'DRAFT').length} submitted`);
+}
+
+/** The council's side: matching for each nursery year, then each child's outcome */
+export async function seedDecisions({ admin, state, log }) {
+  const { ids } = state;
+  for (const year of ['elcCurrent', 'elcNext']) {
+    await admin.post('/matching', { choiceIndex: 0, schoolYearId: ids.years[year], type: 'nursery' });
+  }
+
+  const parents = new Map();
+  for (const p of PLAN.filter((x) => !['DRAFT', 'SUBMITTED', 'MATCHED'].includes(x.outcome))) {
+    const id = ids.applications[p.child];
+    if (p.outcome === 'WITHDRAWN') {
+      const parent = await parentApi(familyOf(p.child), parents);
+      await parent.post(`/applications/withdraw/${id}`, {});
+      continue;
+    }
+    const application = await admin.get(`/applications/${id}`);
+    const choice = [...(application.choices ?? [])].sort((a, b) => a.nbPreference - b.nbPreference)[0];
+    const choiceId = String(choice.id ?? choice._id);
+    // Granting follows placing, as it does on screen
+    const steps = p.outcome === 'GRANTED' ? ['PLACED', 'GRANTED'] : [p.outcome];
+    for (const status of steps) {
+      await admin.patch(`/applications/${id}/choices/${choiceId}`, {
+        status,
+        isSendEmail: false,
+        ...(p.reasons ? { reasonsForRefusal: p.reasons } : {}),
+      });
+    }
+  }
+  log('matching run for both nursery years; places, grants, a waiting list, a refusal and a withdrawal');
+}

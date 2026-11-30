@@ -90,7 +90,13 @@ function schoolsYear(y, ids) {
         start: iso(start),
         deadline: iso(date(y + 1, 1, 31)),
         end: iso(end),
-        cohortEligibility: [{ cohortId: ids.cohorts.primary, eligibleFrom: iso(p1.from), eligibleTo: iso(p1.to) }],
+        cohortEligibility: [
+          { cohortId: ids.cohorts.primary, eligibleFrom: iso(p1.from), eligibleTo: iso(p1.to) },
+          // The school-year form gives each intake a row per cohort, as here. Admit's API takes the
+          // first intake with no row for a child's cohort as theirs, so without this row every S1
+          // child lands on Primary 1 and is refused. Only babies born this school year match it.
+          { cohortId: ids.cohorts.secondary, eligibleFrom: iso(start), eligibleTo: iso(end) },
+        ],
       },
       {
         name: 'S1',
@@ -238,13 +244,20 @@ export async function seedNurseryYears({ admin, state, log }) {
       });
 
       for (const t of types) {
-        await admin.post(`/locations/${ids.nurseries[n.key]}/sessions`, {
+        const location = await admin.post(`/locations/${ids.nurseries[n.key]}/sessions`, {
           name: t.name,
           typeId: ids.sessionTypes[t.key],
           modelId: ids.models[n.model],
           schoolYearId,
           times: Object.fromEntries(weekdays.map((d) => [d, { start: timeOfDay(t.times[0]), end: timeOfDay(t.times[1]) }])),
         });
+        // The answer is the whole location: keep this session's id for the applications
+        const session = (location.sessions ?? []).find(
+          (s) => s.name === t.name && String(s.schoolYear?.id ?? s.schoolYearId ?? s.schoolYear) === schoolYearId,
+        );
+        if (!session) throw new Error(`No session "${t.name}" for ${n.name} in the API's answer`);
+        ((ids.sessions ??= {})[n.key] ??= {})[yearKey] ??= {};
+        ids.sessions[n.key][yearKey][t.key] = String(session.id ?? session._id);
       }
     }
   }
