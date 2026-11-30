@@ -14,7 +14,8 @@
     "demo:check": "node demo/check.mjs",
     "demo:reset": "node demo/reset.mjs",
     "demo:seed": "node demo/seed.mjs",
-    "demo:verify": "node demo/verify.mjs"
+    "demo:verify": "node demo/verify.mjs",
+    "capture": "node capture/run.mjs"
   },
   "engines": {
     "node": "24.x"

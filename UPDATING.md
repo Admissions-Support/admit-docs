@@ -14,8 +14,12 @@ Status of each part: **Ready** works today. **Building** is in progress (see the
 - The 1Password service account for the vault "Admit E2E (dev)". On a Mac its token is read from
   the keychain (`op-service-account-admit-e2e`); anywhere else, set `OP_SERVICE_ACCOUNT_TOKEN`.
   Every demo sign-in, and the test mailbox's token, is in that vault.
-- For screenshots: a checkout of `Admissions-Support/admit-web` on `develop` with its
-  dependencies installed. The capture script runs it locally against dev's API.
+- For screenshots: a checkout of `Admissions-Support/admit-web` at `develop` with its
+  dependencies installed, beside this repo as `admit-web-capture` (or set `ADMIT_WEB_DIR`). The
+  scripts build it and run it locally against dev's API, as the demo council; the browser maps
+  the demo council's `*.admit.test` names to it, so nothing goes in `/etc/hosts`. Bring it up to
+  date first: `git -C ../admit-web-capture fetch && git -C ../admit-web-capture checkout --detach origin/develop && (cd ../admit-web-capture && npm ci)`.
+- Chromium for Playwright (`npx playwright install chromium`) and `ffmpeg` for clips.
 
 ## The demo council
 
@@ -30,7 +34,7 @@ Knowledge Base, and so it can be wiped and rebuilt every time without touching a
 | Fill it with made-up data (about 7 minutes) | `npm run demo:seed` | Ready |
 | Check each application ended where the seed meant | `npm run demo:verify` | Ready |
 | Run Admit locally as the demo council and sign in | `npm run demo:check` | Ready |
-| Retake every screenshot and clip | `npm run capture` | Building |
+| Retake every screenshot and clip (a few seconds each) | `npm run capture` | Ready |
 
 `demo/config.mjs` names the council, its accounts and dev's settings. Every script checks it is
 talking to dev and to the demo council before it changes anything.
@@ -116,8 +120,19 @@ from admit-backend, and set `lastVerified` when every step on the page has been 
 
 ### 4. Take the screenshots
 
-Declare each shot in `capture/shots.ts` beside the page that uses it, then run `npm run capture`.
-A shot whose steps no longer work fails the run: fix the page, not the script.
+Declare each shot in `capture/shots.mjs` (the file's comment lists the fields): the page it
+belongs to, whose screen (`as`: a demo account), where to start, and the steps the page
+describes, written with what a person sees (roles and labels). Then:
+
+```bash
+npm run capture                         # every shot
+npm run capture -- staff/locations      # one page's shots
+```
+
+Each image is saved beside its page as `img/<page>-<name>.png` (clips as `.mp4`), from a
+production build of Admit, so no development tools show. A shot whose steps no longer work fails
+the run and is listed at the end: fix the page, not the script. Look at every changed image
+before committing it.
 
 ### 5. Review and publish
 
