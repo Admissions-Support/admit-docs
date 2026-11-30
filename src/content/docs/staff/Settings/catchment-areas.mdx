@@ -1,0 +1,70 @@
+---
+title: Catchment areas
+description: Upload the map of each school's catchment area, which Admit uses to score school applications.
+audience: staff
+appRoutes:
+  - /settings/catchment-areas
+sidebar:
+  order: 101
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A catchment area is the part of the council's area a school serves. Admit checks each child's address against the catchment areas. It uses the answer when it scores primary and secondary applications (see [Application forms](/staff/settings/application-forms/#matching-criteria)).
+
+There are four sets of catchment areas, each uploaded as its own file:
+
+- **Primary Non-Denominational**
+- **Primary Roman Catholic**
+- **Secondary Non-Denominational**
+- **Secondary Roman Catholic**
+
+![Catchment Areas with the four kinds of school, none uploaded yet, each with an Upload button](./img/catchment-areas-upload.png)
+
+## Before you start
+
+You need **Update location** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+
+The schools must already be in [Locations](/staff/locations/), each with its seed code.
+
+## Upload a catchment file
+
+<Steps>
+
+1. Open **Settings** and select **Catchment Areas**.
+
+2. On the row for the kind of school, select **Upload**, or drop the file on the row. Once a file is uploaded, the button reads **Replace**.
+
+3. Admit says **Updating schools from the file…** and then the result.
+
+</Steps>
+
+Each row then shows when it was last uploaded and the file's name. Select the file name to download it.
+
+## What the upload does
+
+- Admit matches each area in the file to a school by its seed code, and gives that school the area.
+- An area whose seed code matches no school is skipped.
+- The file replaces every catchment area of that kind. A school left out of the new file loses its catchment area.
+- Uploading doesn't re-score applications that are already scored.
+
+## The file
+
+The file is GeoJSON (a `.json` or `.geojson` file) of up to 10MB. Each area is a polygon or multipolygon, with coordinates in British National Grid. Each area must have these properties:
+
+| Kind of school | Seed code | School name | Link |
+| --- | --- | --- | --- |
+| Primary Non-Denominational | `seed` | `schoolname` | `school_url` |
+| Primary Roman Catholic | `rcps_sed_code` | `schoolname` | `school_url` |
+| Secondary Non-Denominational | `seedcode` | `cachsec` | `school_url` |
+| Secondary Roman Catholic | `rcss_sedcode` | `school` | `school_url` |
+
+## If something goes wrong
+
+Admit lists each area it couldn't read, as **Feature no** and its number, with the reason. For example:
+
+- **Url is required for school** and the school's name: the area has no `school_url`.
+- **Feature is not a Polygon or a MultiPolygon**.
+- **Lines at index** … **are crossing**: the area's outline crosses itself.
+
+Fix the file and upload it again.

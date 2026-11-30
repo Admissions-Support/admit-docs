@@ -1,0 +1,45 @@
+---
+title: Application tags
+description: Make the labels staff put on applications, such as Priority, to group and find them.
+audience: staff
+appRoutes:
+  - /settings/application-tags
+  - /settings/application-tags/new
+  - /settings/application-tags/:id
+sidebar:
+  order: 109
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A tag is a label staff put on applications, such as Priority or Moving into the area. The applications lists can then show only the applications with a tag. Tags are for staff: parents don't see them.
+
+![Application Tags with three tags: Additional support needs, Moving into the area and Sibling at the nursery](./img/application-tags-list.png)
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create application** to add a tag
+- **Update application** to change one
+- **Delete application** to delete one
+
+## Add or change a tag
+
+<Steps>
+
+1. Open **Settings** and select **Application Tags**.
+
+2. Select **Add tag**, or select a tag to change it. A panel opens.
+
+3. Enter the **Tag label**.
+
+4. Select **Create**, or **Save**.
+
+</Steps>
+
+Renaming a tag renames it on every application that has it.
+
+## Delete a tag
+
+Open the tag and select **Delete application tag**. The tag comes off every application that has it.

@@ -1,0 +1,137 @@
+---
+title: Platform users and user groups
+description: Invite council staff, choose what each can see and do with user groups, and suspend or remove access.
+audience: staff
+appRoutes:
+  - /platform-users
+  - /platform-users/users
+  - /platform-users/new
+  - /platform-users/:id
+  - /platform-users/user-groups
+  - /platform-users/user-groups/new
+  - /platform-users/user-groups/:id
+sidebar:
+  order: 75
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Platform Users** is where you give council staff access to Admit. Each member of staff is in one user group, and the group's permissions decide what they can see and do. Staff can't sign up on their own: someone invites them.
+
+## Before you start
+
+You need permissions under **User management** and **Permission management**:
+
+| Permission | What it lets you do |
+| --- | --- |
+| **List users** | See the **Users** tab |
+| **View user** | Open a user |
+| **Create user** | Invite a user |
+| **Update users** | Change a user's details and user group |
+| **Suspend users** | Suspend, reactivate or delete a user, reset their two-factor authentication, and resend invitations |
+| **List user groups** | See the **User Groups** tab |
+| **View user group** | Open a user group |
+| **Create user group**, **Update user group**, **Delete user group** | Add, change and delete user groups |
+
+## Users
+
+![The Users tab listing six staff, each with their email, user group and status](./img/platform-users-and-user-groups-users.png)
+
+**Users** lists everyone at the council who can sign in, with their **User group** and **Status**. Search by **User name or email**. **Filters** shows **Active** users at first. Choose **Inactive** for suspended and deleted users, or **Pending** for invitations not yet accepted.
+
+A user's status is one of:
+
+- **Invited**: invited, not signed up yet
+- **Active**
+- **Suspended**
+- **Expired**: the invitation ran out before they signed up
+- **Archived**: deleted
+
+## Invite a member of staff
+
+Make the user group first if the right one doesn't exist (see [User groups](#user-groups)).
+
+<Steps>
+
+1. On **Users**, select **Invite user**.
+
+2. Enter their **First name**, **Last name** and **Email**.
+
+3. Choose their **User group**.
+
+4. To limit them to some locations, choose them in **Assigned locations**. Leave it empty to give them every location.
+
+5. Select **Send invitation**.
+
+</Steps>
+
+They are emailed a link to create their account: the **Staff invitation** email in [Emails](/staff/settings/emails/). They choose a password, then set up two-factor authentication the first time they sign in. Every member of staff must have it.
+
+Rules:
+
+- The invitation lasts 7 days. After that it shows as **Expired**. **Resend invitation** sends the same link again for another 7 days.
+- You can't invite an email address that already has an Admit account, at this council or any other.
+- Users in the **Admin** group can access every location. They can't be given **Assigned locations**: to limit someone, choose another group.
+
+## Change, suspend or delete a user
+
+Select an active user, or **Edit user** in their row's menu.
+
+![The Edit user panel for a member of nursery staff, assigned to one nursery, with the Account actions below](./img/platform-users-and-user-groups-edit-user.png)
+
+<Steps>
+
+1. Change their name, **Email**, **User group** or **Assigned locations**.
+
+2. Select **Save user**.
+
+</Steps>
+
+A new email address becomes the address they sign in with. A new user group changes their permissions to the group's.
+
+Under **Account**, each action asks you to confirm first:
+
+- **Suspend user**: they lose access straight away. **Reactivate user** gives it back.
+- **Reset MFA**: signs them out. They set up two-factor authentication again when they next sign in. Use it when someone has a new phone.
+- **Delete user**: they lose access straight away. This can't be undone. What they did in Admit stays on record, and they show as **Archived**. Their email address can be invited again.
+
+## User groups
+
+![The Edit User Group page for Nursery staff, with the permission tick boxes grouped by area](./img/platform-users-and-user-groups-user-group.png)
+
+**User Groups** lists the council's groups. Every council has an **Admin** group, which can't be deleted.
+
+<Steps>
+
+1. On **User Groups**, select **Add user group**, or select a group to change it.
+
+2. Enter the **Group name** and a **Description**. Two groups can't have the same name.
+
+3. Tick the permissions the group needs. **Select all** ticks a whole area.
+
+4. Select **Create**, or **Save changes** for a group that exists.
+
+</Steps>
+
+A change to a group's permissions reaches everyone in it.
+
+The permissions, by area:
+
+| Area | Permissions |
+| --- | --- |
+| **General** | **Create setting**, **Update setting** and **Delete setting** (the [Settings](/staff/settings/organisation-details-and-branding/) pages), and **Reporting** ([Reports](/staff/reports/) and the [Query Builder](/staff/query-builder/)) |
+| **User management** | **List users**, **View user**, **Create user**, **Update users**, **Suspend users** |
+| **Permission management** | **View user group**, **List user groups**, **Create user group**, **Update user group**, **Delete user group** |
+| **Location management** | **Create location**, **Update location**, **Delete location**, **View location** ([Locations](/staff/locations/)) |
+| **Application management** | **Create application**, **Update application**, **Delete application**, **View application** |
+| **Extra hours** | **Manage** ([Extra hours](/staff/extra-hours/)) |
+| **Messaging** | **View messages**, **Create message** ([Messaging](/staff/messaging/)) |
+| **Emails** | **View emails**, **Edit emails** ([Emails](/staff/settings/emails/)) |
+
+### Partner provider groups
+
+Admit recognises a group named exactly **Partner Provider**. Its users see the partner provider pages instead of the council's. Keep the name as it is: renaming the group takes those pages away from its users.
+
+### Delete a user group
+
+You need **Delete user group**. Open the group and select **Delete user group**, then type DELETE to confirm. You can't delete a group while users are in it: move them to another group first.

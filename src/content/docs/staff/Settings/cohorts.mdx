@@ -1,0 +1,51 @@
+---
+title: Cohorts
+description: Set the groups of children, by age or stage, that school years and application forms are built from.
+audience: staff
+appRoutes:
+  - /settings/cohorts
+  - /settings/cohorts/new
+  - /settings/cohorts/:id
+sidebar:
+  order: 107
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A cohort is a group of children by date of birth, such as 2 year olds, or Primary. Each [school year](/staff/settings/school-years/) sets the date of birth range for each of its cohorts. Each [application form](/staff/settings/application-forms/) is for one or more cohorts.
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create setting** to add a cohort
+- **Update setting** to change one
+- **Delete setting** to delete one
+
+## Add or change a cohort
+
+<Steps>
+
+1. Open **Settings** and select **Cohorts**.
+
+2. Select **Add cohort**, or select a cohort to change it. A panel opens.
+
+3. Enter the **Cohort name**.
+
+4. Tick **Uses intakes** for a cohort that starts through the year, such as 2 year olds. Each intake on a school year then gets its own date of birth range for the cohort. Untick it and the cohort uses the school year's dates and deadline.
+
+5. Tick **Is cohort deferred?** for children whose start is put back a year. When an application moves on into a deferred cohort, it isn't submitted for the parent: it stays a draft.
+
+6. Select **Create**, or **Save**.
+
+</Steps>
+
+![The Edit cohort panel for 2 year olds, with Uses intakes ticked](./img/cohorts-edit.png)
+
+Changing **Uses intakes** doesn't change the intakes already on a school year. Check them after a change.
+
+A cohort can be linked to a ratio. Its children then take places in that age band whatever their exact age (see [Ratios](/staff/settings/ratios/)).
+
+## Delete a cohort
+
+Open the cohort and select **Delete cohort**. Take it out of every school year and application form first.

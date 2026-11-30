@@ -1,0 +1,80 @@
+---
+title: Organisation details and branding
+description: The council's name, documents, logo and brand colour, split placement and waiting list rules, and contacts.
+audience: staff
+appRoutes:
+  - /settings
+  - /settings/organisation-details
+sidebar:
+  order: 100
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Settings** holds how Admit is set up for the council. Its first tab, **Details**, opens **Organisation Details**: the council's name, documents, logo and colours, two rules about placements, and who to contact.
+
+## Before you start
+
+- **Settings** shows in the sidebar for staff with **Create setting**, **Update setting** or **Delete setting** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+- To save changes on this page you need **Update setting**.
+
+Changes here reach parents and staff as soon as they are saved.
+
+## Change the details
+
+<Steps>
+
+1. Open **Settings**. **Organisation Details** opens.
+
+2. Make your changes. A bar appears at the bottom of the page: **Unsaved changes**.
+
+3. Select **Save changes**, or **Discard** to undo them.
+
+</Steps>
+
+If you leave the page with unsaved changes, Admit asks **Leave without saving?**
+
+## Organisation
+
+- **Organisation name** and **Local authority**. The local authority can be the same as the name.
+- **Website**.
+- **School catchment lookup URL**: the council's own catchment lookup, which parents are pointed to.
+- **Show a system message**: tick it and write the **System message text**. It shows on the sign-in pages under **Message from the council**.
+
+## Organisation documents
+
+**Extra nursery hours terms and conditions**: a PDF parents agree to when they book extra hours. Without one, the link goes to Admit's own terms of use. See [Extra hours](/staff/extra-hours/).
+
+## Brand details
+
+![The brand colour 116951 and dark mode colour 7EB58D, with previews of the logo, buttons and switches in light and dark mode](./img/organisation-details-and-branding-brand.png)
+
+- **Organisation logo**: PNG or JPG, up to 800 × 400 pixels.
+- **Dark mode logo (optional)**: a light version for dark backgrounds. Without one, dark mode shows your logo on a white background.
+- **Organisation icon (square)**: PNG or JPG, up to 600 × 600 pixels. It is used in the browser tab and in menus.
+- **Dark mode icon (optional)**.
+- **Brand colour**: used for focus outlines, switches, selected items and highlights, for staff and parents. Enter it as a 6-digit hex colour, such as 116951.
+- **Dark mode colour** (optional): the colour dark mode starts from. Without one, Admit works out a shade from the brand colour.
+
+Previews show the colour in light and dark mode. Where the colour is too light or dark to read, Admit uses a lighter or darker shade of it and says so. **Contrast measured** shows the checks. A colour that fails them still saves.
+
+## Split placements
+
+Whether a child can split their place between two settings:
+
+- **Council locations**: between council nurseries.
+- **Partner provider and childminder locations**: between a council nursery and a partner provider or childminder.
+- **Private to private splits**: between partner providers and childminders.
+- **Cross-model split placements**: across different week models or session types.
+
+Each session type also decides whether it can be split (see [Session types](/staff/settings/session-types/)).
+
+## Waitlist policy
+
+**Enable waitlist policy**: when every choice on an application has been refused, Admit puts the first choice back on the waiting list. It is then in the next round of first-choice matching. One refused choice on its own doesn't do this.
+
+## Contacts
+
+- **Admin contact**: the person who looks after Admit for the council. **Add admin contact** adds another.
+- **Email contacts**: the **Contact email** parents reply to. It also shows on error pages.
+- **Additional contacts**: other people to contact about the platform.

@@ -1,0 +1,282 @@
+---
+title: Extra hours
+description: Set up the extra hours a nursery sells, then manage each child's bookings and payments.
+audience: staff
+appRoutes:
+  - /locations/:locationId/overview
+  - /locations/:locationId/purchase-extra-hours/calendar
+  - /locations/:locationId/purchase-extra-hours/products
+  - /locations/:locationId/purchase-extra-hours/availability
+  - /locations/:locationId/purchase-extra-hours/combination-rules
+  - /extra-hours-bookings
+  - /extra-hours-bookings/child/:id
+  - /children/:childId/extra-hours
+  - /children/:childId/extra-hours/new-booking
+sidebar:
+  order: 55
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Extra hours are sessions parents pay for on top of their child's funded hours. The council sets up what each nursery sells and at what price. Parents book and pay from their account, and staff follow each child's bookings and payments.
+
+Some screens use older names: **BENH** (Buy Extra Nursery Hours) on a location's **Overview**, and **Purchase Extra Hours** for the location's tab.
+
+## Before you start
+
+- You need the **Manage** permission under **Extra hours** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)). Without it, the **Purchase Extra Hours** tab and **Extra Hours Bookings** don't show.
+- To open a location's tabs you also need **View location**.
+
+## How it fits together
+
+1. Switch extra hours on at the nursery for the school year.
+2. Set the places extra hours can use (**Availability**).
+3. Make the products parents can buy, with their prices (**Products**).
+4. Optionally, set a combined price for two products booked on the same day (**Combination rules**).
+5. Parents book. Staff can book for them too.
+6. Payments are recorded against the child, and each booking shows whether it is paid.
+
+The council decides all of these: which nurseries sell extra hours, from when, the products, their prices and the places. The terms parents agree to are a PDF uploaded in [Organisation details and branding](/staff/settings/organisation-details-and-branding/).
+
+## Switch extra hours on at a nursery
+
+<Steps>
+
+1. Open **Locations** and the nursery.
+
+2. On **Overview**, find **BENH availability**. It lists the school years.
+
+3. Turn the school year's switch to **Enabled** and choose the date bookings open from. It saves straight away.
+
+</Steps>
+
+Parents only see sessions at nurseries where the school year is enabled, and none dated before that date. A new location starts with every current and future school year enabled. When the council adds a school year, it starts disabled at every location.
+
+## The Purchase Extra Hours tab
+
+Open a nursery and select **Purchase Extra Hours**. It has four tabs, for the school year chosen at the top of the page.
+
+### Calendar
+
+A month at a time, with the products on sale each day. A dot marks a day with bookings. Select a day to see:
+
+- **Bookings**: each child booked that day and the booking's status. **Manage booking** opens the child's bookings.
+- **Sessions available for the selected day**: each product, how many are booked for each age group, and its cost. **Manage product** opens the product.
+
+### Availability
+
+**Resource groups** set how many places extra hours can use, separately from the places for funded sessions. A resource group covers one or more session types, with places for each age group on each weekday.
+
+<Steps>
+
+1. Select **Add resource group**.
+
+2. Choose the **Session types** that use these places.
+
+3. For each age group, enter the places. Turn off **Same places every day** to give each day its own number.
+
+4. Select **Save**.
+
+</Steps>
+
+To change the places from a later date, open the group with **Edit** and select **Schedule change**. A scheduled change must start in the future. You can't set fewer places than are already booked on any day.
+
+### Products
+
+A product is a session parents can buy, such as an extra morning. **Add product** shows once the nursery has a resource group on **Availability**.
+
+![The Products tab with two products, Extra morning and Extra afternoon, each made from a session](./img/extra-hours-products.png)
+
+There are two kinds of product:
+
+- **Create from session**: follows one of the nursery's sessions, with its times, and uses the places in its resource group.
+- **Top-up session**: extends a session the child already attends. It uses no places, so check who it is offered to.
+
+A product has:
+
+- a **Session** and a **Product name**
+- a price
+- the dates it is on sale: **Available from** and **Available to**
+- **Only for these session types**: who can buy it, by the session type of the child's funded place. For example, an extra morning only for children who attend afternoons.
+
+Admit then makes one bookable day for each day the session type runs between the dates. Before you finish, you can remove single days. A product's price and kind can't be changed after it is made, except through **Change price**.
+
+### Change a product's price
+
+<Steps>
+
+1. On **Products**, select **Change price** on the product's row.
+
+2. Enter the new **Product price**.
+
+3. Choose the dates it applies **From** and **To**. Use a later **From** date to schedule a price rise.
+
+4. Check the **Price schedule**. It shows the prices as they will be after this change.
+
+5. Select **Submit**.
+
+</Steps>
+
+![The Update price dialog for Extra morning, with the current price of £15.00 and its price schedule](./img/extra-hours-update-price.png)
+
+The new price applies to every day in the range at once. Bookings already made keep the price they were booked at. If the range runs to the product's last day, days added to the product later get the new price too.
+
+### Delete a product
+
+Select **Delete product** on its row. Admit checks the product's bookings first and says what will happen:
+
+- With no bookings from today on, the product is removed. Past and cancelled bookings stay.
+- With bookings from today on, they are cancelled and the parents emailed. Anything paid for them becomes credit on the child's account.
+
+### Combination rules
+
+A combination rule sets one price for two products booked for the same child, on the same day, at the same nursery. For example, a morning and an afternoon together for less than the two apart.
+
+![The Combination rules tab with one rule, Morning and afternoon together, at £26.00](./img/extra-hours-combination-rules.png)
+
+<Steps>
+
+1. On **Combination rules**, select **Add combination rule**.
+
+2. Enter a **Name**.
+
+3. Choose the **First product** and the **Second product**. They must be different.
+
+4. Enter the **Combined price**: the total when both are booked together.
+
+5. Tick **Active**. Only active rules are applied to bookings.
+
+6. Select **Add rule**.
+
+</Steps>
+
+Rules:
+
+- When a child has both products on the same day, Admit joins them into one booking at the combined price. This happens whether or not the combined price is lower.
+- Only one active rule can cover each pair of products.
+- A rule's products can't be changed after it is made. Its name, price and whether it is active can.
+- You can't delete a rule that has been used in a booking. Make it inactive instead.
+
+A parent may pick a morning and an afternoon at the same nursery on the same day. If the nursery sells a full day that day, the booking screen books the full day instead.
+
+## Extra Hours Bookings
+
+**Extra Hours Bookings** in the sidebar lists every child with bookings in the school year chosen at the top.
+
+![The Extra Hours Bookings list with two children, their nursery, number of bookings, balance and status](./img/extra-hours-bookings.png)
+
+- Search by **Name or reference number**. The reference is the child's booking reference.
+- **Filters**: **Status** and **Locations**.
+- **Balance** is what the family owes. A balance in credit is marked **Credit**.
+- **Status** is **Healthy**, or **Overdue** when a booking's payment is due and the balance is above £0.
+- **Export to CSV** downloads the list.
+
+Select a child to open their bookings.
+
+## A child's bookings
+
+The page shows:
+
+- **Sessions booked** and **Outstanding balance**, marked **Debit** (owed) or **Credit**.
+- **Bookings enabled**: untick it to stop anyone booking for this child, for example when payments are behind.
+- **Payments**: the **Methods available** to this family, each switched on or off for this child, with **Activity log** and **Record transaction**.
+- **Bookings**: each booking, its cost and status. **Show all bookings** adds bookings for days that have passed.
+
+![A child's bookings: two extra mornings at £16.50, both paid](./img/extra-hours-child-bookings.png)
+
+A booking's status is one of:
+
+| Status | Means |
+| --- | --- |
+| **Unpaid** | Nothing paid yet |
+| **Partly paid** | Some of the cost paid |
+| **Payment due** | Unpaid or partly paid, and the session is 7 days away or less |
+| **Paid** | Paid in full |
+| **Cancelled** | Cancelled by staff or the parent |
+
+## Book for a child
+
+Staff can book for a child with a granted nursery place.
+
+<Steps>
+
+1. Open the child from **All Children** and select the **Purchase extra hours** tab.
+
+2. Select **New booking**.
+
+3. Use the dates and **Filters** to find the sessions, then tick them.
+
+4. Select **Book selected sessions**.
+
+5. **Confirm booking** shows the number of sessions and the total. Tick **I agree to the terms and conditions** and select **Confirm booking**.
+
+</Steps>
+
+The parent is emailed a booking confirmation. **New booking** is greyed out when bookings are switched off for the child, or the child has no granted or placed application.
+
+A child can only be booked:
+
+- into sessions for their age group, at nurseries where extra hours are enabled
+- on days the nursery is open, from the child's start date, while there are places left
+- into one session per time of day: a morning and an afternoon can go together, a full day can't go with anything
+- not at the same time as their funded session
+
+## Cancel a booking
+
+<Steps>
+
+1. On the child's bookings, select **Cancel booking** on the booking.
+
+2. Admit asks **Cancel this booking?** Select **Cancel booking** to confirm, or **Keep booking**.
+
+</Steps>
+
+Anything paid for the session becomes credit on the child's account, and is used for their other bookings automatically. The parent is emailed. A cancellation can't be undone.
+
+Staff can cancel a booking at any time. Parents can only cancel a booking more than 28 days before the session. Admit sets this, not the council.
+
+## Record a payment, refund or credit
+
+Admit doesn't take money. Payments are made outside Admit and recorded here, so the bookings show as paid.
+
+![The Record transaction dialog with Payment chosen, and fields for the reference, amount, date and source of funding](./img/extra-hours-record-transaction.png)
+
+<Steps>
+
+1. On the child's bookings, select **Record transaction**.
+
+2. Choose **Payment**, **Refund** or **Credit**.
+
+3. Fill in the form:
+   - **Payment**: **Payment reference**, **Amount received**, **Transaction date** and **Source of funding**.
+   - **Refund**: the reference, **Amount refunded**, date and **Reason for refund**.
+   - **Credit**: **Amount credited** and **Reason for credit**.
+
+4. Leave **Send notification to parent/carer** ticked to email the parent.
+
+5. Select **Record payment**, **Record refund** or **Add credit**.
+
+</Steps>
+
+Rules:
+
+- Each is a record only. A refund records money paid back outside Admit.
+- A payment pays the unpaid bookings in date order, soonest first. A booking it can't pay in full becomes **Partly paid**.
+- Credit pays new bookings straight away.
+- If a payment of the same amount was recorded in the last 14 days, Admit warns it may be a duplicate. Select **Add anyway** to record it.
+- A refund can't be more than has been paid for the child.
+- The source of funding must be a method switched on for the child.
+
+## Activity log
+
+**Activity log** lists everything done on the child's bookings: bookings, payments, refunds, credits, cancellations and notes. Add a note with **Add note**. Tick **Make note private (internal use only)** to keep it from the parent. **Export to CSV** downloads the log.
+
+## Reminders and emails
+
+Admit does these on its own:
+
+- A booking becomes **Payment due** when it isn't paid 7 days before the session.
+- Parents get a payment reminder 7 days and 2 days before an unpaid session.
+- Each weekday morning, the nursery's key contact is emailed the extra hours booked for the rest of the week.
+
+The wording of each email is in [Emails](/staff/settings/emails/).

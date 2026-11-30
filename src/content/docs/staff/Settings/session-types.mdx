@@ -1,0 +1,79 @@
+---
+title: Session types
+description: Set the kinds of nursery session the council offers, such as mornings or full days, and how parents can choose them.
+audience: staff
+appRoutes:
+  - /settings/session-types
+  - /settings/session-types/new
+  - /settings/session-types/:id
+sidebar:
+  order: 104
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A session type is a template for the sessions nurseries offer, such as mornings, afternoons or two full days. Each nursery makes its sessions from these (see [Locations](/staff/locations/#sessions)), and parents choose from those sessions. Session types are for nurseries only.
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create setting** to add a session type
+- **Update setting** to change one
+- **Delete setting** to delete one
+
+## Add or change a session type
+
+<Steps>
+
+1. Open **Settings** and select **Session Types**.
+
+2. Select **Add session type**, or select a session type to change it.
+
+3. Fill in the sections below.
+
+4. Select **Create**, or **Save changes** in the bar at the bottom.
+
+</Steps>
+
+![The Edit Session Type page for Mornings, with its allowance, operating days, timing and placement options](./img/session-types-edit.png)
+
+### Details
+
+- **Session type name**.
+- **Allowance**: how many sessions of this type a child gets each week.
+- **Additional session type**: keeps it out of the main list of session types on the application form. Use it for sessions added on to a main one.
+
+### Operating days
+
+The days a session of this type can run. Choose at least one.
+
+### Session timing
+
+**Timing**: **AM**, **PM** or **Full day**. Extra hours use it. A child can have an AM and a PM extra session on the same day. A full day can't go with anything else (see [Extra hours](/staff/extra-hours/#book-for-a-child)).
+
+### Flexible placement
+
+**Enable “any”** lets a parent choose any days, within the allowance, instead of naming the days. Admit then fits the child into the days with room. Parents can still choose days. Admit asks you to confirm before turning it on, and warns it can't be turned off for this session type.
+
+### Split placements
+
+- **Enable split placements**: lets a child split their sessions between two nurseries. **Require at least 2 sessions per location** then makes each nursery have at least 2 of them. Additional sessions don't count towards the 2.
+- **Enable split placements for additional session**: lets an additional session be at another nursery.
+
+Split placements must also be allowed for the council (see [Organisation details and branding](/staff/settings/organisation-details-and-branding/#split-placements)).
+
+### Additional session types
+
+Rule groups that let a parent choose between session types, such as a morning or an afternoon. Select **Add session type** and choose each **Session type** and its **Allowance**. Only session types without rule groups of their own can be added.
+
+## What a change affects
+
+A change reaches every session made from the session type, at every nursery.
+
+- Once a nursery's resource group uses the session type, it can't be changed. The only exception is turning flexible placement on.
+- Changing the operating days clears the times on the days removed, in every session of the type.
+
+## Delete a session type
+
+Select **Delete session type**. You can't delete a session type while a location's session or resource group uses it. You also can't delete one that is an additional session type of another.

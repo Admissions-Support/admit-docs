@@ -1,0 +1,64 @@
+---
+title: Emails
+description: Read and change the wording of the emails Admit sends to parents, nurseries and staff.
+audience: staff
+appRoutes:
+  - /settings/emails
+  - /settings/emails/:template
+  - /settings/emails/:template/edit
+sidebar:
+  order: 110
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Emails** lists every email Admit sends, with the wording the council uses. The council can change the wording of most of them. Admit adds the council's logo and footer to every email.
+
+![The Emails list, grouped into Applications and Bookings and payments, each email with what sends it and its subject](./img/emails-list.png)
+
+## Before you start
+
+You need **View emails** to read them and **Edit emails** to change them (see [Platform users and user groups](/staff/platform-users-and-user-groups/)). Staff with only these permissions go straight to **Emails** when they open **Settings**.
+
+## The emails
+
+Each email says who it goes to and what sends it. They are grouped as on the screen:
+
+- **Applications**: **Place granted**, **Place refused**, **Invite to apply for a school place**, **Application progressed**, **New application added**, **Invite parent to an application**, **Funding request** and **Custom message** (the layout around a message staff write in **Message applicants**).
+- **Bookings and payments**: **Booking confirmation**, **Payment reminder**, **Payment received**, **Account statement**, **Session cancelled**, **Extra bookings summary** (to a nursery) and **Unmatched payment** (to council staff).
+- **Account and security**: **Welcome**, **Confirm email address**, **Password reset**, **Staff invitation** and **New message**. These are marked **View only**: they can't be changed.
+
+## Change an email's wording
+
+<Steps>
+
+1. Open **Settings** and select **Emails**.
+
+2. Select the email, then **Edit**.
+
+3. Change the **Subject** and the **Message**. The toolbar adds bold, italics, a bullet list, a link or a button.
+
+4. To add a placeholder, such as the child's name, type / or @, or select **Insert placeholder**. Admit fills it in for each person when the email is sent.
+
+5. Select **Send me a test** to email yourself a copy. Its subject starts with [Test].
+
+6. Select **Save**.
+
+</Steps>
+
+![Editing the Booking confirmation email, with the subject, the message and its placeholders, and the change history](./img/emails-edit.png)
+
+The next emails sent use the new wording. Emails already sent don't change.
+
+Rules:
+
+- The subject is needed, and can be up to 200 characters.
+- Links must start with https:// or mailto:.
+- Some placeholders are needed and can't be removed, such as the link to the parent's account.
+- If someone else saves the same email while you are changing it, Admit tells you and doesn't save over their change.
+
+## Change history
+
+**Change history** lists each saved version, with who saved it and when. **Restore** goes back to an earlier version. **Reset to starting copy** goes back to Admit's own wording.
+
+Some emails can have different wording for nursery, primary and secondary applications. These show a version for each.

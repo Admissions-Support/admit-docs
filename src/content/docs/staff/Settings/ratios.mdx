@@ -1,0 +1,52 @@
+---
+title: Ratios
+description: Set the age bands that each nursery's places are counted in, and which cohorts belong to each.
+audience: staff
+appRoutes:
+  - /settings/ratios
+  - /settings/ratios/new
+  - /settings/ratios/:id
+sidebar:
+  order: 105
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A ratio is an age band, such as 2 year olds or 3 to 5 year olds. Each nursery sets its places for each ratio (see [Locations](/staff/locations/#capacity)). A child takes a place in the ratio for their age on their start date. The exception is a child whose cohort is linked to a ratio.
+
+## Before you start
+
+You need **Create setting** to add a ratio and **Update setting** to change one (see [Platform users and user groups](/staff/platform-users-and-user-groups/)). Ratios can't be deleted.
+
+## Add or change a ratio
+
+<Steps>
+
+1. Open **Settings** and select **Ratios**.
+
+2. Select **Add ratio**, or select a ratio to change it. A panel opens.
+
+3. Enter the **Ratio name**.
+
+4. Enter the age range: **From** and **To**, each in years or months. **To** must be the same age as **From** or older.
+
+5. Enter **Children per staff**. This is for your records only: it doesn't change a nursery's places.
+
+6. Optionally, choose **Cohorts**. Children in these cohorts take a place in this ratio whatever their exact age on their start date. A cohort can belong to only one ratio.
+
+7. Select **Create**, or **Save**.
+
+</Steps>
+
+![The Edit ratio panel for 3 to 5 year olds, from 3 to 6 years, 8 children per staff member, with two cohorts linked](./img/ratios-edit.png)
+
+A change reaches every location, resource group and session that uses the ratio.
+
+## How Admit picks a child's ratio
+
+In this order:
+
+1. A ratio staff have set on the application.
+2. The ratio saved on the application when it was made.
+3. The ratio linked to the child's cohort.
+4. The ratio whose age band includes the child's age on their start date. Where bands overlap, the band that goes up to the oldest age wins.

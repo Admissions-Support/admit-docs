@@ -1,0 +1,47 @@
+---
+title: Location grouping
+description: Group locations into areas, such as the nurseries in one town, for the Locations list and the reports.
+audience: staff
+appRoutes:
+  - /settings/location-grouping
+  - /settings/location-grouping/new
+  - /settings/location-grouping/:id
+sidebar:
+  order: 106
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+An area is a group of locations, such as the nurseries in one town. The [Locations](/staff/locations/) list shows each location's area. Several [reports](/staff/reports/) group their figures by area, or let you choose a whole area at once. A location can be in more than one area.
+
+![Location Grouping with two areas, Kirkbrae North and Kirkbrae South, each with two locations](./img/location-grouping-list.png)
+
+## Before you start
+
+You need these permissions (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **Create location** to add an area
+- **Update location** to change one
+- **Delete location** to delete one
+
+## Add or change an area
+
+<Steps>
+
+1. Open **Settings** and select **Location Grouping**.
+
+2. Select **Add area**, or select an area to change it. A panel opens.
+
+3. Enter the area's **Name**. Two areas can't have the same name.
+
+4. Choose its **Locations**. You can also add them later.
+
+5. Select **Create**, or **Save**.
+
+</Steps>
+
+You can also put a location in an area from the location itself: **Areas** on the location's form, where typing a new name makes a new area.
+
+## Delete an area
+
+Open the area and select **Delete area**. Its locations stay. They are only taken out of the area.

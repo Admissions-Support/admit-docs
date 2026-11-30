@@ -1,0 +1,131 @@
+---
+title: Messaging
+description: Read and answer parents' messages, start a conversation, and keep track of who is dealing with each one.
+audience: staff
+appRoutes:
+  - /messaging
+  - /messaging/:id
+  - /messaging/new
+sidebar:
+  order: 60
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Messaging** holds the conversations between the council and parents and carers. A parent can start one from their account, and staff can start one with a parent. Each conversation has a short reference, such as **Ref E2DC53**, that staff and the parent both see.
+
+## Before you start
+
+You need permissions under **Messaging** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
+
+- **View messages** to see **Messaging** and read conversations.
+- **Create message** to start a conversation, reply, and change a conversation's status, topic, cohort or assignee.
+
+A red dot beside **Messaging** in the sidebar means a conversation has something you haven't read.
+
+## The list
+
+![The Messaging list with three conversations, their reference, status, category, cohort and assignee](./img/messaging-list.png)
+
+- **Title** is in bold, with **Unread**, until you open the conversation.
+- **Ref** is the conversation's reference. Search doesn't find it: search finds words in the messages, the title, and the child's and parent's names.
+- **Category** is what the conversation relates to: **Buy extra nursery hours**, **General enquiry**, **Nursery and childminder** or **Primary and secondary**.
+- **Cohort** comes from the child's application when the conversation starts.
+- **Last update** shows who wrote last. When staff did, it shows the council's name.
+
+To narrow the list:
+
+- **Filters**: **Category**, **Child**, **Status** and **Assignee**.
+- **Unread first** puts unread conversations at the top of the page.
+- **Show closed** adds closed conversations. They are hidden by default.
+
+Your filters stay set in this browser the next time you open **Messaging**.
+
+## Statuses
+
+| Status | Use it for |
+| --- | --- |
+| **Open** | New, not yet picked up. Every conversation starts here. |
+| **In progress** | Staff are working on it |
+| **Pending** | Waiting for the parent |
+| **Closed** | Dealt with. It leaves the list unless **Show closed** is on. |
+
+Only staff change the status. A reply, from either side, doesn't change it.
+
+## Reply to a conversation
+
+<Steps>
+
+1. Select the conversation in the list.
+
+2. Read the messages. A message the parent has opened shows **Seen by parent**.
+
+3. Write in **Reply**. To add files, select **Add attachment**.
+
+4. Select **Send**.
+
+</Steps>
+
+![A conversation about a child's place on the waiting list, with the reply box and the side panel for status, topic, cohort and assignee](./img/messaging-conversation.png)
+
+The parent is emailed that they have a new message. The email doesn't contain the message: they read it in their account. Replies can carry images, PDF and Word files, up to 30MB each.
+
+## Change the status, topic, cohort or assignee
+
+The panel beside the conversation shows the **Parent or carer** and the **Child**, with a link to the child. Change any of these and it saves straight away:
+
+- **Status**
+- **Topic**: the category
+- **Cohort**
+- **Assignee**: the member of staff dealing with it. Only staff who can view messages can be assigned. Assigning someone doesn't email them.
+
+A change of status, topic or assignee adds a line to the conversation that the parent can see. A change of cohort doesn't.
+
+## Close and reopen a conversation
+
+<Steps>
+
+1. Set **Status** to **Closed**.
+
+2. Admit asks **Close this conversation?** Select **Close conversation**.
+
+</Steps>
+
+The parent can still reply to a closed conversation. Their reply doesn't reopen it. Instead:
+
+- The list shows a banner, **A parent replied to a closed conversation**. **Show it** opens the closed conversation.
+- The conversation shows that the parent replied after it was closed. Select **Reopen** to set it back to **Open**.
+
+## Start a conversation
+
+<Steps>
+
+1. Select **New message**. You can also start one from a child's page with **Message parent**, which fills in the parent and child.
+
+2. In **Recipient**, type at least 3 letters of the parent's name and choose them.
+
+3. Choose an **Assignee**: the member of staff who will deal with it.
+
+4. Enter a **Title** and choose what it **Relates to**.
+
+5. Choose the **Child** if the message is about one of the parent's children.
+
+6. Write the **Description**: everything the parent needs to know.
+
+7. Add **Attachments** if needed: jpg, png or pdf files, up to 10MB each.
+
+8. Select **Send message**.
+
+</Steps>
+
+![The New message form with Recipient, Assignee, Title, Relates to, Child, Description and Attachments](./img/messaging-new-message.png)
+
+The conversation starts as **Open**, and the parent is emailed. A conversation goes to one parent or carer. To write to many families at once, use **Message applicants** on an applications list: that sends an email, not a conversation.
+
+## What the parent sees
+
+- Messages from staff show the council's name, not the staff member's.
+- The parent sees the status, and the lines added when it changes.
+- When a conversation is closed, the parent sees **This conversation is closed** and can still reply.
+
+The email parents get is **New message** in [Emails](/staff/settings/emails/). It can't be edited.
