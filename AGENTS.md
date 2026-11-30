@@ -1,6 +1,6 @@
 # Admit Knowledge Base: guide for agents
 
-This repo is the Admit Knowledge Base, a Docusaurus 3 site for council staff (only the staff site links to it). Parent pages are written to parents, for staff to share with families. Netlify builds a preview for every pull request and publishes `main` to <https://admit-documentation.netlify.app>. Merging to `main` makes a page public.
+This repo is the Admit Knowledge Base, a [Starlight](https://starlight.astro.build) (Astro) site for council staff (only the staff site links to it). Parent pages are written to parents, for staff to share with families. Vercel builds a preview for every pull request. `main` is published at <https://kb.admit.app>: still from Netlify until the new version of Admit is released, then from Vercel. Merging to `main` makes a page public.
 
 ## Before you write
 
@@ -12,9 +12,21 @@ This repo is the Admit Knowledge Base, a Docusaurus 3 site for council staff (on
 
 ```bash
 npm ci
-npm start        # local preview at http://localhost:3000
-npm run build    # must pass before you hand back: a broken link fails the build
+npm start        # local preview at http://localhost:4321
+npm run build    # must pass before you hand back
 ```
+
+The build fails on a broken link, and on a page whose front matter is missing a field.
+
+## Pages
+
+- Pages are Markdown in `src/content/docs/<section>/`. The folder is the section: `parents/`, `staff/`, `partner-providers/`, `reference/`. The sidebar is built from the folders (`astro.config.mjs`).
+- The page title goes in front matter, not in a `#` heading. Headings on the page start at `##`.
+- Every page's front matter has, besides `title` (checked in `src/content.config.ts`):
+  - `audience`: `parents`, `staff`, `partner-providers` or `everyone`.
+  - `appRoutes`: the paths in Admit the page describes, such as `["/children/new-booking"]`. A release that changes one of them flags the page for checking.
+  - `lastVerified`: the date every step on the page was last done in the app. Leave it out until then.
+- Callouts are Starlight asides: `:::note`, `:::tip`, `:::caution`, `:::danger`, with an optional title in brackets.
 
 ## Where the facts come from
 
@@ -35,7 +47,7 @@ In this order:
 
 ## Screenshots and videos
 
-- Capture from the **GearedApp dev organisation** on dev, with demo data only. Never capture real or anonymised council data (staging's West Lothian data included) for a public page.
+- Capture from the **Admit demo organisation** on dev, with its made-up demo data only (see the plan). Never capture real or anonymised council data (staging's West Lothian data included) for a public page.
 - Before capturing, check dev runs the new version of Admit (sentence-case labels and the **Overview** page for staff). If it still shows the old version, stop and ask Josh.
 - Capture with a script, not by hand, so shots can be taken again after the next change. The plan says where the script lives and how shots are declared.
 - Name images `<page>-<what-it-shows>.png` and save them in an `img/` folder beside the page.
@@ -46,7 +58,7 @@ In this order:
 
 - The December 2026 update lives on `docs/overhaul-docs-update`. Branch from it and open pull requests into it, or commit to it directly if you are the only one working on it.
 - Don't merge into `main` until the new version of Admit is released. `main` is public.
-- In each pull request, list the pages changed, the Netlify preview link, and anything still unconfirmed.
+- In each pull request, list the pages changed, the Vercel preview link, and anything still unconfirmed.
 
 ## Before you hand back
 

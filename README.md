@@ -1,41 +1,13 @@
-# Website
+# Admit Knowledge Base
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+How to use Admit, for council staff, parents and carers, and partner providers. Published at <https://kb.admit.app>.
 
-### Installation
+Built with [Starlight](https://starlight.astro.build). Node 24 (`.nvmrc`).
 
-```
-$ yarn
-```
-
-### Local Development
-
-```
-$ yarn start
+```bash
+npm ci
+npm start        # http://localhost:4321
+npm run build    # fails on a broken link or a page missing its front matter
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
-
-```
-$ yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Writing a page: read [`AGENTS.md`](AGENTS.md) and [`STYLE.md`](STYLE.md) first. The current piece of work is planned in [`plans/`](plans/).

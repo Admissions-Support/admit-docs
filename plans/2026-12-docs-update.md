@@ -1,6 +1,6 @@
 # Knowledge Base update for the new version of Admit
 
-**Owner:** David Stoddart, working with an agent. **Finish by:** Friday 4 December 2026. **Goes live:** when the new version of Admit is released (the UI overhaul). Until then, everything stays on the `docs/overhaul-docs-update` branch, and the pull request's Netlify preview is where it gets reviewed.
+**Owner:** Josh's agent drafts every page and shot; David Stoddart reviews them. **Finish by:** Friday 4 December 2026. **Goes live:** when the new version of Admit is released (the UI overhaul). Until then, everything stays on the `docs/overhaul-docs-update` branch, and the pull request's Vercel preview is where it gets reviewed.
 
 ## What done looks like
 
@@ -12,7 +12,7 @@
 
 ## Order of work
 
-1. **Demo data.** On the GearedApp dev organisation, create believable made-up data: about 3 nurseries, 2 primary and 1 secondary school, a partner provider, a current and a next school year, and about 20 children with applications in every status (draft, submitted, matched, placed, granted, waiting list, rejected, withdrawn). Include extra hours bookings (paid, part paid, due, cancelled), messages (open and closed), trusted contacts and a suspected duplicate. Create it through the app with a script (Playwright, signed in as staff and as parents), so it can be made again after a reset. No real names, addresses or schools.
+1. **Demo data.** On dev, in an organisation called Admit with the Admit logo, so no council's name or logo appears. Use West Lothian's set-up on WLC dev as the pattern (school years, session types, week models, ratios, cohorts, application forms), and make up every name, child, address and location. Create believable made-up data: about 3 nurseries, 2 primary and 1 secondary school, a partner provider, a current and a next school year, and about 20 children with applications in every status (draft, submitted, matched, placed, granted, waiting list, rejected, withdrawn). Include extra hours bookings (paid, part paid, due, cancelled), messages (open and closed), trusted contacts and a suspected duplicate. Create it with a script, through Admit's API signed in as staff and as parents, so it can be made again after a reset. No real names, addresses or schools.
 2. **Capture script.** In this repo, under `capture/`: Playwright as a dev dependency, shots declared in `capture/shots.ts` (id, site, role, path, steps to reach the state, element to crop to, viewport, output file), the clock fixed to one date so dates don't drift, light theme, and sign-in state read from a folder outside the repo. One command takes every shot again: `npm run capture`. Short videos use Playwright's video recording, converted to MP4 with ffmpeg.
 3. **Write the pages,** a section at a time, in the order of the table: parents and carers first, then staff, then partner providers, then reference. Take the shots as you go.
 4. **Rewrite the existing pages** into the new structure and style (see "Existing pages" below), with new screenshots.
@@ -99,6 +99,10 @@ Written to parents ("you"), in the plainest English on the site, for staff to sh
 Every existing page moves into the structure above and is rewritten in the new style, with new screenshots. Old screenshots show the old version of Admit: replace them all. Take out "BENH" in favour of "extra hours", and Title Case headings in favour of sentence case.
 
 ## Decided
+
+- **Starlight, hosted on Vercel** (Josh, 30 November 2026). The site moved from Docusaurus to Starlight on this branch. Vercel builds the previews now; `kb.admit.app` moves from Netlify to Vercel when the new version is released.
+- **Josh's agent drafts, David reviews** (Josh, 30 November 2026).
+- **Screenshots come from an Admit organisation on dev**, with made-up data modelled on West Lothian's set-up (Josh, 30 November 2026).
 
 - **The Knowledge Base is for staff.** Only the staff site links to it (`kb.admit.app`), and that stays (Josh, 27 November 2026). The parent pages are written for parents all the same, so councils can send or copy them to families, and so staff can see what parents see.
 

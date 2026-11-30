@@ -1,0 +1,12 @@
+/* Admit's brand green as Starlight's accent */
+:root {
+  --sl-color-accent-low: #0a3d2f;
+  --sl-color-accent: #1f8f6e;
+  --sl-color-accent-high: #b9e8d6;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #cdeee2;
+  --sl-color-accent: #116951;
+  --sl-color-accent-high: #0a3d2f;
+}
