@@ -59,6 +59,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Council staff', items: [{ autogenerate: { directory: 'staff' } }] },
         { label: 'Parents and carers', items: [{ autogenerate: { directory: 'parents' } }] },
+        { label: 'Partner providers', items: [{ autogenerate: { directory: 'partner-providers' } }] },
         { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
       ],
       plugins: [starlightLinksValidator(), starlightLlmsTxt()],
