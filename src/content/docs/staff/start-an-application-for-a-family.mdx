@@ -1,0 +1,77 @@
+---
+title: Start an application for a family
+description: Start an application on a family's behalf, for a new child or one already in Admit, and add a prescribed placement.
+audience: staff
+appRoutes: ["/applications/new", "/applications/eligibility/:childId", "/applications/:id/child-details", "/applications-primary", "/applications-secondary"]
+sidebar:
+  order: 12
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Staff can start an application for a family, for example when a parent applies on paper or by phone. Staff and parents fill in the same application form.
+
+## Before you start
+
+- You need the **Create application** permission.
+- The family doesn't need an Admit account. You can assign the application to a parent later.
+- For a child already in Admit, have their birth certificate or passport number to hand.
+
+## Start the application
+
+<Steps>
+
+1. On **ELC Applications**, **Primary Applications** or **Secondary Applications**, select **New application**, then **Single application**. You can also start from **Search** (**New ELC application** and the others) or from **New application** on a child's page.
+
+2. **Start new application** asks which child it is for:
+   - **New child**: the form opens at the child's details.
+   - **Existing child**: enter the **Birth certificate or passport number** and select **Continue**. If no child has that number, Admit says so. Check it, or select **New child**.
+
+3. For a new child, fill in **Child's details**: name, date of birth and sex. Add the birth certificate or passport details, then select **Create**.
+
+4. Check the child is eligible: choose the **School year**, then the **Cohort** for nursery, or the year stage for school. Admit marks each one **Eligible** or **Not eligible**.
+
+5. Fill in the steps in the sidebar: **Parent/carer details**, **Household details**, **Placement preferences** and **Additional details**. Answers save as you type, and you can open the steps in any order.
+
+6. Submit the application. Staff can submit with steps unfinished.
+
+</Steps>
+
+![Start new application, asking whether it is for a new child or an existing child](./img/start-an-application-for-a-family-start.png)
+
+![The search for an existing child by birth certificate or passport number](./img/start-an-application-for-a-family-existing-child.png)
+
+![The New application form at Child details, with the steps listed in the sidebar](./img/start-an-application-for-a-family-new-child.png)
+
+## What happens next
+
+- The application starts as a **Draft**, and is **Submitted** when you submit it. Then it is scored like any other.
+- Admit doesn't email the parent when staff start or submit an application.
+- To give the family the application, assign it to a parent from **Assigned to** in the [quick view](/staff/the-application-quick-view/#assign-the-application-to-a-parent).
+
+## Prescribed placements
+
+A prescribed placement is a place the council offers that the parent didn't choose.
+
+<Steps>
+
+1. Open the application's quick view.
+
+2. Under **Prescribed placement**, select **Add**.
+
+3. Choose the nursery, childminder or school, then select **Add prescribed choice**.
+
+</Steps>
+
+- An application can have only one prescribed placement. It doesn't count towards the parent's choices.
+- It isn't scored or matched: staff place and grant it themselves. Matching never frees its place.
+- You can't add one while another choice is placed or granted. Admit says **A choice is already placed or granted**.
+- Parents can't add or change one, and don't see it until it is **Granted**.
+- Removing one asks **Remove the prescribed placement?** and can't be undone.
+
+## Rules
+
+- A child can have only one live application for each school year. Drafts and withdrawn applications don't count. If the child already has one, Admit offers to open it instead: "You only need one application for each school year."
+- Staff can start an application for a child who isn't eligible, and for past intakes and school years. Parents can't.
+- A nursery application for a child who isn't eligible needs the age group (**Ratio to Use**) chosen by hand.
+- Each child's birth certificate or passport number can belong to only one child in Admit.

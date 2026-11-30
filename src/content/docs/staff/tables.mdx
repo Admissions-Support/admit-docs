@@ -1,0 +1,66 @@
+---
+title: Tables
+description: Choose and arrange columns, change the layout, filter, sort, select rows and export from Admit's tables.
+audience: staff
+appRoutes: ["/applications", "/applications-primary", "/applications-secondary", "/children"]
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The lists in Admit, such as the applications lists and **All Children**, are tables that work the same way. This page explains the controls they share.
+
+## Open a row
+
+Select anywhere on a row to open it. On an applications list this opens the [quick view](/staff/the-application-quick-view/). The menu (⋮) at the end of a row has the row's other actions.
+
+## Columns
+
+<Steps>
+
+1. Select **Columns** (the sliders button above the table, on the right).
+
+2. Tick a column to show it, untick it to hide it.
+
+3. To change the order, drag a column's heading in the table.
+
+</Steps>
+
+![The Columns menu on ELC Applications, listing columns to show or hide](./img/tables-columns.png)
+
+Admit saves your columns to your account, so they follow you to another browser.
+
+## Layout
+
+Select **Layout** (the button under the table, on the right):
+
+- **This table** has options for the table on screen, such as **Choice days and times** on the ELC list.
+- **Every table** has **Compact rows**, which fits more rows on screen. It also has **Fit to screen**, which keeps the header and paging in view as you scroll.
+
+![The Layout menu with Choice days and times, Compact rows and Fit to screen](./img/tables-layout.png)
+
+## Search and filters
+
+- The search box above a table finds rows by name. On **All Children** it also finds a child by their parent's name or email.
+- **Filters** opens a menu of things to filter by. Choose one to see its values, then tick the ones you want.
+- A filter in use shows in bold, with a count on **Filters**. **Clear all filters** removes them all.
+
+![The Filters menu on All Children](./img/tables-filters.png)
+
+## Sort and pages
+
+- Select a column heading to sort by it. Select it again to reverse the order. A heading's menu also has **Sort ascending** and **Sort descending**.
+- **Rows per page** shows 10, 20, 50 or 100 rows. The arrows beside it move between pages.
+
+## Select rows
+
+- Tick the box at the start of a row to select it. Tick the box in the heading row to select the whole page.
+- A bar appears with the number selected and **Actions**. **Actions** has **Apply actions** and, when more rows match than are on the page, **Select all** with the number of matching rows.
+
+What you can do with selected applications is on [Acting on several applications](/staff/acting-on-several-applications/).
+
+## Export
+
+- **All Children**: **Export to CSV** downloads every child that matches your filters, not only the page on screen.
+- Applications lists: select the applications, then use **Export applications** in [Apply an action](/staff/acting-on-several-applications/).
