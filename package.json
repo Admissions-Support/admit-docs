@@ -12,7 +12,7 @@
     "astro": "astro"
   },
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
