@@ -1,0 +1,99 @@
+---
+title: Two-factor authentication
+description: How to set up the code you enter each time you sign in, and how to change the way you get it.
+audience: parents
+appRoutes: ['/auth/mfa-setup', '/auth/verify', '/parent/overview']
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Two-factor authentication means you enter a code as well as your password. It keeps your account safe, even if someone learns your password.
+
+If you sign in with My Gov Scot, Admit doesn't ask you for a code.
+
+## Ways to get a code
+
+| Way | How it works |
+| --- | --- |
+| **Authenticator app** | An app on your phone shows the code, such as Google Authenticator or Microsoft Authenticator. This is the most secure way. |
+| **Email** | Admit emails you a code each time you sign in. This works on any device. |
+| **Text message** | Admit texts a code to your phone. This is the least secure way, because texts can be intercepted. |
+
+Each code has 6 digits.
+
+## Set it up the first time
+
+The first time you sign in, Admit shows **Set up two-factor authentication**. Choose one way.
+
+### Email
+
+<Steps>
+
+1. Select **Email**. Your email address shows underneath.
+
+2. Select **Enable email 2FA**.
+
+</Steps>
+
+### Authenticator app
+
+<Steps>
+
+1. Install an authenticator app on your phone, if you don't have one.
+
+2. Select **Authenticator app**.
+
+3. Open the app on your phone and scan the QR code on the screen.
+
+   If you can't scan it, select **Reveal hash code**. Copy the code into your app instead.
+
+4. Type the 6-digit code from the app in **Enter code**.
+
+</Steps>
+
+### Text message
+
+<Steps>
+
+1. Select **Use SMS instead**.
+
+2. Type your mobile number in **Phone number**. Start with + and your country code, and leave out spaces. For example: +447700900123.
+
+3. Select **Send verification code**.
+
+4. Type the code from the text in **Enter code**.
+
+</Steps>
+
+If the text doesn't arrive, select **Didn't receive a code? Resend**.
+
+## Change the way you get a code
+
+<Steps>
+
+1. Select **Your account** at the top of the page. On a phone, it is the person icon.
+
+2. Under **Two-factor authentication**, choose another way. The way you use now is marked **In use**.
+
+3. Follow the steps that open under the list. They are the same as the first time.
+
+</Steps>
+
+![Two-factor authentication on Your account, with Authenticator app in use and the three ways to get a code](./img/two-factor-authentication-ways.png)
+
+![Email chosen, with the email address and Enable email 2FA under the list](./img/two-factor-authentication-email.png)
+
+## When you sign in
+
+After your email and password, Admit shows **Enter your sign-in code**.
+
+- **Authenticator app:** open the app and type the code it shows for Admit.
+- **Email or text message:** Admit sends a code. It can take a few minutes to arrive.
+
+## If something goes wrong
+
+- **That code didn’t work.** Check you typed the newest code. An authenticator app shows a new code every 30 seconds.
+- **No code arrives by email.** Check your spam or junk folder.
+- **You lost your phone or can't get codes.** Contact your council.
