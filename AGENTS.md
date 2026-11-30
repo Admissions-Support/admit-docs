@@ -27,6 +27,10 @@ The build fails on a broken link, and on a page whose front matter is missing a 
   - `appRoutes`: the paths in Admit the page describes, such as `["/children/new-booking"]`. A release that changes one of them flags the page for checking.
   - `lastVerified`: the date every step on the page was last done in the app. Leave it out until then.
 - Callouts are Starlight asides: `:::note`, `:::tip`, `:::caution`, `:::danger`, with an optional title in brackets.
+- A subfolder becomes a sidebar group named after the folder, so name it as the group should read (`staff/Settings/`). Addresses are lowercased (`/staff/settings/…`). Order pages with `sidebar: { order: n }`.
+- For numbered steps, write the page as `.mdx` and wrap the list in Starlight's `<Steps>`. Cards (`<CardGrid>`, `<LinkCard>`) and `<Badge>` come from `@astrojs/starlight/components` too.
+- Screenshots are plain Markdown images (`![What it shows](./img/<page>-<what>.png)`); the site frames them. For a video, import it and use `src/components/Video.astro` (its comment shows how).
+- The look (Geist, Admit's greens and Stone neutrals, light and dark) is in `src/styles/custom.css`; the header title and footer are `src/components/SiteTitle.astro` and `Footer.astro`. Old Docusaurus addresses redirect in `astro.config.mjs`.
 
 ## Where the facts come from
 

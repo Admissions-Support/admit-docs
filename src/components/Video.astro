@@ -1,0 +1,24 @@
+---
+/**
+ * A short clip from the capture script: silent, looping, with controls (AGENTS.md). Import the
+ * file in the page so the build checks it exists:
+ *
+ *   import clip from './img/book-extra-hours-choose-sessions.mp4?url';
+ *   <Video src={clip} label="Choosing sessions on the booking page" />
+ */
+interface Props {
+  src: string;
+  /** What the clip shows, for screen readers and as the caption */
+  label: string;
+  poster?: string;
+}
+
+const { src, label, poster } = Astro.props;
+---
+
+<figure>
+  <video controls muted loop playsinline preload="metadata" {poster} aria-label={label}>
+    <source {src} type="video/mp4" />
+  </video>
+  <figcaption>{label}</figcaption>
+</figure>

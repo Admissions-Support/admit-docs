@@ -1,0 +1,49 @@
+---
+/**
+ * The Admit wordmark with "Knowledge Base" beside it, in place of Starlight's single logo.
+ * Each theme gets its own colours of the wordmark: Thyme and Pine in light, white and
+ * primary-200 in dark, as on admit.app.
+ */
+import LogoLight from '../assets/logo-light.svg';
+import LogoDark from '../assets/logo-dark.svg';
+
+const href = Astro.locals.starlightRoute.siteTitleHref;
+---
+
+<a {href} class="site-title sl-flex">
+  <LogoLight class="logo dark:sl-hidden" height="22" width="107" aria-hidden="true" />
+  <LogoDark class="logo light:sl-hidden" height="22" width="107" aria-hidden="true" />
+  <span class="sr-only">Admit</span>
+  <span class="divider" aria-hidden="true"></span>
+  <span class="label">Knowledge Base</span>
+</a>
+
+<style>
+  .site-title {
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--sl-color-white);
+    white-space: nowrap;
+  }
+  .logo {
+    flex-shrink: 0;
+  }
+  .divider {
+    width: 1px;
+    height: 1.25rem;
+    background: var(--sl-color-gray-5);
+  }
+  .label {
+    font-size: var(--sl-text-base);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--sl-color-gray-2);
+  }
+  @media (max-width: 22rem) {
+    .divider,
+    .label {
+      display: none;
+    }
+  }
+</style>

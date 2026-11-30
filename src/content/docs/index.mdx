@@ -1,0 +1,36 @@
+---
+title: Admit Knowledge Base
+description: Step-by-step help with Admit for council staff, parents and carers, and partner providers.
+audience: everyone
+appRoutes: []
+template: splash
+hero:
+  title: How can we help?
+  tagline: Step-by-step help with Admit, the admissions system for nurseries and schools. Search for a task, or start with your section.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <LinkCard
+    title="Council staff"
+    description="Applications, matching and placing, children, locations, extra hours, reports and settings."
+    href="/staff/sign-in/"
+  />
+  <LinkCard
+    title="Parents and carers"
+    description="Your account, applying for a place, booking extra hours and messages. Written for families, so you can share these pages with them."
+    href="/parents/create-an-account/"
+  />
+  <LinkCard
+    title="Reference"
+    description="Answers to common questions, and what Admit's words mean."
+    href="/reference/faq/"
+  />
+</CardGrid>
+
+## Getting help
+
+If you can't find what you need here, email [support@admit.app](mailto:support@admit.app).
+
+Parents and carers: your council manages your application. Contact your council with questions about it.

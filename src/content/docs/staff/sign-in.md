@@ -1,9 +1,9 @@
 ---
 title: "Staff Dashboard Authentication"
 audience: staff
-appRoutes: ["/auth/sign-in", "/platform-users"]
 sidebar:
   order: 1
+appRoutes: ["/auth/sign-in", "/platform-users"]
 ---
 All staff users on the Admit platform must authenticate using **email and password** credentials combined with **two-factor authentication (2FA)**.
 

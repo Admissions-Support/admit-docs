@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kb.admit.app/sitemap-index.xml

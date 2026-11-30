@@ -1,9 +1,9 @@
 ---
 title: "Parents/Carers Authentication"
 audience: parents
-appRoutes: ["/auth/sign-up", "/auth/sign-in"]
 sidebar:
-  order: 2
+  order: 1
+appRoutes: ["/auth/sign-up", "/auth/sign-in"]
 ---
 Parents and carers can access the Admit Platform by creating their own account or being invited by staff if an application already exists.
 

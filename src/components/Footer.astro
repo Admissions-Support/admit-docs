@@ -1,0 +1,11 @@
+---
+/** Starlight's footer (last updated, previous and next), with the company's details under it. */
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const year = new Date().getFullYear();
+---
+
+<Default><slot /></Default>
+<p class="admit-company">
+  © {year} Admissions Support. Registered in Scotland SC759018.
+</p>

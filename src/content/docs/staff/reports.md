@@ -1,9 +1,9 @@
 ---
 title: "BENH Reports"
 audience: staff
-appRoutes: ["/reporting"]
 sidebar:
   order: 3
+appRoutes: ["/reporting"]
 ---
 **Buy Extra Nursery Hours (BENH)**
 

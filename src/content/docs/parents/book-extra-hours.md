@@ -1,9 +1,9 @@
 ---
 title: "Booking Extra Sessions"
 audience: parents
-appRoutes: ["/children/new-booking"]
 sidebar:
-  order: 3
+  order: 2
+appRoutes: ["/children/new-booking"]
 ---
 **Buy Extra Nursery Hours (BENH)**
 
