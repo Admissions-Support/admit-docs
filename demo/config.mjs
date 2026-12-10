@@ -62,6 +62,24 @@ export const DEV = Object.freeze({
   },
 });
 
+/**
+ * The API the scripts and the local web app call: dev's, unless ADMIT_API_URL names an API on
+ * this machine (`http://localhost:<port>`), such as admit-backend built from a branch dev doesn't
+ * run yet. That API must run with dev's settings (admit-service.env), so it reads and writes dev's
+ * database; `checkApiReadsDev` (demo/lib/api.mjs) refuses one that doesn't.
+ */
+export const API_URL = apiUrl(process.env.ADMIT_API_URL);
+
+function apiUrl(override) {
+  if (!override) return DEV.apiUrl;
+  const url = new URL(override);
+  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname) && url.port;
+  if (!local || url.pathname !== '/') {
+    throw new Error(`ADMIT_API_URL must be an API on this machine, such as http://localhost:3120, not ${override}`);
+  }
+  return url.origin;
+}
+
 /** 1Password: sign-ins for every demo account, and the test mailbox's token */
 export const VAULT = 'Admit E2E (dev)';
 export const MAILBOX = Object.freeze({
