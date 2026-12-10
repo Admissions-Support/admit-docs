@@ -1,4 +1,4 @@
-// Runs Admit's web app locally against dev's API, as the demo council, for the steps that need
+// Runs Admit's web app locally against dev's API (or ADMIT_API_URL's), as the demo council, for the steps that need
 // the real screens (screenshots, and anything the API can't do). The demo council has no web
 // address on dev, so the app is served on *.admit.test and the browser maps those names to this
 // machine; nothing needs adding to /etc/hosts.
@@ -6,7 +6,8 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { DEMO, DEV } from '../config.mjs';
+import { API_URL, DEMO, DEV } from '../config.mjs';
+import { checkApiReadsDev } from './api.mjs';
 import { ssm } from './secrets.mjs';
 
 const PORT = Number(process.env.ADMIT_WEB_PORT ?? 8091);
@@ -31,7 +32,7 @@ async function webEnv() {
   const parentClientId = await ssm(DEV.ssm.parentClientId);
   return {
     VITE_ENVIRONMENT: 'local',
-    VITE_API_URL: `${DEV.apiUrl}/`,
+    VITE_API_URL: `${API_URL}/`,
     VITE_AWS_REGION: DEV.region,
     VITE_USER_POOL_ID: DEV.userPoolId,
     VITE_IDENTITY_POOL_ID: 'eu-west-2:5abadd04-613f-4a38-8343-341a1e1c49f8',
@@ -87,6 +88,7 @@ function run(dir, args, env) {
  */
 export async function startWeb({ mode = process.env.ADMIT_WEB_MODE ?? 'production' } = {}) {
   const dir = webDir();
+  await checkApiReadsDev();
   const env = { ...process.env, ...(await webEnv()), __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: '.admit.test' };
   const serve = ['--host', '127.0.0.1', '--port', String(PORT), '--strictPort'];
   let server;

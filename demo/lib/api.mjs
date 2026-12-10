@@ -1,6 +1,7 @@
-// Calls dev's API as a signed-in user. A refused request throws with the API's own answer,
+// Calls dev's API (or the local one ADMIT_API_URL names: see API_URL in demo/config.mjs) as a
+// signed-in user. A refused request throws with the API's own answer,
 // so a seed step that fails says which call and why.
-import { DEV } from '../config.mjs';
+import { API_URL, DEMO, DEV } from '../config.mjs';
 
 export class ApiError extends Error {
   constructor(method, path, status, body) {
@@ -12,7 +13,7 @@ export class ApiError extends Error {
 
 export function api(accessToken) {
   async function call(method, path, body) {
-    const res = await fetch(`${DEV.apiUrl}${path}`, {
+    const res = await fetch(`${API_URL}${path}`, {
       method,
       headers: {
         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
@@ -46,5 +47,23 @@ export async function organisationBySubdomain(subdomain) {
   } catch (err) {
     if (err instanceof ApiError && err.status === 404) return null;
     throw err;
+  }
+}
+
+/**
+ * With ADMIT_API_URL set, refuses a local API that doesn't find the demo council under the id
+ * dev's API gives it: that API isn't reading dev's database, so nothing it shows or saves would
+ * be the demo council's.
+ */
+export async function checkApiReadsDev() {
+  if (API_URL === DEV.apiUrl) return;
+  const idFrom = async (base) => {
+    const res = await fetch(`${base}/organisations/metadata?name=${encodeURIComponent(DEMO.subdomain)}`);
+    if (!res.ok) throw new ApiError('GET', `${base}/organisations/metadata`, res.status, await res.text());
+    return (await res.json()).id;
+  };
+  const [local, dev] = await Promise.all([idFrom(API_URL), idFrom(DEV.apiUrl)]);
+  if (local !== dev) {
+    throw new Error(`${API_URL} gives the demo council the id ${local}, dev gives ${dev}: run it with dev's admit-service.env`);
   }
 }
