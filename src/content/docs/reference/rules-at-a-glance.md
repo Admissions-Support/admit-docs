@@ -89,6 +89,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | A booking can't clash with the child's own session, or with another booking at the same time. | Admit's rule |
 | Credit on a child's balance pays for new bookings straight away. | Admit's rule |
 | Council staff can switch off booking for one child (**Bookings enabled**). | Your council decides |
+| Whether places are held in a basket while families choose (**Hold sessions while families book**). | Your council decides |
+| When holds are on, a basket holds places for 15 minutes. Families can extend by 5 minutes at a time, up to 65 minutes. | Admit's rule |
 
 ## Cancelling extra hours
 
