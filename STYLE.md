@@ -51,7 +51,7 @@ The platform's glossary is the authority for domain terms: `CONTEXT.md` in admit
 ## On-screen labels
 
 - Put every button, link, tab, menu and field name in **bold**, spelled and cased exactly as the screen shows it: select **Make a payment**.
-- Admit's labels are in sentence case. If you see Title Case on screen, check you are looking at the new version of Admit.
+- Admit's labels are in sentence case. Page titles, the sidebar and tabs are in Title Case. If you see Title Case anywhere else, check you are looking at the new version of Admit.
 - Never describe a control by its colour or position alone ("the green button", "top right"). Name it.
 
 ## Shape of a page
