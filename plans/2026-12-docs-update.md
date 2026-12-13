@@ -24,13 +24,13 @@ See `AGENTS.md` for the order of trust. In short: the app on dev first, then adm
 
 ## Structure and pages
 
-Status: **New** (write it), **Rewrite** (an existing page to bring up to date), **Draft** (written, needs shots and checks), **Done**.
+Status: **New** (write it), **Rewrite** (an existing page to bring up to date), **Draft** (written, needs shots and checks), **Done** (written, checked and shot; waiting for David's review).
 
 ### Getting started
 
 | Page | Covers | Status |
 | --- | --- | --- |
-| Introduction | What Admit is, who each section is for, how to get help | Rewrite (`intro.md`) |
+| Introduction | What Admit is, who each section is for, how to get help | Done |
 
 ### Parents and carers
 
@@ -38,61 +38,62 @@ Written to parents ("you"), in the plainest English on the site, for staff to sh
 
 | Page | Covers (parent site path) | Status |
 | --- | --- | --- |
-| Create an account and sign in | Sign-up, invitations, confirming your email, forgotten password (`/auth/*`) | Rewrite (`authentication/parents.md`) |
-| Two-factor authentication | Setting it up, changing the way you get a code | New |
-| Your account | Your details, password, two-factor (`/parent/overview`) | New |
-| Home | Things to do, where your applications stand, coming up, your children (`/`) | New |
-| Add a child | Adding a child, "We may already have your child's details", claims (`/children/add`, `/parent/claims`) | New |
-| Your child's details | Details, documents, applications (`/children/overview`) | New |
-| Apply for a place | When you can apply (the application window and deadline), eligibility, the 5 steps, choices, copying answers, submitting (`/applications/*`) | New |
-| After you apply | Statuses in plain words, what happens next, a granted place, asking for a change, withdrawing and its deadline | New |
-| Trusted contacts | Adding, changing and removing, what they can do | Rewrite (part of `benh/bookings.md`) |
-| Book extra hours | Availability, filters, booking, totals and combination prices (`/children/new-booking`) | Rewrite (`benh/bookings.md`) |
-| Pay for extra hours | Ways to pay, credit, part payments | New |
-| Cancel extra hours | Cancellation deadline, what happens to the money | New |
-| Session calendar | What the dots mean, closures (`/session-calendar`) | New |
-| Messages | Starting a conversation, replying, attachments, closed conversations (`/messaging`) | New |
+| Create an account and sign in | Sign-up, invitations, confirming your email, forgotten password (`/auth/*`) | Done |
+| Two-factor authentication | Setting it up, changing the way you get a code | Done |
+| Your account | Your details, password, two-factor (`/parent/overview`) | Done |
+| Home | Things to do, where your applications stand, coming up, your children (`/`) | Done |
+| Add a child | Adding a child, "We may already have your child's details", claims (`/children/add`, `/parent/claims`) | Done |
+| Your child's details | Details, documents, applications (`/children/overview`) | Done |
+| Apply for a place | When you can apply (the application window and deadline), eligibility, the 5 steps, choices, copying answers, submitting (`/applications/*`) | Done |
+| After you apply | Statuses in plain words, what happens next, a granted place, asking for a change, withdrawing and its deadline | Done |
+| Trusted contacts | Adding, changing and removing, what they can do | Done |
+| Book extra hours | Availability, filters, booking, totals and combination prices (`/children/new-booking`) | Done |
+| Pay for extra hours | Ways to pay, credit, part payments | Done |
+| Cancel extra hours | Cancellation deadline, what happens to the money | Done |
+| Session calendar | What the dots mean, closures (`/session-calendar`) | Done |
+| Messages | Starting a conversation, replying, attachments, closed conversations (`/messaging`) | Done |
 
 ### Council staff
 
 | Page | Covers (staff site path) | Status |
 | --- | --- | --- |
-| Sign in and two-factor authentication | Staff sign-in, invitations | Rewrite (`authentication/la-stafff.md`) |
-| Overview | Counts, Needs attention, Coming up (`/overview`) | New |
-| Find anything with Search | Ctrl + K, what it finds and starts | New |
-| Tables | Columns, Layout, filters, export | New |
-| Applications lists | ELC, primary and secondary lists, columns, layout (`/applications*`) | New |
-| The application quick view | Needs attention, choices, status changes, notes, start date, assigned to, tags, activity | New |
-| Statuses | Every application and choice status and what moves it | New |
-| Matching and placing | Run matching, the result, checks before placing, placing and granting, emails sent | New |
-| Refusing a choice | Reasons for refusal and the wording parents see | New |
-| Acting on several applications | Apply an action, bulk progress, rescore, request funding | New |
-| Bulk upload | Nursery, primary and secondary uploads, the sample file, fixing rows | New |
-| Start an application for a family | Staff-started applications, prescribed choices | New |
-| Children | The Children list, a child's page, logs, duplicates and merging, payments (`/children`) | Rewrite (part of `authentication/parents.md`: assigning a parent) |
-| Acting for a parent | Impersonation and what you can and can't do | New |
-| Locations | Nurseries and schools, sessions, capacity, resources, closures, funded hours (`/locations/*`) | New |
-| Extra hours | Products, prices and price schedules, availability, bookings for a child (`/extra-hours-bookings`) | Rewrite (`benh/benh.md`) |
-| Messaging | Lists, filters, assigning, closing and reopening, cohorts (`/messaging`) | New |
-| Reports | One section per report: what it shows, its options, how to read it (`/reporting/*`) | Rewrite (`benh/reports.md` covers extra hours reports only) |
-| Query Builder | Building, running, saving and exporting a query | New |
-| Platform users and user groups | Inviting staff, permissions (`/platform-users/*`) | Rewrite (part of `authentication/la-stafff.md`) |
-| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails (`/settings/*`) | Rewrite (`Settings-pages/*`) |
+| Sign in and two-factor authentication | Staff sign-in, invitations | Done |
+| Overview | Counts, Needs attention, Coming up (`/overview`) | Done |
+| Find anything with Search | Ctrl + K, what it finds and starts | Done |
+| Tables | Columns, Layout, filters, export | Done |
+| Applications lists | ELC, primary and secondary lists, columns, layout (`/applications*`) | Done |
+| The application quick view | Needs attention, choices, status changes, notes, start date, assigned to, tags, activity | Done |
+| Statuses | Every application and choice status and what moves it | Done |
+| Matching and placing | Run matching, the result, checks before placing, placing and granting, emails sent | Done |
+| Refusing a choice | Reasons for refusal and the wording parents see | Done |
+| Acting on several applications | Apply an action, bulk progress, rescore, request funding | Done |
+| Bulk upload | Nursery, primary and secondary uploads, the sample file, fixing rows | Done |
+| Start an application for a family | Staff-started applications, prescribed choices | Done |
+| Children | The Children list, a child's page, logs, duplicates and merging, payments (`/children`) | Done |
+| Acting for a parent | Impersonation and what you can and can't do | Done |
+| Locations | Nurseries and schools, sessions, capacity, resources, closures, funded hours (`/locations/*`) | Done |
+| Extra hours | Products, prices and price schedules, availability, bookings for a child (`/extra-hours-bookings`) | Done |
+| Messaging | Lists, filters, assigning, closing and reopening, cohorts (`/messaging`) | Done |
+| Reports | One section per report: what it shows, its options, how to read it (`/reporting/*`) | Done |
+| Query Builder | Building, running, saving and exporting a query | Done |
+| Waiting lists | Ordered waiting lists: ranking, offering a place (`/waiting-lists`, each location's **Waiting List** tab) | Done |
+| Platform users | Inviting staff, roles (`/platform-users/*`). User groups are gone | Done |
+| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails (`/settings/*`) | Done |
 
 ### Partner providers
 
 | Page | Covers | Status |
 | --- | --- | --- |
-| Partner provider guide | Signing in, the funding list, confirming details and hours, your nursery's details, closure days (`/partner-provider/*`) | New |
+| Partner provider guide | Signing in, the funding list, confirming details and hours, your nursery's details, closure days (`/partner-provider/*`) | Done |
 
 ### Reference
 
 | Page | Covers | Status |
 | --- | --- | --- |
-| Glossary | ELC, cohort, intake, week model, session type, split placement, catchment, placing request, and the rest | New |
-| Rules at a glance | The rules from the pages above in one place, marking which are council settings | New |
-| Browsers and devices | Supported browsers, phones, what older browsers get | New |
-| FAQ | Rewrite for both audiences, plain words | Rewrite (`faq.md`) |
+| Glossary | ELC, cohort, intake, week model, session type, split placement, catchment, placing request, and the rest | Done |
+| Rules at a glance | The rules from the pages above in one place, marking which are council settings | Done |
+| Browsers and devices | Supported browsers, phones, what older browsers get | Done |
+| FAQ | Rewrite for both audiences, plain words | Done |
 
 ## Existing pages
 
@@ -112,6 +113,23 @@ Every existing page moves into the structure above and is rewritten in the new s
 
 - **The Knowledge Base is for staff.** Only the staff site links to it (`kb.admit.app`), and that stays (Josh, 27 November 2026). The parent pages are written for parents all the same, so councils can send or copy them to families, and so staff can see what parents see.
 
+## December refresh (13 December 2026)
+
+Every page was drafted by 8 December. This pass checked them against admit-web `develop` (`5ef12aa01`) and the demo council, and retook every screenshot. David reviews the result.
+
+| What changed in Admit | Pages |
+| --- | --- |
+| User groups removed: roles decide what staff can do | Platform users (renamed), FAQ, glossary, rules at a glance, and the "You need…" line on each staff and Settings page |
+| Ordered waiting lists | Waiting lists (new), organisation details, locations, the application quick view, statuses, matching and placing, glossary, rules at a glance, FAQ |
+| Catchment areas and wards from the council's records | Catchment areas, locations, application forms, the application quick view, applications lists, overview, reports, children, apply for a place, glossary |
+| Extra hours can be switched off; which ways to pay are offered | Organisation details, extra hours, pay for extra hours, rules at a glance |
+| Holding sessions while families book | Organisation details, book extra hours, glossary |
+| Year stages on school applications | Start an application for a family, the application quick view, apply for a place, after you apply, rules at a glance |
+| Closing a day with bookings on it | Locations, school years, rules at a glance |
+| Merging children | Children |
+| Query Builder columns, exports as zip files | Query Builder, reports, locations, extra hours |
+| Sign in with mygovscot myaccount, cookie choices | Create an account, your account, two-factor authentication, sign in |
+
 ## Open questions (for Josh)
 
 - (none: answered 30 November 2026, see Decided)
@@ -120,4 +138,13 @@ Every existing page moves into the structure above and is rewritten in the new s
 
 Anything written from the code or the changelog but not yet seen in the app. Clear each item before release.
 
-- (none yet)
+Not seen on 13 December 2026, because the demo council can't show it:
+
+- **Councils that look addresses up from their own records** (catchment areas, locations, children, the application quick view, applications lists, overview, apply for a place, reports): where the answers came from, **Wards**, **Your catchment schools**, **Your ward**, and **We couldn't look up this address**. The demo council uses uploaded maps and has none uploaded.
+- **Applying the changes after "Look up again"** (catchment areas): the section was seen, but no check was run.
+- **Merging children** (children): nothing in the demo council is flagged as a duplicate, so the **Merge these children?** dialog was read in admit-web (`src/locales/en/staffApplications.json`).
+- **Sign in with mygovscot myaccount** (create an account, your account, two-factor authentication): no council has it on yet.
+- **Bulk upload's "things to check before you import"** (bulk upload): no file was uploaded.
+- **There's no way to pay online yet** and ePay Capita's nightly payments (pay for extra hours, rules at a glance).
+
+Left out on purpose: Welsh. Dev offers it to every council, but no live council does.

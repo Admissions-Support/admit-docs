@@ -80,7 +80,8 @@ export async function seedExtraHours({ admin, state, log }) {
 export async function seedBookings({ admin, state, log }) {
   const { ids } = state;
   const year = ids.years.elcCurrent;
-  const from = weekdayOnOrAfter(addDays(TODAY, 35));
+  // Well past the 4 weeks a parent can cancel in, so the demo data still shows Cancel months later
+  const from = weekdayOnOrAfter(addDays(TODAY, 84));
 
   async function book(familyKey, childKey, place, productKey, count) {
     const parent = await asParent(familyKey);

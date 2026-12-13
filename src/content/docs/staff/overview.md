@@ -32,6 +32,8 @@ Five figures, always in the same order:
 
 A row for each list that has something in it, most urgent first. Each row has a **Status**, **Queue**, **Area**, **School year** and **Count**. The area is **ELC**, **Primary**, **Secondary** or **Messaging**. Select a row to open that list, already filtered to those applications or conversations.
 
+Where the council looks addresses up, a row also counts the applications whose address couldn't be looked up.
+
 ## Your conversations
 
 Up to 5 conversations assigned to you that aren't closed. Select **See all** to open them all in **Messaging**.

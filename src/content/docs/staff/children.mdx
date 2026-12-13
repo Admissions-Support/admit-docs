@@ -14,7 +14,7 @@ import { Steps } from '@astrojs/starlight/components';
 ## Before you start
 
 - Every member of staff can open **All Children**.
-- A child's page needs the **Update application** permission.
+- A child's page needs a role that can change applications (see [Platform users](/staff/platform-users/)).
 
 ## All Children
 
@@ -30,6 +30,7 @@ import { Steps } from '@astrojs/starlight/components';
 | **Proof of baptism** | For denominational schools |
 
 - The search box finds a child by their name, or by their parent's name or email.
+- When your search and filters hide everyone, Admit suggests the one change that brings some children back.
 - **Filters** has **Needs attention**, **Stage**, **School year**, **Application status**, **Applied to**, **Choice status**, **Assigned**, **Baptised** and **Date of birth**.
 - **Export to CSV** downloads every child that matches your filters, not only the page on screen.
 - **Add child** starts a new application with a new child. See [Start an application for a family](/staff/start-an-application-for-a-family/).
@@ -45,6 +46,7 @@ The **Needs attention** filter, and the marks beside a child's name, show:
 | **Additional criteria to verify** | **Criteria** | A submitted, placed or not placed application has criteria answers to verify |
 | **Open message** | **Message** | A conversation about the child isn't closed |
 | **Potential duplicate** | **Duplicate** | The nightly check thinks the child may be in Admit twice (below) |
+| **Address couldn’t be looked up** | **Address lookup** | Admit couldn't find the address to check its catchment. Shows where the council looks addresses up |
 
 ## A child's page
 
@@ -97,11 +99,34 @@ When any child is flagged, **All Children** shows a button with the number of po
 
 3. If they are different children, select **Not a duplicate**, then confirm. This removes the match on both applications.
 
-4. If they are the same child, select **Merge children** in the comparison. **Merge these children?** asks you to choose the **Child to keep**. The other child is merged into them, then deleted.
+4. If they are the same child, select **Merge children** in the comparison (see below).
 
 </Steps>
 
-Merging moves the other child's applications, bookings, payments and logs to the child you keep. It can't be undone.
+### Merge two children
+
+<Steps>
+
+1. On **Merge these children?**, choose the **Child to keep**. The other child is merged into them, then deleted.
+
+2. Read **Check these are the same child**, if it shows. It warns you when the first names or dates of birth are different, or when one is listed as the other's sibling.
+
+3. Read **What happens**. It lists what this merge will do:
+   - Two applications of the same kind for the same school year become one. Gaps in the one you keep are filled in from the other.
+   - Other applications move over as they are.
+   - Missing child details are filled in.
+   - The other child's parent becomes a trustee, or the main parent if the child you keep has none.
+   - The extra hours balance, before and after.
+
+4. Tick the box to say you've checked they are the same child.
+
+5. Select **Merge**.
+
+</Steps>
+
+Bookings, payments and logs move to the child you keep. Merging can't be undone.
+
+If Admit says **These children can't be merged yet**, it gives the reason. Deal with that first, then merge them.
 
 ## Rules
 

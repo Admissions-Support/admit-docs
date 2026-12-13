@@ -71,7 +71,17 @@ The council has decided not to give the child a place at a choice, and has told 
 
 ### Waiting list
 
-The children who weren't placed at a choice, and are still waiting for it. It is not a queue: each time matching runs, everyone on it is ranked again by score. So there is no place number on a waiting list.
+The children who weren't placed at a choice, and are still waiting for it. Each time matching runs, everyone on it is ranked by score.
+
+Some councils keep an ordered waiting list for each nursery and school. Children are ranked by score, and staff offer a free place to the next child. Elsewhere, a waiting list has no order and no place numbers.
+
+### Tie-break
+
+What decides the order of two children with the same score. On an ordered waiting list, it is a random number drawn once when the child joins, and it never changes. In matching, a council can use the [ballot](#ballot).
+
+### Pending offer
+
+A place held for a child from the waiting list while staff contact the family. The family doesn't see it in Admit.
 
 ### Defer to waiting list
 
@@ -93,7 +103,11 @@ Moving a child's applications on to the next school year or stage, such as Prima
 
 ### Catchment area
 
-The area a school serves. Each council draws its own catchment areas and uploads them to Admit. A home can be in more than one catchment area. For example, one for a denominational school and one for a non-denominational school.
+The area a school serves. Each council draws its own catchment areas. Admit checks a family's address against them, from a map the council uploads or from the council's own address records. A home can be in more than one catchment area. For example, one for a denominational school and one for a non-denominational school.
+
+### Ward
+
+An area of the council, used for local elections. Some councils give nursery applications points for living in the nursery's ward.
 
 ### Placing request
 
@@ -109,7 +123,7 @@ A nursery or primary school linked to a school at the next stage. Councils use i
 
 ### Year stage
 
-The class a school application is for, such as **Primary 1** or **S1**.
+The class a school application is for, such as **Primary 1** or **Secondary 1**. Every school application needs one before it can be sent.
 
 ## Time and eligibility
 
@@ -203,6 +217,10 @@ Nursery sessions a family pays for, on top of their funded hours. The council de
 
 One extra hours session booked for a child on one day.
 
+### Held session
+
+A session kept for a family for 15 minutes while they finish booking, at councils that hold sessions. It is in **Your basket** until they book it, or the time runs out.
+
 ### Combination price
 
 A lower price the council sets for 2 sessions on the same day, such as a morning and an afternoon. When a child has both on the same date, Admit charges the combination price instead of both prices.
@@ -233,9 +251,9 @@ Another adult a parent or carer lets help with one child, such as a grandparent.
 
 When the council adds a child, it can invite a parent or carer by email to link the child to their account. To claim the child, the parent or carer gives the child's date of birth and postcode. This means only the right family can claim them.
 
-### User group
+### Role
 
-A set of permissions the council gives its staff, such as "Admin" or "Read only". Each member of staff has one user group. Staff screens also call it a "role".
+What a member of council staff can see and do in Admit, such as **Admin** or **Read only**. Each person has one role. An admin at the council chooses it.
 
 ### Acting for a parent
 

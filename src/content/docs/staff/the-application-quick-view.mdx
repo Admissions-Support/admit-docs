@@ -24,7 +24,7 @@ The quick view opens over an applications list when you select a row. It shows w
 
 At the top, the quick view lists what is still to do, grouped by whose move it is:
 
-- **Needs attention**: your move. For example **Confirm placement at** a matched nursery, **Verify qualifying criteria evidence**, **Resolve a suspected duplicate** or **Open message**. **Go to** takes you to the part of the quick view that deals with it, and **Open** opens the message.
+- **Needs attention**: your move. For example **Confirm placement at** a matched nursery, **Verify qualifying criteria evidence**, **Address couldn't be looked up**, **Resolve a suspected duplicate** or **Open message**. **Go to** takes you to the part of the quick view that deals with it, and **Open** opens the message.
 - **Waiting on parent**: such as **Accept the place at** a placed nursery.
 - **Waiting on partner provider**: a partner provider still has to approve the placement, or has rejected it.
 
@@ -42,8 +42,17 @@ When nothing is left to do, this part doesn't show.
 | **Start date** | When the child starts | Select it to see **Eligible from** and **Start from**, or tick **Override start date** to set another **Start date** |
 | **Assigned to** | The parent account the application belongs to | Select it to assign it to another email (see below) |
 | **Tags** | The council's application tags | Select it to search for a tag, or type a new one |
+| **Catchment schools** | The schools whose catchment area the address is in | |
+| **Ward** | The council ward the address is in, where the council uses wards | |
+| **Address lookup** | When the address was looked up, where the council looks addresses up | Select it to see the answers, or to look the address up again |
 
 Under them, **Notes** holds the council's notes on the application. Select **Add a note** (or **Edit**), write the note and select **Save note**.
+
+### Address lookup
+
+Where the council looks addresses up, Admit finds each address's catchment schools, and its ward where the council uses wards. Matching scores the application on the answers.
+
+Select **Address lookup** to see what was found, where the answers came from and when. **Look up again** checks the address once more. When Admit can't find the address, the details say **We couldn’t look up this address** and why. Check the address with the family, correct it in the application, then look it up again.
 
 ### Assign the application to a parent
 
@@ -67,9 +76,19 @@ When the email has no account yet, **Send invitation** (or **Resend invitation**
 - for ELC, the sessions and days, such as "Mornings, 38 weeks (term time)" and the times.
 - the score, and which matching criteria the child meets.
 - **Reserve place**: holds the place whatever happens to the other choices. It saves as soon as you switch it, and switching it off puts the choice back to its status before.
-- **Override score**: tick what applies to the child for this choice, such as **Child is in catchment area**. The application isn't changed, but matching scores the child on these. Every change is logged.
+- **Override score**: changes what matching scores this choice on (see below).
+- **Add to waiting list**: shows when the council uses ordered [waiting lists](/staff/waiting-lists/) and the choice can go on one.
 
 Refused choices, and the other choices once one is placed, fold down to one line.
+
+### Override a score
+
+**Override score** lists what matching looks at for the choice. Each row is **Yes** or **No**:
+
+- for a nursery, such as **Lives in the council area**, **Has a sibling attending** or **Already attends this setting**
+- for a school, such as **Lives in the school's catchment**, **Attends a feeder school** or **Has additional support needs**, and the **Distance to the school** in metres
+
+Change what is wrong and select **Save score**. The application isn't changed, but matching scores the choice on your answers. Every change is logged. Where the address lookup gave the answer, the row says so, and **Use the lookup** goes back to it.
 
 ### Prescribed placement
 
@@ -92,12 +111,14 @@ A prescribed placement is a place the council offers that the parent didn't choo
 
 Withdrawing asks **Withdraw this application?** and says: "You can re-submit it later, but it goes through scoring and matching again."
 
+A withdrawn school application with no year stage shows **Choose the year stage** instead of **Re-submit application**. Choose one first, then re-submit it.
+
 ## Flag an application
 
 Select the flag beside the child's name to flag the application, and again to unflag it. A flagged application shows a red flag on the list.
 
 ## Rules
 
-- Staff without **Update application** see the quick view without the controls that change things.
+- Staff whose role can't change applications see the quick view without the controls that change things.
 - Withdrawing frees any place the application held: every choice becomes **Not matched**.
 - Parents can withdraw their own application until the school year's application deadline. After it, they have to ask the council. Staff can withdraw at any time.

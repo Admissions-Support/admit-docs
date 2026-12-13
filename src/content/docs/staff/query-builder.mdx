@@ -15,7 +15,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 The Query Builder makes a list of your own: you choose what to list, add rules to narrow it down, and pick the columns. Save it as a template to run it again, and export it as a CSV file. For the ready-made reports, see [Reports](/staff/reports/).
 
-You need the **Reporting** permission (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+You need a role that can run reports, such as **Admin** (see [Platform users](/staff/platform-users/)).
 
 ## Build and run a query
 
@@ -45,20 +45,24 @@ The results show under **Output**, with how many rows matched.
 
 - The rules in the main list must all be true.
 - Inside an **Or group**, any one rule can be true. The group as a whole must be true along with the main list.
-- If the main list has the same condition twice, only the last one counts. **Location**, **Choice**, **Choice Status** and **Session Type** are the exception: they describe one choice, so repeating them means "any of these".
+- If the main list has the same condition twice, only the last one counts. **Location**, **Choice**, **Choice status** and **Session type** are the exception: they describe one choice, so repeating them means "any of these".
 - Archived applications are always left out.
 
 ## Choose the columns
 
 <Steps>
 
-1. Select **Toggle columns**.
+1. Select **Columns** (the sliders button beside **Export to CSV**).
 
-2. Tick the columns you want. **Search columns** finds one, and **Select all** ticks a whole section.
+2. Tick a column to show it, untick it to hide it. **Search columns** finds one, and **Select all** ticks a whole section.
 
-3. Select **Save columns** to keep them in the template.
+3. To change the order, drag a column under **Shown**. On a keyboard, use Alt and the up or down arrow.
+
+4. In a saved template, select **Save columns** to keep them.
 
 </Steps>
+
+A new query starts with a short set of columns. Admit remembers the columns you choose for a new query and uses them for your next one.
 
 The same columns go into the export.
 
@@ -71,7 +75,7 @@ The same columns go into the export.
 2. Enter a **Template name**.
 
 3. Choose who can use it:
-   - **Organisation wide**: everyone with **Reporting** can see, run and change it.
+   - **Organisation wide**: everyone who can run reports can see, run and change it.
    - **Nursery wide**: only nursery staff can see it. A council can have one.
    - Neither: only you.
 
@@ -88,3 +92,5 @@ Only the person who made a template can change or delete it, unless it is shared
 ## Export the results
 
 Select **Export to CSV**. Admit exports every matching row, not only the page on screen, with the columns you chose. A large export can take a while: **Cancel** stops it.
+
+The file is a zip, named after the report and when it was made. Open it to get the CSV file. If Admit says **This export is no longer available**, export it again.

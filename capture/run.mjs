@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEMO_ADMIN } from '../demo/config.mjs';
 import { FAMILIES, STAFF } from '../demo/data.mjs';
+import { withCouncilSettings } from './council-settings.mjs';
 import { launchBrowser, newContext, PARENT_URL, signInOnScreen, STAFF_URL, startWeb } from '../demo/lib/web.mjs';
 import { readdirSync } from 'node:fs';
 
@@ -44,12 +45,25 @@ async function dismissWhatsNew(page) {
   }
 }
 
+/**
+ * Dev offers every council all of Admit's languages, so people can test them. No live council offers
+ * a second language yet, and their screens show no language switch, so the shots don't either.
+ */
+async function englishOnly(context) {
+  await context.route(/\/organisations\/metadata\?/, async (route) => {
+    const response = await route.fetch();
+    if (!response.ok()) return route.fulfill({ response });
+    await route.fulfill({ response, json: { ...(await response.json()), languages: ['en'] } });
+  });
+}
+
 /** Signs each account in once per run (a second sign-in within 30 seconds would reuse its code) */
 const sessions = new Map();
 async function sessionFor(browser, as) {
   if (!sessions.has(as)) {
     const { site, vaultItem } = account(as);
     const context = await newContext(browser);
+    await englishOnly(context);
     const page = await context.newPage();
     await signInOnScreen(page, { site, vaultItem });
     sessions.set(as, await context.storageState());
@@ -62,6 +76,17 @@ function outputPath(shot, ext) {
   return join(root, 'src/content/docs', dirname(shot.page), 'img', `${shot.page.split('/').at(-1)}-${shot.name}.${ext}`);
 }
 
+/** A list can still be on its grey placeholders after the network goes quiet */
+async function loaded(page) {
+  await page.waitForFunction(() => ![...document.querySelectorAll('[data-slot="skeleton"], [role="status"][aria-busy="true"]')].some((el) => el.checkVisibility()));
+  // The placeholders fade out as the content comes in
+  await page.waitForTimeout(500);
+  // A dropped request leaves Admit's own error screen, which looks like a page
+  if (await page.getByRole('heading', { name: "Couldn't connect" }).filter({ visible: true }).count()) {
+    throw new Error("Admit couldn't connect: take this shot again");
+  }
+}
+
 async function take(browser, shot) {
   const { site } = account(shot.as);
   const viewport = VIEWPORTS[shot.viewport ?? 'desktop'];
@@ -72,6 +97,7 @@ async function take(browser, shot) {
     colorScheme: shot.theme ?? 'light',
     ...(videoDir ? { recordVideo: { dir: videoDir, size: viewport } } : {}),
   });
+  await englishOnly(context);
   const page = await context.newPage();
   try {
     await page.goto((site === 'staff' ? STAFF_URL : PARENT_URL) + shot.path);
@@ -79,6 +105,7 @@ async function take(browser, shot) {
     if (!shot.keepWhatsNew) await dismissWhatsNew(page);
     if (shot.steps) await shot.steps(page);
     await page.waitForLoadState('networkidle');
+    await loaded(page);
     await page.evaluate(() => document.fonts.ready);
     if (!shot.video) {
       const file = outputPath(shot, 'png');
@@ -88,6 +115,8 @@ async function take(browser, shot) {
       return file;
     }
   } finally {
+    // Also when the steps failed part way: what they saved still has to be put back
+    if (shot.after) await shot.after(page);
     await context.close();
   }
   // Clips: silent H.264 MP4, small enough to load fast (AGENTS.md: under 15 seconds, under 2 MB)
@@ -121,7 +150,7 @@ try {
   const browser = await launchBrowser();
   for (const shot of shots) {
     try {
-      const file = await take(browser, shot);
+      const file = await withCouncilSettings(shot.settings ?? [], () => take(browser, shot));
       console.log(`capture: ${shot.id} → ${file.slice(root.length)}`);
     } catch (err) {
       failures.push(shot.id);

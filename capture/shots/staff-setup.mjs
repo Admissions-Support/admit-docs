@@ -1,6 +1,7 @@
 // Council staff pages about locations, extra hours, messaging, reports, users and settings: screenshots.
 // What each shot's fields mean is in capture/README.md.
-// No step here saves anything: each stops at the form or dialog before the click that would.
+// No step here saves anything, except where its `after` puts it back: each stops at the form or
+// dialog before the click that would.
 
 /** A link or tab by its name: the location, settings and platform users pages use both */
 function tab(page, name) {
@@ -28,6 +29,27 @@ async function openRow(page, text) {
   await page.getByRole('row').filter({ hasText: text }).first().click();
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(800);
+}
+
+/** The school year Finn Kelly is waiting for, and the row to wait for */
+async function waitingListYear(page, rowText) {
+  const year = page.getByRole('combobox', { name: 'School year' });
+  await year.waitFor();
+  if (!(await year.textContent())?.includes('Nursery 2027-28')) {
+    await year.click();
+    await page.getByRole('option', { name: /Nursery 2027-28/ }).click();
+    await page.getByRole('listbox').waitFor({ state: 'hidden' });
+  }
+  await page.getByRole('row').filter({ hasText: rowText }).first().waitFor();
+  await page.waitForLoadState('networkidle');
+}
+
+async function openMeadowbankWaitingList(page) {
+  await page.goto(new URL('/waiting-lists', page.url()).href);
+  await waitingListYear(page, 'Meadowbank Nursery');
+  await page.getByRole('row').filter({ hasText: 'Meadowbank Nursery' }).getByRole('link', { name: 'Meadowbank Nursery' }).click();
+  await page.waitForURL(/\/locations\/[^/]+\/waiting-list/);
+  await waitingListYear(page, 'Finn Kelly');
 }
 
 async function waitForDialog(page) {
@@ -68,7 +90,7 @@ export const SHOTS = [
     as: 'admin',
     path: '/locations',
     steps: async (page) => {
-      await openLocation(page, 'Meadowbank Nursery', 'Non Operating Days');
+      await openLocation(page, 'Meadowbank Nursery', 'Non-Operating Days');
       await page.getByRole('button', { name: 'Add non-operating day' }).click();
       await waitForDialog(page);
     },
@@ -105,7 +127,7 @@ export const SHOTS = [
     as: 'admin',
     path: '/locations',
     steps: async (page) => {
-      await openExtraHours(page, 'Meadowbank Nursery', 'Combination rules');
+      await openExtraHours(page, 'Meadowbank Nursery', 'Combination Rules');
       await page.getByRole('row').filter({ hasText: 'Morning and afternoon together' }).waitFor();
     },
     crop: 'main',
@@ -211,12 +233,12 @@ export const SHOTS = [
       await page.getByRole('option', { name: /^Applications/ }).first().click();
       const conditions = page.locator('main').getByRole('combobox');
       await conditions.nth(2).click();
-      await page.getByRole('option', { name: 'School Year', exact: true }).click();
+      await page.getByRole('option', { name: 'School year', exact: true }).click();
       await conditions.nth(3).click();
       await page.getByRole('option').last().click();
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: /Run query/ }).click();
-      await page.getByRole('columnheader', { name: 'Child First Name' }).waitFor({ timeout: 30_000 });
+      await page.getByRole('columnheader', { name: 'Child first name' }).waitFor({ timeout: 30_000 });
     },
     crop: 'main',
   },
@@ -235,16 +257,16 @@ export const SHOTS = [
     crop: '[role=dialog]',
   },
 
-  // Platform users and user groups
+  // Platform users
   {
-    page: 'staff/platform-users-and-user-groups',
+    page: 'staff/platform-users',
     name: 'users',
     as: 'admin',
     path: '/platform-users/users',
     crop: 'main',
   },
   {
-    page: 'staff/platform-users-and-user-groups',
+    page: 'staff/platform-users',
     name: 'edit-user',
     as: 'admin',
     path: '/platform-users/users',
@@ -255,15 +277,72 @@ export const SHOTS = [
     crop: '[role=dialog]',
   },
   {
-    page: 'staff/platform-users-and-user-groups',
-    name: 'user-group',
+    page: 'staff/platform-users',
+    name: 'invite',
     as: 'admin',
-    path: '/platform-users/user-groups',
+    path: '/platform-users/users',
     steps: async (page) => {
-      await openRow(page, 'Nursery staff');
-      await page.getByRole('heading', { level: 1, name: 'Edit User Group' }).waitFor();
+      await page.getByRole('button', { name: 'Invite user' }).or(page.getByRole('link', { name: 'Invite user' })).first().click();
+      await waitForDialog(page);
+    },
+    crop: '[role=dialog]',
+  },
+
+  // Waiting lists (the council's "Use ordered waiting lists" is on for these shots only)
+  {
+    page: 'staff/waiting-lists',
+    name: 'council',
+    as: 'admin',
+    path: '/waiting-lists',
+    settings: ['orderedWaitingLists'],
+    steps: (page) => waitingListYear(page, 'Meadowbank Nursery'),
+    crop: 'main',
+  },
+  {
+    page: 'staff/waiting-lists',
+    name: 'location',
+    as: 'admin',
+    path: '/waiting-lists',
+    settings: ['orderedWaitingLists'],
+    steps: openMeadowbankWaitingList,
+    crop: 'main',
+  },
+  {
+    page: 'staff/waiting-lists',
+    name: 'why-here',
+    as: 'admin',
+    path: '/waiting-lists',
+    settings: ['orderedWaitingLists'],
+    steps: async (page) => {
+      await openMeadowbankWaitingList(page);
+      await page.getByRole('row').filter({ hasText: 'Finn Kelly' }).getByRole('button', { name: 'Why here?' }).click();
+      await page.getByText('Fixed tie-break:').first().waitFor();
+      await page.waitForTimeout(800);
     },
     crop: 'main',
+  },
+  {
+    page: 'staff/waiting-lists',
+    name: 'accept',
+    as: 'admin',
+    path: '/waiting-lists',
+    settings: ['orderedWaitingLists'],
+    steps: async (page) => {
+      await openMeadowbankWaitingList(page);
+      const finn = page.getByRole('row').filter({ hasText: 'Finn Kelly' });
+      await finn.getByRole('button', { name: 'Offer place' }).click();
+      await finn.getByRole('button', { name: 'Accept' }).click();
+      await page.getByRole('button', { name: 'Confirm placement' }).waitFor();
+      await page.waitForTimeout(800);
+    },
+    // The offer is taken back, so Finn is waiting again
+    after: async (page) => {
+      await openMeadowbankWaitingList(page);
+      const finn = page.getByRole('row').filter({ hasText: 'Finn Kelly' });
+      await finn.getByRole('button', { name: 'Cancel offer' }).click();
+      await finn.getByRole('button', { name: 'Offer place' }).waitFor();
+    },
+    crop: ':is([role=dialog], [role=alertdialog])',
   },
 
   // Settings
@@ -276,6 +355,31 @@ export const SHOTS = [
       await page.getByText('Brand colour', { exact: true }).scrollIntoViewIfNeeded();
       await page.waitForTimeout(500);
     },
+  },
+  {
+    page: 'staff/Settings/organisation-details-and-branding',
+    name: 'switches',
+    as: 'admin',
+    path: '/settings/organisation-details',
+    settings: ['orderedWaitingLists'],
+    steps: async (page) => {
+      const first = page.getByRole('switch', { name: /Buy extra nursery hours/i });
+      await first.waitFor();
+      await first.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(500);
+    },
+  },
+  {
+    page: 'staff/Settings/organisation-details-and-branding',
+    name: 'extra-hours-off',
+    as: 'admin',
+    path: '/settings/organisation-details',
+    steps: async (page) => {
+      await page.getByRole('switch', { name: /Buy extra nursery hours/i }).click();
+      await page.getByRole('alertdialog').waitFor();
+      await page.waitForTimeout(800);
+    },
+    crop: '[role=alertdialog]',
   },
   {
     page: 'staff/Settings/catchment-areas',

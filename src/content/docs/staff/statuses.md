@@ -45,7 +45,7 @@ The status menu on a choice (in the [quick view](/staff/the-application-quick-vi
 | --- | --- |
 | **Scored** | Scored, and not matched yet. |
 | **Not matched** | Matching didn't match it. Withdrawing an application also sets every choice to this. |
-| **Waiting list** | No room this round. The waiting list is a pool, not a queue: there is no position on it. |
+| **Waiting list** | No room this round. If your council uses ordered [waiting lists](/staff/waiting-lists/), the child has a position on that location's list. If not, the list is a pool, not a queue. |
 | **Marked as rejected** | Refused, but the parent hasn't been told through Admit. |
 | **Placement rejected** | Refused, with reasons the parent can see. See [Refusing a choice](/staff/refusing-a-choice/). |
 | **Reallocated** | Moved to another application. Can't be changed. |
@@ -66,7 +66,8 @@ A prescribed placement is a place the council offers that the parent didn't choo
 - **Submitting**: only a **Draft** or **Withdrawn** application can be submitted. It is then scored.
 - **Matching**: sets choices to **Matched**, **Waiting list** or **Not matched**. It sets the application to **Not placed** when its last choice is reached and nothing was matched, placed or granted. Matching never places a child.
 - **A choice's status changes**: the application takes the same status when a choice becomes **Placed**, **Granted**, **Placement rejected**, **Marked as rejected** or **Reallocated**. If another choice still holds a place, that place wins.
-- **Placing a choice**: the parent's earlier choices go to **Waiting list**, and later ones go back to **Scored**. Any place they held is freed.
+- **Placing a choice**: the parent's earlier choices go to **Waiting list**, and later ones go back to **Scored**. Any place they held is freed. With ordered [waiting lists](/staff/waiting-lists/), your council can keep only the first choice waiting.
+- **A waiting list offer**: the choice stays **Waiting list** while you contact the family. It becomes **Placed** if you accept for them, or **Not matched** if they decline.
 - **Taking a place away**: the application goes back to **Submitted** when a **Placed** or **Granted** choice moves to **Matched** or to a status that doesn't take up a space.
 - **Withdrawing**: every choice becomes **Not matched** and the application **Withdrawn**. A **Reallocated** application can't be withdrawn.
 - **Progressing** a child to the next school year: the new application starts as **Submitted**, with its first choice **Placed**. See [Acting on several applications](/staff/acting-on-several-applications/).

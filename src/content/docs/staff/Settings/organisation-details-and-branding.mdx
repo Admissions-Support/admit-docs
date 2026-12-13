@@ -1,6 +1,6 @@
 ---
 title: Organisation details and branding
-description: The council's name, documents, logo and brand colour, split placement and waiting list rules, and contacts.
+description: The council's name, documents, logo and brand colour, split placement, extra hours and waiting list rules, and contacts.
 audience: staff
 appRoutes:
   - /settings
@@ -11,12 +11,11 @@ sidebar:
 
 import { Steps } from '@astrojs/starlight/components';
 
-**Settings** holds how Admit is set up for the council. Its first tab, **Details**, opens **Organisation Details**: the council's name, documents, logo and colours, two rules about placements, and who to contact.
+**Settings** holds how Admit is set up for the council. Its first tab, **Details**, opens **Organisation Details**: the council's name, documents, logo and colours, its rules for split placements, extra hours and waiting lists, and who to contact.
 
 ## Before you start
 
-- **Settings** shows in the sidebar for staff with **Create setting**, **Update setting** or **Delete setting** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
-- To save changes on this page you need **Update setting**.
+You need a role that can change settings, such as **Admin** (see [Platform users](/staff/platform-users/)). **Settings** shows in the sidebar only for those roles.
 
 Changes here reach parents and staff as soon as they are saved.
 
@@ -31,6 +30,8 @@ Changes here reach parents and staff as soon as they are saved.
 3. Select **Save changes**, or **Discard** to undo them.
 
 </Steps>
+
+Three switches save as soon as you change them, without **Save changes**: **Buy extra nursery hours**, **Hold sessions while families book** and **Use ordered waiting lists**. Only admins can change them. Other staff see **Only council admins can change this**.
 
 If you leave the page with unsaved changes, Admit asks **Leave without saving?**
 
@@ -69,19 +70,52 @@ Whether a child can split their place between two settings:
 
 Each session type also decides whether it can be split (see [Session types](/staff/settings/session-types/)).
 
+## Buy extra nursery hours
+
+Whether the council offers [extra hours](/staff/extra-hours/) for parents to buy. It shows only if your council uses Admit for nursery places.
+
+![The Buy extra nursery hours, Extra hours booking and waiting list settings, each with a switch or tick box](./img/organisation-details-and-branding-switches.png)
+
+To switch it off:
+
+<Steps>
+
+1. Switch off **Buy extra nursery hours**. Admit asks **Switch off Buy extra nursery hours?**
+
+2. Tick **I understand extra hours bookings and balances will be hidden from staff and parents until this is switched back on**.
+
+3. Select **Switch off extra hours**, or **Keep switched on**.
+
+</Steps>
+
+![The Switch off Buy extra nursery hours? dialog, with the box to tick before it can be switched off](./img/organisation-details-and-branding-extra-hours-off.png)
+
+- Extra hours pages, bookings and payments are hidden straight away, for staff and for parents.
+- Payment reminders and the nursery's extra hours emails stop.
+- Nothing is deleted. Bookings and records come back when you switch it on again.
+
 ## Extra hours booking
 
 **Hold sessions while families book**: holds each extra hours session a family picks for 15 minutes while they finish booking, so another family can't take the place first. See [Extra hours](/staff/extra-hours/) and [Book extra hours](/parents/book-extra-hours/).
 
-- This section shows when you have the **Extra hours** permission.
-- Only council admins with organisation update permission can switch it. Other staff see **Only council admins can change this**.
-- Unlike the rest of this page, this switch saves straight away without selecting **Save changes**.
+- This section shows when your role can manage extra hours, and **Buy extra nursery hours** is on.
 - **Turning it on:** families hold places in **Your basket** as they choose sessions. Any place they don't book goes back for other families when their hold runs out or they empty their basket.
 - **Turning it off:** Admit asks **Stop holding sessions?** with **Keep holding sessions** and **Stop holding sessions**. Once confirmed, basket actions stop straight away and active holds are released automatically by the background sweep (usually within about a minute, or a few minutes when many baskets are open). Existing bookings stay booked. Families part-way through booking need to choose their sessions again.
 
 ## Waiting list policy
 
 **Put refused applications on the waiting list**: when every choice on an application has been refused, Admit puts the first choice back on the waiting list. It is then in the next round of first-choice matching. One refused choice on its own doesn't do this.
+
+## Ordered waiting lists
+
+**Use ordered waiting lists**: each nursery and school keeps a ranked [waiting list](/staff/waiting-lists/). Children are ranked by score, with a tie-break that never changes. You offer free places by hand.
+
+When it is on, choose **Waiting lists for placed children**. It decides which lists a child stays on once they have a place at a lower choice:
+
+- **All higher choices**: every choice above the one they have.
+- **First choice only**.
+
+When you switch it on, the children already waiting join their lists. Parents see no difference.
 
 ## Contacts
 

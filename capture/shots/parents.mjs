@@ -23,9 +23,18 @@ async function chooseFirstSessions(page) {
   await sessions.nth(1).check();
 }
 
+/** Gives back every place held in the basket, if there are any */
+async function emptyBasket(page) {
+  const empty = page.getByRole('button', { name: 'Empty basket' }).filter({ visible: true }).first();
+  if (!(await empty.isVisible())) return;
+  await empty.click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Empty basket' }).click();
+  await empty.waitFor({ state: 'hidden' });
+}
+
 /** Layla's draft application, at the step it continues from, once that step's questions show */
 async function openLaylasDraft(page) {
-  await page.getByRole('button', { name: /^Continue Layla’s/ }).click();
+  await page.getByRole('button', { name: /^Continue application for Layla/ }).click();
   await page.getByRole('textbox', { name: 'First name*' }).waitFor();
 }
 
@@ -162,11 +171,12 @@ export const SHOTS = [
   {
     page: 'parents/apply-for-a-place',
     name: 'eligibility',
-    as: 'parent:rahman',
+    as: 'parent:duncan',
     path: '/applications',
     steps: async (page) => {
-      await chooseChild(page, 'Zara');
-      await page.getByRole('button', { name: 'Start a new application for Zara' }).first().click();
+      await page.getByRole('button', { name: 'Start a new application for Ella' }).first().click();
+      // Ella has an application for this school year; this one is for the next
+      await page.getByRole('button', { name: 'Start a separate application' }).click();
       await page.getByRole('combobox', { name: 'School year' }).click();
       await page.getByRole('option', { name: /Nursery 2027-28/ }).click();
       await page.getByRole('button', { name: 'Check eligibility' }).click();
@@ -342,6 +352,34 @@ export const SHOTS = [
       await page.getByRole('button', { name: 'Book 2', exact: true }).waitFor();
       await page.waitForTimeout(600);
     },
+  },
+
+  {
+    // Ticking a session holds it, so the basket is emptied again afterwards
+    page: 'parents/book-extra-hours',
+    name: 'basket',
+    as: 'parent:rahman',
+    path: '/children/purchase-extra-hours',
+    settings: ['bookingHold'],
+    steps: async (page) => {
+      await chooseChild(page, 'Zara');
+      await page.getByRole('region', { name: 'Book extra hours' }).getByRole('button', { name: 'Book extra hours' }).click();
+      await page.getByRole('heading', { level: 1, name: 'Book extra hours' }).waitFor();
+      await page.getByRole('checkbox', { name: /\d\d:\d\d - \d\d:\d\d/ }).filter({ visible: true }).first().waitFor();
+      // A run that stopped early leaves its sessions in the basket
+      await emptyBasket(page);
+      // One at a time: each is held before the next is ticked
+      const sessions = page.getByRole('checkbox', { name: /\d\d:\d\d - \d\d:\d\d/ }).filter({ visible: true });
+      await sessions.nth(0).check();
+      await page.getByText('left to book 1 session held for you').first().waitFor();
+      await sessions.nth(1).check();
+      await page.getByText('left to book 2 sessions held for you').first().waitFor();
+      await page.getByRole('button', { name: 'Book 2 sessions', disabled: false }).first().waitFor();
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(600);
+    },
+    after: emptyBasket,
   },
 
   // Pay for extra hours

@@ -56,7 +56,7 @@ Changing the additional criteria changes existing applications on the form. A st
 The standard questions, by section: **Child details**, **Parent/carer details**, **Household details**, **Placement preferences** and **Additional details**.
 
 - Questions marked **System** are always on.
-- Questions marked **Optional** can be turned on or off with **Enable**. The change saves straight away. The optional questions include **Can collect child?**, **Emergency Contact** and **Place of Work/Training/Education**.
+- Questions marked **Optional** can be turned on or off with **Enable**. The change saves straight away. The optional questions include **Can collect child**, **Emergency contact** and **Place of work/training/education**.
 
 ## Additional Questions
 
@@ -100,7 +100,7 @@ The criteria, and the weights a new form starts with:
 
 | Criterion | Nursery forms | School forms |
 | --- | --- | --- |
-| Lives in local authority area | 100 | 100 |
+| Lives in the council area | 100 | 100 |
 | Current location | 100 | |
 | Siblings attending | 75 | 50 |
 | Date of birth | 25 | |
@@ -109,8 +109,15 @@ The criteria, and the weights a new form starts with:
 | Baptised (denominational schools only) | | 70 |
 | Attending feeder location | | 60 |
 | Distance to location | | 10 |
-| In associated location's catchment | 0 | |
+| Lives in the catchment of a feeder primary | 0 | |
+| Lives in the setting's ward (where the council uses wards) | 0 | |
 | Additional support needs | | 0 |
 | Ballot (random selection) | 0 | 0 |
 
-**Ballot (random selection)** is a tiebreaker: a random number that separates children with the same score. The council decides every weight.
+What some of them mean:
+
+- **Lives in the catchment of a feeder primary**: the family's home is in the catchment of a primary school the nursery feeds. Choose a nursery's feeder primaries on its [location](/staff/locations/#feeder-primaries-and-ward) page.
+- **Lives in the setting's ward**: the family's home is in the same ward as the nursery. A nursery with no ward gives no score here.
+- **Ballot (random selection)**: a tiebreaker. It is a random number that separates children with the same score.
+
+The council decides every weight.
