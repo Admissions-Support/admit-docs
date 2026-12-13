@@ -1,6 +1,6 @@
 ---
 title: Catchment areas
-description: Upload the map of each school's catchment area, which Admit uses to score school applications.
+description: Where Admit gets each address's catchment schools and ward, how to upload catchment maps, and how to look a whole year up again.
 audience: staff
 appRoutes:
   - /settings/catchment-areas
@@ -12,7 +12,12 @@ import { Steps } from '@astrojs/starlight/components';
 
 A catchment area is the part of the council's area a school serves. Admit checks each child's address against the catchment areas. It uses the answer when it scores primary and secondary applications (see [Application forms](/staff/settings/application-forms/#matching-criteria)).
 
-There are four sets of catchment areas, each uploaded as its own file:
+A council gets its catchment answers in one of two ways, set when it joins Admit:
+
+- **From uploaded maps.** The council uploads a map of its catchment areas here.
+- **From the council's own records.** Admit asks the council's address service. The page says where the answers come from, and there is nothing to upload.
+
+For uploaded maps, there are four sets of catchment areas, each uploaded as its own file:
 
 - **Primary non-denominational**
 - **Primary Roman Catholic**
@@ -23,7 +28,7 @@ There are four sets of catchment areas, each uploaded as its own file:
 
 ## Before you start
 
-You need **Update location** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+You need a role that can change settings, such as **Admin** (see [Platform users](/staff/platform-users/)).
 
 The schools must already be in [Locations](/staff/locations/), each with its seed code.
 
@@ -46,7 +51,29 @@ Each row then shows when it was last uploaded and the file's name. Select the fi
 - Admit matches each area in the file to a school by its seed code, and gives that school the area.
 - An area whose seed code matches no school is skipped.
 - The file replaces every catchment area of that kind. A school left out of the new file loses its catchment area.
-- Uploading doesn't re-score applications that are already scored.
+- Uploading doesn't re-score applications that are already scored. To update them, use [Look up again](#look-up-a-school-year-again).
+
+## Look up a school year again
+
+After the council's records or maps change, you can look up every address in a school year again. You see what would change first.
+
+<Steps>
+
+1. Under **Look up again**, choose the **School year**.
+
+2. Select **Check what would change**. Admit looks up every application's address. You can leave the page while it works.
+
+3. Read the result. It counts the applications that would change, and any addresses that couldn't be looked up.
+
+4. Select **Apply the changes**, then confirm. Admit updates those applications and works their scores out again.
+
+</Steps>
+
+Nothing changes until you apply the changes. An address that can't be looked up keeps what it had. Select **Check again** to start over.
+
+## Wards
+
+Some councils' records also give each address's ward. The **Wards** list then shows here. The council's records number the wards, such as "Ward 5". Give each one a name, and staff see the name on applications, filters and reports.
 
 ## The file
 
@@ -59,7 +86,7 @@ The file is GeoJSON (a `.json` or `.geojson` file) of up to 10MB. Each area is a
 | Secondary non-denominational | `seedcode` | `cachsec` | `school_url` |
 | Secondary Roman Catholic | `rcss_sedcode` | `school` | `school_url` |
 
-## If something goes wrong
+## If an upload goes wrong
 
 Admit lists each area it couldn't read, as **Feature no** and its number, with the reason. For example:
 

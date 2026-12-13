@@ -8,7 +8,7 @@ sidebar:
 lastVerified: 2026-11-30
 ---
 
-Admit keeps applications in three lists, one for each stage of education. Each list shows one school year at a time.
+Admit keeps applications in three lists, one for each stage of education. A list only shows if your council uses that stage. Each list shows one school year at a time.
 
 | List | What it holds |
 | --- | --- |
@@ -61,14 +61,16 @@ Each list has **Filters**:
 - ELC: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Intakes**, **Cohorts**, **Eligible for deferral**, **DOB** and **Looked after**.
 - Primary and secondary: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Year stages**, **DOB** and **Looked after**.
 
-The search box finds an applicant by name.
+Where the council looks addresses up, **Address lookup** finds applications whose address couldn't be looked up.
+
+The search box finds an applicant by name. When your search and filters hide every application, Admit suggests the one change that brings some back.
 
 ## Who sees what
 
 - Each list shows in the sidebar only to staff whose role covers it.
 - Nursery and school staff limited to their own nursery or school see only its applications. The list opens already filtered to it.
-- **New application** and **Run matching** need the **Create application** permission.
-- Staff without **Update application** can open and read an application, but not change it.
+- **New application** and **Run matching** show only to staff whose role can start applications, such as **Admin** (see [Platform users](/staff/platform-users/)).
+- Staff whose role can't change applications can still open and read them.
 
 ## Related pages
 

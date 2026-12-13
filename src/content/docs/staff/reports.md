@@ -24,7 +24,7 @@ lastVerified: 2026-11-30
 
 **Reporting** has ready-made reports on applications, places and funded hours, for nurseries and for schools. For a list of your own design, use the [Query Builder](/staff/query-builder/).
 
-You need the **Reporting** permission (see [Platform users and user groups](/staff/platform-users-and-user-groups/)).
+You need a role that can run reports, such as **Admin** (see [Platform users](/staff/platform-users/)).
 
 ![The Reporting page with query builder templates at the top and the list of reports below](./img/reports-list.png)
 
@@ -37,9 +37,10 @@ You need the **Reporting** permission (see [Platform users and user groups](/sta
 Every report works the same way:
 
 - **Output** shows the options the figures were run with, and the time they were run.
+- A report opens on the current school year. It keeps the year you pick as you move between reports.
 - A sentence under **Output** says what stands out, such as how many children got their first choice. Admit works it out from the figures on screen.
 - Change an option and **Refresh required** appears. The figures stay as they were until you run the report again.
-- **Export to CSV** downloads the figures, once the report has run. The file is named after the report and its options.
+- **Export to CSV** downloads the figures, once the report has run. The file is named after the report and its options. The Nursery Applications Export downloads as a zip: open it to get the CSV file.
 - Some reports compare each figure with the school year before, such as **+12 on 2025-26**. The badge is green or red only where up or down is clearly good or bad.
 - If a report fails, it says **The report didn't run** and why. **Run again** tries again. **Report this problem** sends it to Admit's support team.
 
@@ -61,7 +62,7 @@ Every application to one nursery for a school year, a row per child.
 
 **Options:** **Location** and **School year**.
 
-**What it shows:** a table of 31 columns. It has the child's details, address, cohort and start date, and where they were before. It also has where they are placed and their sessions each weekday. Then any split, the first parent's email and mobile, and their catchment schools.
+**What it shows:** a wide table. It has the child's details, address, cohort and start date, and where they were before. It also has where they are placed and their sessions each weekday. Then any split, the first parent's email and mobile, and their catchment schools. Where the council uses wards, it also shows the **Ward**.
 
 **How to read it:** it lists the children with a granted or reserved place at the nursery, including split places and additional sessions there. Staff limited to some locations can only export those.
 
@@ -74,12 +75,13 @@ Places and spaces left at each council nursery, now or after matching.
 - **Current** or **Future**.
 - **School year** and **Ratio** (the age group).
 - For **Future**: the **Matching date** and the **Choice** round to match.
+- **Locations**, where the council uses wards: pick a ward to choose every nursery in it.
 
 **What it shows:** for each council nursery, its **Physical capacity**. For each resource group, the **Resource range** (the fewest and most places on any day) and the **Availability summary** (places left). Expand a row to see the places used and left each weekday, and the children by cohort and session type.
 
 **How to read it:** places come from the nursery's [resource groups](/staff/locations/#resource) in force on the matching date, or today. Places left are places minus children allocated. Amber means full, red means over.
 
-You can try out changes to a nursery's places in the expanded row. The row shows **Unpublished Changes** until you select **Publish changes** or **Reset changes**. Publishing changes the nursery's places.
+You can try out changes to a nursery's places in the expanded row. The row shows **Unpublished changes** until you select **Publish changes** or **Reset changes**. Publishing changes the nursery's places.
 
 :::caution[Run matching runs matching for real]
 With **Future**, **Run matching** runs matching for the school year and saves the result, as **Run matching** on the applications list does. It is not a preview. To see the figures without matching, select **Run without matching**.

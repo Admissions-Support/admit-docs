@@ -74,8 +74,8 @@ one after. The town, Kirkbrae, and everyone in it are made up (`demo/data.mjs`).
 
 | Child | Parent | Application | Where it ends up |
 | --- | --- | --- | --- |
-| Zara Rahman | Aisha Rahman | Nursery, this year, Meadowbank mornings | Granted; 4 extra afternoons booked, part paid, one cancelled; a conversation about them |
-| Ruby Mackenzie | Tom Mackenzie | Nursery, this year, Riverside afternoons | Granted; 2 extra mornings, paid in full |
+| Zara Rahman | Aisha Rahman | Nursery, this year, Meadowbank mornings | Granted; 4 extra afternoons booked 84 days ahead, part paid, one cancelled; a conversation about them |
+| Ruby Mackenzie | Tom Mackenzie | Nursery, this year, Riverside afternoons | Granted; 2 extra mornings booked 84 days ahead, paid in full |
 | Noah Johnston | Emma Johnston | Nursery, this year, Little Acorns two full days | Granted; funding request waiting for the partner provider |
 | Ella Duncan | Kirsty Duncan | Nursery, this year, Hilltop Childminding | Placed; grandmother Margaret Duncan is a trusted contact |
 | Leo Kowalska | Olivia Kowalska | Nursery, next year, Meadowbank then Riverside | Matched |
@@ -87,7 +87,17 @@ one after. The town, Kirkbrae, and everyone in it are made up (`demo/data.mjs`).
 | Idris Rahman | Aisha Rahman | Primary 1, next year, Kirkbrae Primary | Matched (Primary 1 matching has run) |
 | Erin Kelly | Siobhan Kelly | Primary 1, next year, St Bride's then Kirkbrae Primary | Matched |
 | Lewis Grant | Hamish Grant | S1, next year, Kirkbrae High School | Submitted (S1 matching not run); an open conversation |
-| Zara Rahman (again) | Yusuf Rahman | Nursery, this year, Riverside mornings | Submitted from her father's account: flagged as a suspected duplicate of Zara by the nightly check (3am), so the morning after a seed |
+| Zara Rahman (again) | Yusuf Rahman | Nursery, this year, Riverside mornings | Submitted from her father's account: should be flagged as a suspected duplicate of Zara by the nightly check (3am), but wasn't on 13 December 2026 |
+
+A parent can't cancel a booking in its last 28 days, so about eight weeks after a seed Zara's
+bookings all read **Too late to cancel** and the cancel shot fails. Reseed, or cancel her unpaid
+bookings as an Admin and book two later ones as Aisha Rahman. The second was done on 13 December
+2026, without a reseed: she has 2 paid sessions in January 2027, 2 cancelled, and 2 unpaid in
+March 2027.
+
+Some features are off for the demo council, as they are for most councils: ordered waiting lists
+and holding sessions while families book. A shot that needs one names it in `settings`, and the
+capture script switches it on for that shot and back off again.
 
 To show something the seed doesn't make, add it to the seed (`demo/seed/`) rather than by hand,
 so the next update has it too.
@@ -131,7 +141,8 @@ npm run capture -- staff/locations      # one page's shots
 ```
 
 Each image is saved beside its page as `img/<page>-<name>.png` (clips as `.mp4`), from a
-production build of Admit, so no development tools show. A shot whose steps no longer work fails
+production build of Admit, so no development tools show. Welsh is hidden, because dev offers it to
+every council and no live council has it yet. A shot whose steps no longer work fails
 the run and is listed at the end: fix the page, not the script. Look at every changed image
 before committing it.
 

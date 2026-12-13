@@ -5,7 +5,7 @@
  * row, before the shot.
  */
 async function onFundingList(page) {
-  await page.getByRole('tab', { name: 'Funding list' }).waitFor();
+  await page.getByRole('tab', { name: 'Funding List' }).waitFor();
   await page.getByRole('row', { name: /Noah Johnston/ }).waitFor();
   await page.waitForLoadState('networkidle');
 }
@@ -58,7 +58,7 @@ export const SHOTS = [
     crop: 'main',
     steps: async (page) => {
       await onFundingList(page);
-      await page.getByRole('tab', { name: 'Location details' }).click();
+      await page.getByRole('tab', { name: 'Location Details' }).click();
       await page.getByText('Your registration numbers and how the council contacts you').waitFor();
       // The Operation rows load after the Overview
       await page.getByText('Max physical capacity (building)').waitFor();
@@ -73,7 +73,7 @@ export const SHOTS = [
     crop: 'main',
     steps: async (page) => {
       await onFundingList(page);
-      await page.getByRole('tab', { name: 'Non-operating days' }).click();
+      await page.getByRole('tab', { name: 'Non-Operating Days' }).click();
       await page.getByRole('button', { name: 'Add non-operating day' }).waitFor();
       await page.waitForLoadState('networkidle');
     },
@@ -86,7 +86,7 @@ export const SHOTS = [
     crop: '[role="dialog"]',
     steps: async (page) => {
       await onFundingList(page);
-      await page.getByRole('tab', { name: 'Non-operating days' }).click();
+      await page.getByRole('tab', { name: 'Non-Operating Days' }).click();
       await page.getByRole('button', { name: 'Add non-operating day' }).click();
       const dialog = page.getByRole('dialog', { name: 'Add non-operating day' });
       await dialog.waitFor();

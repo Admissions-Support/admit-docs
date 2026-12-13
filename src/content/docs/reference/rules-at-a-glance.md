@@ -28,6 +28,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | An application started after the council first runs matching for that school year is flagged for staff. | Admit's rule |
 | A parent or carer can delete a draft application. Once it is sent, it can't be deleted, only withdrawn. | Admit's rule |
 | A child's date of birth can't be changed once they have been matched to a place. | Admit's rule |
+| A primary or secondary application can't be sent without a year stage. | Admit's rule |
+| The year stage can't be changed while one of the application's choices holds a place. | Admit's rule |
 | The questions on the application form. | Your council decides |
 
 ## Choices
@@ -50,7 +52,11 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | What counts towards a child's score, and how much, for each application form. | Your council decides |
 | Whether a random tie-breaker (the ballot) separates children with the same score. It is off unless the council turns it on. | Your council decides |
 | A child whose place has been confirmed or granted isn't matched again. | Admit's rule |
-| A waiting list has no positions. Each run ranks everyone waiting again, by score. | Admit's rule |
+| Each matching run ranks everyone waiting again, by score. | Admit's rule |
+| Whether each nursery and school keeps an ordered waiting list (**Use ordered waiting lists**). It is off unless the council turns it on. | Your council decides |
+| On an ordered waiting list, the highest score is first. Equal scores are ordered by a random number drawn once, when the child joins. | Admit's rule |
+| Admit never offers a place from a waiting list by itself. Staff offer it. | Admit's rule |
+| Which waiting lists a child stays on once they have a place at a lower choice: every higher choice, or the first choice only. | Your council decides |
 | Whether a nursery or school sends every child to the waiting list instead of giving places (**Defer to waiting list**). | Your council decides |
 | Only council staff grant or refuse a place. Families can't change a choice's status. | Admit's rule |
 | Whether the family is emailed when staff grant or refuse a place. Staff choose each time; it is on unless they turn it off. | Your council decides |
@@ -80,6 +86,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 
 | Rule | Who decides |
 | --- | --- |
+| Whether the council offers extra hours at all (**Buy extra nursery hours**). | Your council decides |
 | Which nurseries offer extra hours, for which school year, and from which date. | Your council decides |
 | The sessions and prices on offer, and any combination price for 2 sessions on the same day. | Your council decides |
 | A child needs a granted place for that school year before extra hours can be booked. | Admit's rule |
@@ -105,8 +112,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | Admit doesn't take payments. It shows families how to pay, and staff record payments. | Admit's rule |
-| Which ways to pay each family sees. | Your council decides |
-| Payments made through ePay Capita are added to the child's balance automatically, once a day, at midnight. | Admit's rule |
+| Which ways to pay the council offers, and which of them each family sees. | Your council decides |
+| At councils that use ePay Capita, payments made through it are added to the child's balance automatically, once a day, at midnight. | Admit's rule |
 | Admit emails a reminder about an unpaid booking 7 days and 2 days before the session. | Admit's rule |
 
 ## Funded hours
@@ -120,6 +127,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | When a child is at a council nursery and a partner provider, the council nursery uses up the funded hours first. | Admit's rule |
 | Funded hours aren't counted on non-operating days. A closure can apply to every funding pattern, or only some. | Admit's rule |
 | A non-operating day must fall inside the school year it belongs to. | Admit's rule |
+| Closing a nursery on a day with extra hours booked cancels those bookings and emails the parents. Anything paid becomes credit. | Admit's rule |
 
 ## Funding requests
 
@@ -136,10 +144,11 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 
 | Rule | Who decides |
 | --- | --- |
-| Everyone who signs in with a password uses two-factor authentication: a code by email, from an authenticator app, or by text. Signing in with My Gov Scot doesn't need it. | Admit's rule |
+| Everyone who signs in with a password uses two-factor authentication: a code by email, from an authenticator app, or by text. Signing in with mygovscot myaccount doesn't need it. | Admit's rule |
 | A password has at least 12 characters, with a capital letter, a small letter, a number and a symbol. Admit refuses common passwords. | Admit's rule |
-| Staff permissions come from their user group. A change applies the next time they sign in, or within an hour. | Admit's rule |
-| The user groups, what each one can do, and who is in each. | Your council decides |
+| Each member of staff has one role, which decides what they can see and do. A change applies straight away. | Admit's rule |
+| Which role each member of staff has. | Your council decides |
+| Nobody can change their own role, or suspend or delete their own account. | Admit's rule |
 | Which nurseries and schools a member of staff can see. Staff with none set see them all. | Your council decides |
 | To claim a child the council added, a parent or carer gives the child's date of birth and postcode. Both must match the child's application. | Admit's rule |
 

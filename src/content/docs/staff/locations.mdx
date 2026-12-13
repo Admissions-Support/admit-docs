@@ -28,14 +28,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 ## Before you start
 
-What you can do depends on your user group's permissions under **Location management** (see [Platform users and user groups](/staff/platform-users-and-user-groups/)):
-
-| Permission | What it lets you do |
-| --- | --- |
-| **View location** | See **Locations** in the sidebar and open a location |
-| **Create location** | Add a location |
-| **Update location** | Edit a location, change its status and its set-up |
-| **Delete location** | Delete a location |
+What you can do depends on your role (see [Platform users](/staff/platform-users/)). Nursery, school and read-only staff can open locations. Adding, changing and deleting them needs a role such as **Admin**. Partner providers can change their own.
 
 Staff limited to some locations see only those. Staff with one location go straight to it when they open **Locations**.
 
@@ -71,7 +64,18 @@ A location is built from settings you make first: [session types](/staff/setting
 
 A new location is set up for every school year the council has. Admit copies in the council-wide closed days from each school year. It also switches extra hours on for every school year that hasn't ended. Turn extra hours off on the location's **Overview** if it doesn't sell them (see [Extra hours](/staff/extra-hours/)).
 
+Enter the postcode and select **Look up address** to fill in the address from a list.
+
 The seed code must be different from every other location's. Childminders can share one: Admit adds an ending such as `_CM-1`.
+
+### Feeder primaries and ward
+
+A nursery can also have:
+
+- **Feeder primaries**: the primary schools it feeds. Choose as many as you need. A family whose home is in the catchment of any of them scores for **Lives in the catchment of a feeder primary**.
+- **Ward**, where the council uses wards: the council ward the nursery is in. Admit looks it up from the address, and you can choose another.
+
+They count only if the [application form](/staff/settings/application-forms/#matching-criteria) scores on them.
 
 ## Add a school
 
@@ -95,7 +99,7 @@ A new school gets a place count of 0 for every year stage in every school year. 
 
 ## A location's status
 
-The status shows beside the location's name. With **Update location**, select it to change it:
+The status shows beside the location's name. If your role can change locations, select it to change it:
 
 - **Active**: **Location can accept applications**.
 - **Inactive**: **Location cannot accept applications**.
@@ -120,7 +124,11 @@ A nursery's page has a **School year** picker at the top. Every tab shows the se
 
 ### Applications
 
-The nursery applications that chose this location, for the school year. **Export to CSV** downloads the list.
+The nursery applications that chose this location, for the school year. **Export to CSV** downloads the list as a zip. Open it to get the CSV file.
+
+### Waiting List
+
+Shown when the council uses ordered waiting lists. It ranks the children waiting for a place here. [Waiting lists](/staff/waiting-lists/) explains it.
 
 ### Capacity
 
@@ -203,6 +211,8 @@ Days the location is closed, such as in-service days.
 
 </Steps>
 
+If children have extra hours booked on those days, Admit asks **Cancel the bookings on these days?** and says how many. **Save and cancel bookings** adds the closure, cancels them and emails the parents. Anything paid for them becomes credit on the child's account.
+
 The list also shows the closed days set for the whole council on the [school year](/staff/settings/school-years/). Changes to those on the school year reach every location.
 
 A closed day:
@@ -214,7 +224,7 @@ A closed day:
 
 ### Purchase Extra Hours
 
-Shown to staff with the **Extra hours** permission. [Extra hours](/staff/extra-hours/) explains the tab.
+Shown to staff whose role can manage extra hours. [Extra hours](/staff/extra-hours/) explains the tab.
 
 ### Funded Hours
 
@@ -222,15 +232,16 @@ Partner providers and childminders only. **Funding requests** lists each request
 
 ## Schools
 
-A school's page has three tabs, for the school year chosen at the top:
+A school's page has these tabs, for the school year chosen at the top:
 
 - **Overview**: the details, notes and **Defer to waiting list** (see [Overview](#overview)). For a school, it applies in every school year.
 - **Applications**: the applications that chose the school.
+- **Waiting List**: who is waiting, when the council uses ordered [waiting lists](/staff/waiting-lists/).
 - **Stages**: **Max physical capacity (building)**, and the **Placement capacity** for each year stage, such as Primary 1. Each stage shows how many places are used.
 
 ## Delete a location
 
-You need **Delete location**.
+You need a role that can delete locations, such as **Admin**.
 
 <Steps>
 
@@ -248,4 +259,4 @@ You can't delete a location that has any applications. Archive it instead.
 
 ## What nursery staff see
 
-Staff limited to one nursery, such as nursery staff, go straight to that nursery. Without **Update location**, they see its tabs but no **Edit location**, and the status can't be changed.
+Staff limited to one nursery, such as nursery staff, go straight to that nursery. If their role can't change locations, they see its tabs but no **Edit location**, and the status can't be changed.

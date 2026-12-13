@@ -15,12 +15,20 @@ A shot is an object:
   path      where in Admit to start (staff and parent sites are told apart by `as`)
   steps     optional: async (page) => { ... } the steps the page describes, with Playwright,
             using what a person sees (roles and labels), never CSS classes
+  after     optional: async (page) => { ... } puts back anything the steps saved, once the
+            shot is taken, or has failed
   crop      optional: a selector to crop to; the whole window when left out
   viewport  'desktop' (default, 1440 × 900) or 'phone' (390 × 844)
+  settings  optional: council settings the screen needs on, such as ['orderedWaitingLists'] or
+            ['bookingHold'] (see capture/council-settings.mjs). The run switches them on in the
+            demo council for that shot only, then puts them back
   video     true for a short silent clip of the steps instead of a screenshot
   keepWhatsNew  true to leave the "What's new" card showing (it is dismissed otherwise)
 
 Who is who in the demo council, and what state each child is in: UPDATING.md.
+
+Every shot is in English with no language switch: dev offers every council Welsh for testing, but no
+live council offers it yet. When one does, take `englishOnly` out of `capture/run.mjs`.
 
 Two capture runs can go at once (for two sections): give each its own port,
 `ADMIT_WEB_PORT=8092 npm run capture -- staff/`.

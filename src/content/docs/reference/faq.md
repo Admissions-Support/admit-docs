@@ -18,7 +18,7 @@ Admit is the website councils use for nursery and school places. Parents and car
 ### Who can use Admit?
 
 - **Parents and carers** create their own account on their council's Admit site.
-- **Council staff** are invited by their council. What each person can see depends on the permissions the council gives them.
+- **Council staff** are invited by their council. What each person can see depends on the role the council gives them.
 - **Partner provider staff**, at private nurseries and childminders, are invited by the council too.
 
 ### Is Admit the same for every council?
@@ -45,7 +45,7 @@ Your council decides when it gives out places. When the council grants or refuse
 
 ### What is my child's place on the waiting list?
 
-There isn't one. A waiting list in Admit is not a queue. Each time the council gives out places, every child waiting for that nursery or school is ranked again. A child who applied later can be placed first.
+Admit doesn't show a position to parents and carers. Children waiting are ranked by the council's rules, not by who applied first. So a child who applied later can get a place first. If you want to know more, send your council a message.
 
 ### Can I change my application after I send it?
 
@@ -83,7 +83,9 @@ On the sign-in page, select **Forgot your password?** and follow the steps.
 
 ### I can't see part of Admit
 
-What you see depends on your user group, the set of permissions the council gives you. Some staff only see some nurseries or schools. If you need more, ask a colleague who manages **Platform users**. After they change your permissions, sign out and sign in again.
+What you see depends on your role. Some staff only see some nurseries or schools. If you need more, ask an admin at your council to change your role in **Platform Users**. Then refresh the page.
+
+Some parts show only if your council uses them, such as extra hours, waiting lists, or a stage of school.
 
 ### Where do I find what changed in the new version of Admit?
 

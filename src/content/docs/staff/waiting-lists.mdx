@@ -1,0 +1,102 @@
+---
+title: Waiting lists
+description: See who is next for a place at each nursery and school, offer free places in order, and record the family's answer.
+audience: staff
+appRoutes:
+  - /waiting-lists
+  - /locations/:locationId/waiting-list
+  - /locations/:schoolId/school-waiting-list
+sidebar:
+  order: 9.5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Your council can keep an ordered waiting list for each nursery and school. Each list ranks the children waiting, shows why each child is where they are, and lets you offer a place when one comes free. Admit never offers a place by itself.
+
+## Before you start
+
+- The council must have switched on **Use ordered waiting lists** in [Organisation details and branding](/staff/settings/organisation-details-and-branding/#ordered-waiting-lists). Without it, **Waiting Lists** doesn't show, and a waiting list has no order.
+- You need a role that can see applications and locations. To offer places, it must also let you change applications (see [Platform users](/staff/platform-users/)).
+
+## Every waiting list
+
+![Waiting Lists for nurseries, with how many children are waiting at each, pending offers and availability](./img/waiting-lists-council.png)
+
+**Waiting Lists** in the sidebar shows each location with a waiting list, for the school year at the top. Choose **Nursery**, **Primary** or **Secondary**. Only the stages your council uses in Admit show.
+
+- **Waiting**: how many children are waiting.
+- **Pending offers**: places held while you contact the family.
+- **Availability**: **Spaces available** or **Full** for a nursery, and the number of free places for a school.
+
+Schools have a row for each **Year stage**. Select a row to open that location's list.
+
+## One location's waiting list
+
+You can also open it from the location: **Locations**, then the nursery or school, then **Waiting List**.
+
+![Meadowbank Nursery's waiting list, with its available capacity and two children waiting](./img/waiting-lists-location.png)
+
+At the top are the free places, the pending offers and the number waiting. A nursery shows its free places for each age group. A school has a tab for each year stage.
+
+Each child has a position, their score, which choice this is, where they have a place now and a status: **Waiting** or **Pending offer**. Select a child's name to open their application.
+
+### Why a child is where they are
+
+Select **Why here?** beside the score. It shows the points the child got for each of the council's matching criteria, the day they joined and the **Fixed tie-break**.
+
+![Why here? open for Finn Kelly, with the fixed tie-break, the day they joined and their criteria](./img/waiting-lists-why-here.png)
+
+- The highest score is first.
+- Children with the same score are ordered by the tie-break. It is a random number, drawn once when the child joins this list. It never changes.
+- If the child's answers change, their score is worked out again and they can move up or down. Their tie-break stays the same.
+
+## Offer a place
+
+<Steps>
+
+1. On the location's waiting list, select **Offer place** beside the child. The place is held straight away and the child shows **Pending offer**.
+
+2. Contact the family. Admit doesn't tell them about the offer, and their account doesn't show it.
+
+3. Record their answer (below).
+
+</Steps>
+
+**Offer place** is greyed out when there is no room for the child. For a nursery, the reason is under the child's name.
+
+### Record the answer
+
+- **Accept**: choose the **Move date**, then select **Confirm placement**. The child is **Placed** here straight away.
+- **Decline**: frees the held place and takes the child off this waiting list. Any place they have elsewhere stays as it is.
+- **Cancel offer**: takes the offer back. The child returns to the same position.
+
+![Confirm placement, asking for the move date](./img/waiting-lists-accept.png)
+
+If the child has a place somewhere else, it stays held until the move date. Admit then frees it overnight. If the move date is today or earlier, it is freed straight away.
+
+To tell the family through Admit, grant the place (see [Matching and placing](/staff/matching-and-placing/#grant-places)).
+
+### Fill several places at once
+
+**Fill free places** offers places to the children in order, until there is no room left. At a nursery, a child who doesn't fit the free sessions is passed over and the next child is tried. Nobody's current place changes. Each child offered shows **Pending offer**: contact each family and record their answer.
+
+## Put a child back on a list
+
+Open the application's [quick view](/staff/the-application-quick-view/). On the choice, select **Add to waiting list**. The child keeps their first tie-break, so declining and coming back doesn't change their order among equal scores. The button shows on a choice that has no place and isn't on the list already.
+
+## After a child has a place
+
+A child who is placed at a lower choice can stay on the waiting list for choices they wanted more. Your council decides which, under **Waiting lists for placed children**:
+
+- **All higher choices**: every choice above the one they have.
+- **First choice only**.
+
+They come off the other lists.
+
+## Rules
+
+- A child joins a list when their choice becomes **Waiting list**, for example after matching. When the council first switches ordered waiting lists on, the children already waiting join.
+- A child leaves a list when the choice stops being **Waiting list**, or the application is withdrawn.
+- A held place can't be offered to anyone else.
+- Staff limited to some locations can only use those waiting lists.

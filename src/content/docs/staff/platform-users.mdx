@@ -1,0 +1,109 @@
+---
+title: Platform users
+description: Invite council staff, choose the role that decides what each can see and do, and suspend or remove access.
+audience: staff
+appRoutes:
+  - /platform-users
+  - /platform-users/new
+  - /platform-users/:id
+sidebar:
+  order: 75
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Platform Users** is where you give council staff access to Admit. Each member of staff has one role, and the role decides what they can see and do. Staff can't sign up on their own: someone invites them.
+
+## Before you start
+
+You need a role that can manage staff accounts, such as **Admin**.
+
+## Roles
+
+Your council decides its roles with Admit, and Admit sets them up. They can't be added, renamed or changed on screen. To change what a role can do, email [help@admit.app](mailto:help@admit.app).
+
+Roles differ between councils. When you invite or edit someone, each role has a line under it that says what it can do. These are common ones:
+
+| Role | What it can do |
+| --- | --- |
+| **Admin** | Everything in Admit: applications, locations, reports, messages, settings and staff accounts |
+| **Nursery staff** | Extra hours at their nurseries. In some councils, also applications and messages |
+| **School staff** | Applications for their schools |
+| **Read only** | Look at applications, locations and reports, but change nothing |
+| **Partner Provider** | Run a partner provider: its locations and its staff. They see the [partner provider pages](/partner-providers/partner-provider-guide/) and can't open applications |
+
+Where a page in this guide says you need a role that can do something, it means this line on your role.
+
+### Extra permissions
+
+Some roles can be given more, one person at a time, with switches under **Extra permissions**. One is **View the access log**, for admins: see who opened or changed a child's or family's records.
+
+A permission marked **You don't have this yourself** can only be switched on or off by someone who has it. You also can't change the role of a person who holds it.
+
+## The list
+
+![Platform Users listing the council's staff, each with their email, role and status](./img/platform-users-users.png)
+
+**Platform Users** lists everyone at the council who can sign in, with their **Role** and **Status**. Search by **User name or email**. **Filters** shows **Active** users at first. Choose **Inactive** for suspended and deleted users, or **Pending** for invitations not yet accepted.
+
+A user's status is one of:
+
+- **Invited**: invited, not signed up yet
+- **Active**
+- **Suspended**
+- **Expired**: the invitation ran out before they signed up
+- **Archived**: deleted
+
+## Invite a member of staff
+
+<Steps>
+
+1. On **Platform Users**, select **Invite user**. **Invite a user** opens.
+
+2. Enter their **First name**, **Last name** and **Email**.
+
+3. Choose their **Role**. Read the line under each one.
+
+4. Switch on any **Extra permissions** they need. They only show for a role that has some.
+
+5. To limit them to some locations, choose them in **Assigned locations**. Leave it empty to give them every location.
+
+6. Select **Send invitation**.
+
+</Steps>
+
+![Invite a user, with the council's roles as a list to choose from and what each can do](./img/platform-users-invite.png)
+
+They are emailed a link to create their account: the **Staff invitation** email in [Emails](/staff/settings/emails/). They choose a password, then set up two-factor authentication the first time they sign in. Every member of staff must have it.
+
+Rules:
+
+- The invitation lasts 7 days. After that it shows as **Expired**. **Resend invitation** sends the same link again for another 7 days.
+- You can't invite an email address that already has an Admit account, at this council or any other.
+- Admins can access every location. They can't be given **Assigned locations**: to limit someone, choose another role.
+
+## Change, suspend or delete a user
+
+Select an active user, or **Edit user** in their row's menu.
+
+![The Edit user panel for a member of nursery staff, with their role and one assigned nursery](./img/platform-users-edit-user.png)
+
+<Steps>
+
+1. Change their name, **Email**, **Role**, **Extra permissions** or **Assigned locations**.
+
+2. Select **Save user**.
+
+</Steps>
+
+A new email address becomes the address they sign in with. A new role applies straight away. Ask them to refresh the page to see its menus.
+
+Under **Account**, each action asks you to confirm first:
+
+- **Suspend user**: they lose access straight away. **Reactivate user** gives it back.
+- **Reset MFA**: signs them out. They set up two-factor authentication again when they next sign in. Use it when someone has a new phone.
+- **Delete user**: they lose access straight away. This can't be undone. What they did in Admit stays on record, and they show as **Archived**. Their email address can be invited again.
+
+### Your own account
+
+You can't change your own role or extra permissions, and you can't suspend or delete yourself. Ask another admin to do it.
