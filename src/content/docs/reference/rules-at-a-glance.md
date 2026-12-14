@@ -146,6 +146,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | --- | --- |
 | Everyone who signs in with a password uses two-factor authentication: a code by email, from an authenticator app, or by text. Signing in with mygovscot myaccount doesn't need it. | Admit's rule |
 | A password has at least 12 characters, with a capital letter, a small letter, a number and a symbol. Admit refuses common passwords. | Admit's rule |
+| Admit signs staff out after 30 minutes without use, and parents after 2 hours. It asks **Are you still there?** 2 minutes before. Their other devices stay signed in. | Admit's rule |
 | Each member of staff has one role, which decides what they can see and do. A change applies straight away. | Admit's rule |
 | Which role each member of staff has. | Your council decides |
 | Nobody can change their own role, or suspend or delete their own account. | Admit's rule |

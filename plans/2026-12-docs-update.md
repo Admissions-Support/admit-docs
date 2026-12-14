@@ -129,6 +129,7 @@ Every page was drafted by 8 December. This pass checked them against admit-web `
 | Merging children | Children |
 | Query Builder columns, exports as zip files | Query Builder, reports, locations, extra hours |
 | Sign in with mygovscot myaccount, cookie choices | Create an account, your account, two-factor authentication, sign in |
+| Signed out after 30 minutes (staff) or 2 hours (parents) without use (GA-358, 14 December) | Sign in, create an account, partner provider guide, rules at a glance |
 
 ## Open questions (for Josh)
 
