@@ -190,7 +190,7 @@ A booking's status is one of:
 | --- | --- |
 | **Unpaid** | Nothing paid yet |
 | **Partly paid** | Some of the cost paid |
-| **Payment due** | Unpaid or partly paid, and the session is 7 days away or less |
+| **Payment due** | Unpaid or partly paid, and the session is within the council's payment due window (7 days by default) |
 | **Paid** | Paid in full |
 | **Cancelled** | Cancelled by staff or the parent |
 
@@ -242,7 +242,7 @@ If **Hold sessions while families book** is on in [Organisation details and bran
 
 Anything paid for the session becomes credit on the child's account, and is used for their other bookings automatically. The parent is emailed. A cancellation can't be undone.
 
-Staff can cancel a booking at any time. Parents can only cancel a booking more than 28 days before the session. Admit sets this, not the council.
+Staff can cancel a booking at any time. Parents can only cancel a booking more than the council's cancellation notice period ahead (28 days by default). Council admins can change this in [Organisation details and branding](/staff/settings/organisation-details-and-branding/#extra-hours-notice-periods).
 
 ## Record a payment, refund or credit
 
@@ -284,8 +284,8 @@ Rules:
 
 Admit does these on its own:
 
-- A booking becomes **Payment due** when it isn't paid 7 days before the session.
-- Parents get a payment reminder 7 days and 2 days before an unpaid session.
+- A booking becomes **Payment due** when it isn't paid within the council's payment due window (7 days before the session by default).
+- Parents get payment reminders on the days set in [Organisation details and branding](/staff/settings/organisation-details-and-branding/#extra-hours-notice-periods) (7 days and 2 days before an unpaid session by default).
 - Each weekday morning, the nursery's key contact is emailed the extra hours booked for the rest of the week.
 
 The wording of each email is in [Emails](/staff/settings/emails/).
