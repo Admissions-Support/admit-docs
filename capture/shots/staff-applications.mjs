@@ -198,16 +198,6 @@ export const SHOTS = [
       await openQuickView(page, 'Leo Kowalska', 'Olivia Kowalska');
     },
   },
-  {
-    page: 'staff/the-application-quick-view',
-    name: 'waiting-on-parent',
-    as: 'admin',
-    path: '/applications',
-    steps: async (page) => {
-      await nextSchoolYear(page, 'Leo Kowalska');
-      await openQuickView(page, 'Amara Okafor', 'Chidi Okafor');
-    },
-  },
 
   // Statuses
   {

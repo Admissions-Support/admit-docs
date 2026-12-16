@@ -27,6 +27,12 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Whether families can still change an application after the deadline (**Freeze applications after deadline**). | Your council decides |
 | An application started after the council first runs matching for that school year is flagged for staff. | Admit's rule |
 | A parent or carer can delete a draft application. Once it is sent, it can't be deleted, only withdrawn. | Admit's rule |
+| A parent or carer can only send an application when every required answer and document is there. Council staff can send one with answers missing. | Admit's rule |
+| Which documents an application asks for, and whether each one must be there before sending or can follow later. | Your council decides |
+| After the deadline, families can still add documents, even when the council has closed applications to changes. | Admit's rule |
+| Council staff can send a document back with a reason, after the application is sent and until it is decided. The family is asked to add it again. | Admit's rule |
+| Whether families are emailed about an application they haven't finished (**Remind parents about unfinished applications**). It is off unless the council turns it on. | Your council decides |
+| When reminders are on, they go 3 days after the parent's last change and 7 days before the deadline, once each. | Admit's rule |
 | A child's date of birth can't be changed once they have been matched to a place. | Admit's rule |
 | A primary or secondary application can't be sent without a year stage. | Admit's rule |
 | The year stage can't be changed while one of the application's choices holds a place. | Admit's rule |
@@ -52,9 +58,10 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | What counts towards a child's score, and how much, for each application form. | Your council decides |
 | Whether a random tie-breaker (the ballot) separates children with the same score. It is off unless the council turns it on. | Your council decides |
 | A child whose place has been confirmed or granted isn't matched again. | Admit's rule |
+| A child with an offer from a waiting list isn't matched until staff record the answer or cancel the offer. | Admit's rule |
 | Each matching run ranks everyone waiting again, by score. | Admit's rule |
 | Whether each nursery and school keeps an ordered waiting list (**Use ordered waiting lists**). It is off unless the council turns it on. | Your council decides |
-| On an ordered waiting list, the highest score is first. Equal scores are ordered by a random number drawn once, when the child joins. | Admit's rule |
+| On an ordered waiting list, the highest score is first. It is the application's full score, with the ballot if the council uses it. Equal scores are ordered by a random number drawn once, when the child joins. | Admit's rule |
 | Admit never offers a place from a waiting list by itself. Staff offer it. | Admit's rule |
 | Which waiting lists a child stays on once they have a place at a lower choice: every higher choice, or the first choice only. | Your council decides |
 | Whether a nursery or school sends every child to the waiting list instead of giving places (**Defer to waiting list**). | Your council decides |
@@ -68,6 +75,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | When the council moves nursery applications on to the next year, they arrive as placed. The parent or carer accepts the place. | Admit's rule |
+| Whether families are emailed when their application moves on. Staff choose each time; it is off unless they turn it on. | Your council decides |
 | If the parent or carer changes something that affects the score of a moved-on application, it goes to the waiting list. | Admit's rule |
 | A child who turns 5 between the start of the school year in August and the end of February is marked as able to defer. | Admit's rule |
 | Whether any other child can defer. | Your council decides |
@@ -103,7 +111,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 
 | Rule | Who decides |
 | --- | --- |
-| A parent or carer can cancel a booking only when the session is more than 28 days away. | Admit's rule |
+| A parent or carer can cancel a booking only when the session is more than a set number of days away (**Parent cancellation notice**). Admit starts at 28 days. | Your council decides |
 | Council staff can cancel a booking at any time. | Admit's rule |
 | Cancelling takes the price off what is owed. Anything already paid for it becomes credit, and pays other unpaid bookings straight away. | Admit's rule |
 
@@ -114,7 +122,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Admit doesn't take payments. It shows families how to pay, and staff record payments. | Admit's rule |
 | Which ways to pay the council offers, and which of them each family sees. | Your council decides |
 | At councils that use ePay Capita, payments made through it are added to the child's balance automatically, once a day, at midnight. | Admit's rule |
-| Admit emails a reminder about an unpaid booking 7 days and 2 days before the session. | Admit's rule |
+| How many days before the session an unpaid booking becomes due (**Payment due**). Admit starts at 7 days. | Your council decides |
+| When Admit emails reminders about an unpaid booking, and whether it sends them. There can be up to 2. Admit starts at 7 days and 2 days before the session. | Your council decides |
 
 ## Funded hours
 
@@ -123,6 +132,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | How many funded hours a child gets in a school year (**Funded hours cap**). Admit starts at 1,140. | Your council decides |
 | The yearly hours are shared between the intakes by how many days each one has open, so a later start gets fewer. | Admit's rule |
 | The most hours a week that funding pays for comes from the child's funding pattern (week model). Hours over it aren't funded. | Admit's rule |
+| A week that falls across two terms has one weekly most between them. The earlier days are funded first. | Admit's rule |
 | The funding patterns, and a different weekly most for one child. Only council staff can set it. | Your council decides |
 | When a child is at a council nursery and a partner provider, the council nursery uses up the funded hours first. | Admit's rule |
 | Funded hours aren't counted on non-operating days. A closure can apply to every funding pattern, or only some. | Admit's rule |
@@ -150,6 +160,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Each member of staff has one role, which decides what they can see and do. A change applies straight away. | Admit's rule |
 | Which role each member of staff has. | Your council decides |
 | Nobody can change their own role, or suspend or delete their own account. | Admit's rule |
+| A parent or carer can't change the email of a trusted contact who has an account. Council staff who can manage users can, and the contact is then signed out everywhere. | Admit's rule |
 | Which nurseries and schools a member of staff can see. Staff with none set see them all. | Your council decides |
 | To claim a child the council added, a parent or carer gives the child's date of birth and postcode. Both must match the child's application. | Admit's rule |
 
@@ -166,3 +177,11 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | A parent or carer can reply to a closed conversation. It stays closed, and the admissions team still sees the reply. | Admit's rule |
+| Families see the council's name on replies, never the name of the member of staff. They see changes of status, and no other changes. | Admit's rule |
+
+## Council set-up
+
+| Rule | Who decides |
+| --- | --- |
+| A school year can't be deleted while applications, waiting lists, extra hours, paid hours or application forms use it. | Admit's rule |
+| A cohort can't be deleted while applications, school years, application forms or ratios use it. | Admit's rule |

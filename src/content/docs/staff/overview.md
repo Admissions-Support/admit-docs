@@ -20,7 +20,7 @@ Under the title, one sentence names the two most urgent things waiting, then the
 
 Five figures, always in the same order:
 
-- **Placement rejected**: applications with a refused choice.
+- **Placement rejected**: applications the council has refused, with reasons.
 - **Not placed**: applications matching found no place for.
 - **Waiting list**: applications with a choice on a waiting list.
 - **Assigned to you**: conversations you own that aren't closed.

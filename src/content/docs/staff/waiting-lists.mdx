@@ -23,13 +23,31 @@ Your council can keep an ordered waiting list for each nursery and school. Each 
 
 ![Waiting Lists for nurseries, with how many children are waiting at each, pending offers and availability](./img/waiting-lists-council.png)
 
-**Waiting Lists** in the sidebar shows each location with a waiting list, for the school year at the top. Choose **Nursery**, **Primary** or **Secondary**. Only the stages your council uses in Admit show.
+**Waiting Lists** in the sidebar shows each location with a waiting list, for the school year at the top. Choose **Nursery**, **Primary** or **Secondary**. Only the stages your council uses in Admit show. **Locations** and **Children** are two ways to look at the same lists. **Locations** shows:
 
 - **Waiting**: how many children are waiting.
 - **Pending offers**: places held while you contact the family.
 - **Availability**: **Spaces available** or **Full** for a nursery, and the number of free places for a school.
 
 Schools have a row for each **Year stage**. Select a row to open that location's list.
+
+### Every child waiting
+
+Select **Children** to see every child on the stage's waiting lists in one table. A child on two lists has two rows. Each row shows:
+
+- **Waiting for**: the location, the child's position on its list and which choice it is
+- **Requested sessions**: the sessions and days the child asks for (nursery only)
+- **Score** and **Status**
+- **Current place**: the place the child has now, or **No place yet**
+- **Attended sessions**: the sessions they have at that place (nursery only)
+
+To narrow the table:
+
+- **First choices only** is on to start with. Turn it off to see children waiting for a second or third choice too.
+- **Any current place** can change to **Has a place elsewhere** or **No place yet**.
+- **Include not yet matched** shows or hides the [children matching hasn't looked at](#children-not-yet-matched).
+
+You can offer a place and record the answer from here, the same way as on a location's list.
 
 ## One location's waiting list
 
@@ -39,7 +57,7 @@ You can also open it from the location: **Locations**, then the nursery or schoo
 
 At the top are the free places, the pending offers and the number waiting. A nursery shows its free places for each age group. A school has a tab for each year stage.
 
-Each child has a position, their score, which choice this is, where they have a place now and a status: **Waiting** or **Pending offer**. Select a child's name to open their application.
+Each child has a position, their score, which choice this is, where they have a place now and a status: **Waiting** or **Pending offer**. A nursery's list also has **Asking for**: the sessions and days the child wants. Select **Quick view** to read the application without leaving the list, or the child's name to open it in full.
 
 ### Why a child is where they are
 
@@ -47,9 +65,17 @@ Select **Why here?** beside the score. It shows the points the child got for eac
 
 ![Why here? open for Finn Kelly, with the fixed tie-break, the day they joined and their criteria](./img/waiting-lists-why-here.png)
 
-- The highest score is first.
+- The highest score is first. It is the same score as in the [quick view](/staff/the-application-quick-view/), with the ballot if your council gives it a weight.
 - Children with the same score are ordered by the tie-break. It is a random number, drawn once when the child joins this list. It never changes.
 - If the child's answers change, their score is worked out again and they can move up or down. Their tie-break stays the same.
+
+### Children not yet matched
+
+Under the list, **Not yet matched** shows submitted applications that matching hasn't looked at yet, with this location as their first choice. They have no position, and you can't offer them a place. When matching runs, they get a place or join the waiting list.
+
+## Export a waiting list
+
+Select **Export to CSV** on a location's list, or on **Children**. The file has the same columns as the table. Children not yet matched come after the children waiting. On **Children**, the file follows the filters you chose.
 
 ## Offer a place
 
@@ -63,7 +89,7 @@ Select **Why here?** beside the score. It shows the points the child got for eac
 
 </Steps>
 
-**Offer place** is greyed out when there is no room for the child. For a nursery, the reason is under the child's name.
+**Offer place** is greyed out when there is no room for the child. For a nursery, the reason is under the child's name. If Admit refuses an offer, a message says why.
 
 ### Record the answer
 
@@ -99,4 +125,5 @@ They come off the other lists.
 - A child joins a list when their choice becomes **Waiting list**, for example after matching. When the council first switches ordered waiting lists on, the children already waiting join.
 - A child leaves a list when the choice stops being **Waiting list**, or the application is withdrawn.
 - A held place can't be offered to anyone else.
+- Matching leaves out a child with a **Pending offer**. Record the answer, or cancel the offer, before you run matching again.
 - Staff limited to some locations can only use those waiting lists.
