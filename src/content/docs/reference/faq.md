@@ -49,7 +49,7 @@ Admit doesn't show a position to parents and carers. Children waiting are ranked
 
 ### Can I change my application after I send it?
 
-Yes, by asking the council. On **Home**, your application's card has **Ask for a change**.
+Yes, while your council is taking changes. Open **Applications** and select **Update application**. Your council decides whether you can still change it after the deadline. After that, select **Ask for a change** to send the council a message. You can still add documents after the deadline.
 
 ### Can someone else help with my child?
 
@@ -69,7 +69,7 @@ Yes, until your council's application deadline. After the deadline, send the cou
 
 ### Can I cancel extra hours?
 
-Yes, if the session is more than 28 days away. Each booked session shows the last day you can cancel it. Closer to the day, send the council a message.
+Yes, until your council's cancellation notice period starts. That is 28 days before the session, unless your council has changed it. Each booked session shows the last day you can cancel it. Closer to the day, send the council a message.
 
 ### Why do I need a code to sign in?
 

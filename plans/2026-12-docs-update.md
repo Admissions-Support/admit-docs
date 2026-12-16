@@ -131,6 +131,39 @@ Every page was drafted by 8 December. This pass checked them against admit-web `
 | Sign in with mygovscot myaccount, cookie choices | Create an account, your account, two-factor authentication, sign in |
 | Signed out after 30 minutes (staff) or 2 hours (parents) without use (GA-358, 14 December) | Sign in, create an account, partner provider guide, rules at a glance |
 
+## Mid-December refresh (16 December 2026)
+
+A check of every pull request merged into `develop` from 13 to 16 December (admit-web `4b2b16fb3`, admit-backend `17f8aa6ca`). It updates the rules and labels that no longer matched. Everything was read in the code; nothing was seen in the app.
+
+| What changed in Admit | Pages |
+| --- | --- |
+| **Check your answers** is the last step, and parents submit there (GA-6978) | Apply for a place, after you apply |
+| Documents can follow later, with a setting for each form (GA-6982) | Application forms, apply for a place, after you apply, home, school years, rules at a glance |
+| Staff verify documents or send them back (GA-6983) | The application quick view, after you apply, home, emails, rules at a glance |
+| Emails when an application is sent, unfinished or missing a document (GA-6981, GA-6983) | Emails, apply for a place, rules at a glance |
+| Help with each question, and required questions of the council's own (GA-6979) | Application forms, apply for a place |
+| Marks for supporting information, and an icon for each mark (GA-7495) | The application quick view, applications lists |
+| Waiting lists: the **Children** tab, exports, **Not yet matched**, full scores, matching leaves out pending offers | Waiting lists, matching and placing, rules at a glance |
+| Conversations read as a chat; parents see status changes only; search finds a reference (GA-7203, GA-7228, GA-7246) | Messaging, messages, rules at a glance |
+| School years and cohorts in use can't be deleted (GA-7243) | School years, cohorts, rules at a glance |
+| Each council's extra hours notice periods (GA-7514) | Rules at a glance, FAQ (the other pages had it) |
+| Who can change a contact's email (GA-7220) | Children, trusted contacts, rules at a glance |
+| Progression emails are opt-in; catchment files that match nothing are refused; who a placed application waits on (GA-7246) | Acting on several applications, catchment areas, the application quick view, overview, rules at a glance |
+| School uploads read dates day first, and skipped rows add nothing (GA-7356) | Bulk upload |
+| Tabs and a list to switch child (GA-7295); the password bar (GA-7277); Coming up opens its day (GA-7247) | Your child's details, after you apply, session calendar, create an account, home |
+| One weekly maximum for a week across two terms (GA-5090) | Rules at a glance |
+
+Ratios said they can't be deleted. The code deletes one that no location uses, so the sentence is gone.
+
+### Screenshots to retake
+
+- **Apply for a place**: `steps` and `phone` show the old step list and **Back to home**. `before-you-submit` was removed; take one of **Check your answers** in its place.
+- **After you apply**: `processing`, `granted`. **Home**: `home-page`, `home-phone`. **Your child's details**: `page`. They show the old way to switch child.
+- **Messages** and **Messaging**: the conversation, and the new message form. **Create an account**: `form` (the old password rules).
+- **Waiting lists**: all of them, and a new one of **Children**.
+- **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
+- **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.
+
 ## Open questions (for Josh)
 
 - (none: answered 30 November 2026, see Decided)
@@ -147,5 +180,10 @@ Not seen on 13 December 2026, because the demo council can't show it:
 - **Sign in with mygovscot myaccount** (create an account, your account, two-factor authentication): no council has it on yet.
 - **Bulk upload's "things to check before you import"** (bulk upload): no file was uploaded.
 - **There's no way to pay online yet** and ePay Capita's nightly payments (pay for extra hours, rules at a glance).
+
+Not seen on 16 December 2026 (read in the code only):
+
+- Everything in the **Mid-December refresh** table above.
+- **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). Those pages are ahead of Admit: admit-web #2341 and admit-backend #2551 hadn't merged on 16 December.
 
 Left out on purpose: Welsh. Dev offers it to every council, but no live council does.

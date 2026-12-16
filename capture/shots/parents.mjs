@@ -204,18 +204,6 @@ export const SHOTS = [
   },
   {
     page: 'parents/apply-for-a-place',
-    name: 'before-you-submit',
-    as: 'parent:alsayed',
-    path: '/applications',
-    steps: async (page) => {
-      await openLaylasDraft(page);
-      await page.getByRole('link', { name: /Additional details/ }).first().click();
-      await page.getByText('Some answers are still missing').waitFor();
-    },
-    crop: 'main',
-  },
-  {
-    page: 'parents/apply-for-a-place',
     name: 'phone',
     as: 'parent:alsayed',
     path: '/applications',

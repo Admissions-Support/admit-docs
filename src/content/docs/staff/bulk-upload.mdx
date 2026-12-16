@@ -100,11 +100,12 @@ Each reason names the column. For example:
 
 ![Upload applications for schools, with the school year, Download the sample CSV and the box to choose a file](./img/bulk-upload-school.png)
 
-Every row needs Year Stage, Surname, Forename, DOB, Gender, Postcode, House number/name, Street, City, a valid UPRN, Eastings and Northings.
+Every row needs Year Stage, Surname, Forename, DOB, Gender, Postcode, House number/name, Street, City, a valid UPRN, Eastings and Northings. Dates of birth are day first, such as 05/03/2021 or 5-Mar-21.
 
 - If any value in the file is wrong, nothing is added. Admit lists each problem with the application, the field and the value.
-- A row can still be skipped. For example, it has no street, no cohort fits the child or the year stage isn't valid.
-- School uploads don't look for children already in Admit: every row adds a new child.
+- A row can still be skipped. For example, Admit can't read the date of birth, no cohort fits the child or the year stage isn't valid. A skipped row adds nothing, not even the child.
+- Blank rows are ignored.
+- School uploads don't look for children already in Admit: every row added makes a new child.
 
 ## What happens next
 

@@ -43,11 +43,14 @@ On the ELC list, **Layout** has **Choice days and times**, which shows each choi
 
 ## Marks beside a name
 
-Hover over a mark to see what it means:
+Each mark has its own icon. Hover over one to see what it means:
 
-- A note mark: something to check, such as **Address needs reviewing**, **Moving to area** or **LAC**. LAC is a looked-after child subject to a court decision.
+- A speech bubble: the parent wrote **Supporting information**. It is blue for new, red for important and grey for dismissed. See [Supporting information](/staff/the-application-quick-view/#supporting-information).
+- **Address needs reviewing**, **Moving to area** and **Looked after**. Looked after means a child who is looked after because of a court decision or children's hearing.
 - A red flag: **Flagged**. Staff flag an application from its quick view. Admit also flags an application submitted after matching has first run for its school year.
 - An arrow: the child has been progressed to another school year, such as **Progressed to "Nursery 2027-28"**.
+
+To see the marks in words, turn on **Choice days and times** (ELC) or **Choice details** (primary and secondary) in **Layout**.
 
 ## Open an application
 
@@ -61,7 +64,7 @@ Each list has **Filters**:
 - ELC: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Intakes**, **Cohorts**, **Eligible for deferral**, **DOB** and **Looked after**.
 - Primary and secondary: **Status**, **Choices**, **Locations**, **Tags**, **Choice statuses**, **Year stages**, **DOB** and **Looked after**.
 
-Where the council looks addresses up, **Address lookup** finds applications whose address couldn't be looked up.
+**Supporting information** finds applications where it is **New**, **Important** or **Dismissed**. Where the council looks addresses up, **Address lookup** finds applications whose address couldn't be looked up.
 
 The search box finds an applicant by name. When your search and filters hide every application, Admit suggests the one change that brings some back.
 

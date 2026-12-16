@@ -49,7 +49,8 @@ Each row then shows when it was last uploaded and the file's name. Select the fi
 ## What the upload does
 
 - Admit matches each area in the file to a school by its seed code, and gives that school the area.
-- An area whose seed code matches no school is skipped.
+- An area whose seed code matches no school is skipped. Admit lists the seed codes it skipped.
+- If no area in the file matches a school, Admit refuses the file and nothing changes.
 - The file replaces every catchment area of that kind. A school left out of the new file loses its catchment area.
 - Uploading doesn't re-score applications that are already scored. To update them, use [Look up again](#look-up-a-school-year-again).
 
