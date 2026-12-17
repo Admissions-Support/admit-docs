@@ -132,42 +132,17 @@ export const FORMS = [
   { key: 'secondary', name: 'S1 application', applicationType: 'SECONDARY', cohorts: ['secondary'], description: 'For a place in S1' },
 ];
 
-/** Roles besides Admin, with West Lothian's permissions for the same jobs */
-export const ROLES = [
-  {
-    key: 'nursery',
-    name: 'Nursery staff',
-    description: 'Applications, extra hours and messages for their own nursery',
-    permissions: ['application:fetch', 'application:update', 'location:fetch', 'extra-hours', 'messaging:fetch', 'messaging:create'],
-  },
-  {
-    key: 'school',
-    name: 'School staff',
-    description: 'Applications for their own school',
-    permissions: ['application:fetch', 'application:update', 'location:fetch'],
-  },
-  {
-    key: 'readOnly',
-    name: 'Read only',
-    description: 'Can look at applications, locations and reports',
-    permissions: ['application:fetch', 'location:fetch', 'reporting'],
-  },
-  {
-    key: 'partner',
-    // Exactly this: Admit shows the partner provider screens only to a role with this name
-    name: 'Partner Provider',
-    description: 'Staff at a partner provider nursery',
-    permissions: ['location:fetch', 'location:update', 'location:create', 'location:delete', 'organisation:users:list', 'users:fetch'],
-  },
-];
-
-/** Staff besides the first Admin. `role` is a ROLES key, or 'Admin'; `locations` are place keys */
+/**
+ * Staff besides the first Admin. `roleSlug` matches a configured role in
+ * `admit-backend` (`apps/admit-service/src/council-roles/councils/admit.ts`);
+ * `locations` are place keys.
+ */
 export const STAFF = [
-  { key: 'officer', firstName: 'Jordan', lastName: 'Reid', role: 'Admin', locations: [] },
-  { key: 'nursery', firstName: 'Hannah', lastName: 'Brodie', role: 'nursery', locations: ['meadowbank'] },
-  { key: 'school', firstName: 'Callum', lastName: 'Watt', role: 'school', locations: ['kirkbraePrimary'] },
-  { key: 'readonly', firstName: 'Leah', lastName: 'Thomson', role: 'readOnly', locations: [] },
-  { key: 'partner', firstName: 'Priya', lastName: 'Nair', role: 'partner', locations: ['acorns'] },
+  { key: 'officer', firstName: 'Jordan', lastName: 'Reid', roleSlug: 'admin', locations: [] },
+  { key: 'nursery', firstName: 'Hannah', lastName: 'Brodie', roleSlug: 'nursery_staff', locations: ['meadowbank'] },
+  { key: 'school', firstName: 'Callum', lastName: 'Watt', roleSlug: 'school_staff', locations: ['kirkbraePrimary'] },
+  { key: 'readonly', firstName: 'Leah', lastName: 'Thomson', roleSlug: 'read_only', locations: [] },
+  { key: 'partner', firstName: 'Priya', lastName: 'Nair', roleSlug: 'partner_provider', locations: ['acorns'] },
 ].map((s) => ({ ...s, email: `e2e+demo-${s.key}@e2e.admit.app`, vaultItem: `Admit demo – ${s.key}` }));
 
 /**
