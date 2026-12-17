@@ -2,7 +2,7 @@
 // API), and parents who register themselves, confirm their email from the test mailbox, set up
 // two-factor and add their children, as a family would in the parent portal.
 import { DEMO_ACCOUNT_PREFIX } from '../config.mjs';
-import { FAMILIES, ROLES, STAFF } from '../data.mjs';
+import { FAMILIES, STAFF } from '../data.mjs';
 import { api } from '../lib/api.mjs';
 import { signIn, staffUsername } from '../lib/cognito.mjs';
 import { date, iso, CURRENT_YEAR_START } from '../lib/dates.mjs';
@@ -13,24 +13,25 @@ const vaultNote = (what) => `${what} in the Admit demo council on dev, for Knowl
 
 export async function seedStaff({ admin, state, log, organisationId }) {
   const ids = state.ids;
-  ids.roles = {};
-  for (const r of ROLES) {
-    const org = await admin.post('/organisations/user-groups', { name: r.name, description: r.description, permissions: r.permissions });
-    ids.roles[r.key] = String(org.userGroups.find((g) => g.name === r.name).id);
+  const roles = await admin.get('/organisations/roles');
+  const availableSlugs = new Set(roles.map((r) => r.slug));
+  for (const s of STAFF) {
+    if (!availableSlugs.has(s.roleSlug)) {
+      throw new Error(`Demo council is missing configured role "${s.roleSlug}" (available: ${[...availableSlugs].join(', ')})`);
+    }
   }
-  const groups = await admin.get('/organisations/user-groups');
-  ids.roles.Admin = String(groups.find((g) => g.name === 'Admin').id);
+  ids.roles = Object.fromEntries(roles.map((r) => [r.slug, r.label]));
 
   ids.staff = {};
   for (const s of STAFF) {
     if (!s.email.startsWith(DEMO_ACCOUNT_PREFIX)) throw new Error(`${s.email} must start with ${DEMO_ACCOUNT_PREFIX}`);
-    const password = ensureVaultLogin(s.vaultItem, { username: s.email, notes: vaultNote(`${s.firstName} ${s.lastName}, ${s.role}`) });
+    const password = ensureVaultLogin(s.vaultItem, { username: s.email, notes: vaultNote(`${s.firstName} ${s.lastName}, ${s.roleSlug}`) });
     const assignedLocationIds = s.locations.map((k) => ids.nurseries[k] ?? ids.schools[k]);
     const invitation = await admin.post('/invitations', {
       firstName: s.firstName,
       lastName: s.lastName,
       email: s.email,
-      roleId: ids.roles[s.role],
+      roleSlug: s.roleSlug,
       assignedLocationIds,
     });
     await api().post('/auth/sign-up', { invitationCode: String(invitation.id ?? invitation._id), password });
@@ -38,7 +39,7 @@ export async function seedStaff({ admin, state, log, organisationId }) {
     const me = await api(accessToken).get('/users/me');
     ids.staff[s.key] = String(me.id ?? me._id);
   }
-  log(`${ROLES.length} roles; ${STAFF.length} staff invited, signed up and given two-factor`);
+  log(`${roles.length} configured roles; ${STAFF.length} staff invited, signed up and given two-factor`);
 }
 
 /** The code in the confirmation email (a link's `code=` or a code on its own line) */

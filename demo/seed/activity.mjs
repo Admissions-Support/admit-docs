@@ -104,9 +104,10 @@ export async function seedBookings({ admin, state, log }) {
   const zara = await book('rahman', 'zara', 'meadowbank', 'meadowbankAfternoon', 4);
   const ruby = await book('mackenzie', 'ruby', 'riverside', 'riversideMorning', 2);
 
-  // Ruby's paid in full by Tax-Free Childcare; Zara's part paid through the council's payments
+  // Ruby's paid in full by Tax-Free Childcare; Zara's part paid by Childcare Vouchers
+  // (the demo council has no card-payment provider configured)
   await admin.post('/transactions', { type: 'PAYMENT', amount: 33, childId: ids.children.ruby, reference: 'TFC-482913', date: iso(TODAY), source: 'TAX_FREE_CHILD_CARE', isSendEmail: false });
-  await admin.post('/transactions', { type: 'PAYMENT', amount: 30, childId: ids.children.zara, reference: 'EP-771204', date: iso(TODAY), source: 'EPAY_CAPITA', isSendEmail: false });
+  await admin.post('/transactions', { type: 'PAYMENT', amount: 30, childId: ids.children.zara, reference: 'CV-771204', date: iso(TODAY), source: 'CHILDCARE_VOUCHERS', isSendEmail: false });
   const cancel = zara.at(-1);
   if (cancel?.id ?? cancel?._id) await admin.post(`/bookings/${String(cancel.id ?? cancel._id)}/cancel`, {});
   log("extra hours booked for Zara (4, part paid, one cancelled) and Ruby (2, paid in full)");

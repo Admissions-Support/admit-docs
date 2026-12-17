@@ -48,6 +48,37 @@ async function parentApi(family, cache) {
   return cache.get(family.key);
 }
 
+/** The household and first-carer answers Admit requires before a parent can submit */
+function requiredAnswers(family) {
+  const address = {
+    lineOne: family.street,
+    lineTwo: 'Kirkbrae',
+    lineThree: null,
+    lineFour: null,
+    postcode: family.postcode,
+    uprn: null,
+    eastings: family.eastings,
+    northings: family.northings,
+  };
+  return {
+    homeStatus: 'LIVING',
+    homeLanguage: 'English',
+    address,
+    carers: [
+      {
+        title: 'Mx.',
+        firstName: family.parent.firstName,
+        lastName: family.parent.lastName,
+        relationship: 'PARENT',
+        mobile: '07700900123',
+        email: family.email,
+        isPreferredContact: true,
+        address,
+      },
+    ],
+  };
+}
+
 export async function seedApplications({ state, log }) {
   const { ids } = state;
   ids.applications = {};
@@ -64,10 +95,7 @@ export async function seedApplications({ state, log }) {
     const id = String(application.id ?? application._id);
     ids.applications[p.child] = id;
 
-    await parent.patch(`/applications/${id}`, {
-      homeStatus: 'LIVING',
-      address: { lineOne: family.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: family.postcode, uprn: null, eastings: family.eastings, northings: family.northings },
-    });
+    await parent.patch(`/applications/${id}`, requiredAnswers(family));
 
     if (p.choices) {
       await parent.post(`/applications/${id}/choices`, {
@@ -158,10 +186,7 @@ export async function seedSuspectedDuplicate({ state, log, organisationId }) {
   });
   const id = String(application.id ?? application._id);
   ids.applications[f.children[0].key] = id;
-  await parent.api.patch(`/applications/${id}`, {
-    homeStatus: 'LIVING',
-    address: { lineOne: f.street, lineTwo: 'Kirkbrae', lineThree: null, lineFour: null, postcode: f.postcode, uprn: null, eastings: f.eastings, northings: f.northings },
-  });
+  await parent.api.patch(`/applications/${id}`, requiredAnswers(f));
   await parent.api.post(`/applications/${id}/choices`, {
     choices: [{ locationId: ids.nurseries.riverside, nbPreference: 1, type: 'USER_DEFINED', sessions: week(ids.sessions.riverside.elcCurrent.mornings, 'mornings') }],
   });

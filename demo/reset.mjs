@@ -56,12 +56,11 @@ await withDevDatabase(async (db) => {
     if (apply) await db.collection('parents').deleteMany({ email: prefix });
   }
 
-  // The organisation record holds its own settings lists: empty them, keep the Admin role
+  // The organisation record holds its own settings lists: empty them (roles live in code config)
   const org = await db.collection('organisations').findOne({ _id: orgId });
   log(
     `${apply ? 'clearing' : 'would clear'} the organisation's ${org.schoolYears.length} school years, ` +
-      `${org.cohorts.length} cohorts, ${org.models.length} week models, ${org.ratios.length} ratios ` +
-      `and ${org.userGroups.length - 1} roles besides Admin`,
+      `${org.cohorts.length} cohorts, ${org.models.length} week models and ${org.ratios.length} ratios`,
   );
   if (apply) {
     await db.collection('organisations').updateOne(
@@ -73,7 +72,6 @@ await withDevDatabase(async (db) => {
           models: [],
           ratios: [],
           catchmentAreas: [],
-          userGroups: org.userGroups.filter((g) => g.name === 'Admin'),
         },
       },
     );
