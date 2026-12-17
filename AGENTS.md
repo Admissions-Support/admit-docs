@@ -60,7 +60,7 @@ In this order:
 
 ## Branches and pull requests
 
-- The December 2026 update lives on `docs/overhaul-docs-update`. Branch from it and open pull requests into it, or commit to it directly if you are the only one working on it.
+- Work happens on `develop`, as in admit-web and admit-backend. Branch from it and open pull requests into it (`gh pr create --base develop`: the repo's default branch is `main`). It holds the December 2026 update, which was on `docs/overhaul-docs-update` until 17 December 2026.
 - Don't merge into `main` until the new version of Admit is released. `main` is public.
 - In each pull request, list the pages changed, the Vercel preview link, and anything still unconfirmed.
 
