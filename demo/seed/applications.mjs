@@ -95,7 +95,15 @@ export async function seedApplications({ state, log }) {
     const id = String(application.id ?? application._id);
     ids.applications[p.child] = id;
 
-    await parent.patch(`/applications/${id}`, requiredAnswers(family));
+    const answers = requiredAnswers(family);
+    await parent.patch(
+      `/applications/${id}`,
+      // Leave Layla's draft missing its carer and language answers so "Continue application"
+      // opens on Parent/carer details (capture/shots/parents.mjs: openLaylasDraft).
+      p.outcome === 'DRAFT'
+        ? { homeStatus: answers.homeStatus, address: answers.address }
+        : answers,
+    );
 
     if (p.choices) {
       await parent.post(`/applications/${id}/choices`, {
