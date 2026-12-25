@@ -159,7 +159,7 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 
 - **Apply for a place**: `steps` and `phone` show the old step list and **Back to home**. `before-you-submit` was removed; take one of **Check your answers** in its place.
 - **After you apply**: `processing`, `granted`. **Home**: `home-page`, `home-phone`. **Your child's details**: `page`. They show the old way to switch child.
-- **Messages** and **Messaging**: the conversation, and the new message form. **Create an account**: `form` (the old password rules).
+- **Messages** and **Messaging**: the conversation, and the new message form (with **Who can see this conversation?**, GA-7253). **Create an account**: `form` (the old password rules).
 - **Waiting lists**: all of them, and a new one of **Children**.
 - **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
 - **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.
@@ -185,5 +185,6 @@ Not seen on 16 December 2026 (read in the code only):
 
 - Everything in the **Mid-December refresh** table above.
 - **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). Those pages are ahead of Admit: admit-web #2341 and admit-backend #2551 hadn't merged on 16 December.
+- **Shared conversations** (messages, messaging, GA-7253): opening files in one, and that someone given access later sees it from the start. Both are checked in code and tests only, not yet on dev.
 
 Left out on purpose: Welsh. Dev offers it to every council, but no live council does.
