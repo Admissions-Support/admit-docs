@@ -28,7 +28,7 @@ An application has a status, and so does each of its choices (each nursery or sc
 | **Not placed** | Matching found no place for any of the choices it reached. | Application processing |
 | **Placed** | A choice has a place, but the parent hasn't been told. | Application processing |
 | **Granted** | The council has confirmed the place, and the parent can be told. | Granted |
-| **Placement rejected** | The council refused the place, with reasons. | Not placed |
+| **Placement rejected** | The council refused the place. | Not placed |
 | **Marked as rejected** | Staff have decided to refuse, but the family hasn't been told through Admit. Use it when refusal letters go out another way. | Application processing |
 | **Withdrawn** | The parent or staff withdrew the application. Any place it held is free again. | Withdrawn |
 | **Reallocated** | The child moved into a new application during the year. This one is kept as a record and can't be changed. | Reallocated |
@@ -47,7 +47,7 @@ The status menu on a choice (in the [quick view](/staff/the-application-quick-vi
 | **Not matched** | Matching didn't match it. Withdrawing an application also sets every choice to this. |
 | **Waiting list** | No room this round. If your council uses ordered [waiting lists](/staff/waiting-lists/), the child has a position on that location's list. If not, the list is a pool, not a queue. |
 | **Marked as rejected** | Refused, but the parent hasn't been told through Admit. |
-| **Placement rejected** | Refused, with reasons the parent can see. See [Refusing a choice](/staff/refusing-a-choice/). |
+| **Placement rejected** | Refused. The parent can see any reasons given. See [Refusing a choice](/staff/refusing-a-choice/). |
 | **Reallocated** | Moved to another application. Can't be changed. |
 
 ### Takes up a space
