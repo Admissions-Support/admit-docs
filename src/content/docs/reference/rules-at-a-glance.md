@@ -86,6 +86,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | A parent or carer can withdraw an application until the school year's application deadline. After it, they ask the council. | Admit's rule |
+| A parent or carer can't withdraw an application once the child has a place. They ask the council. | Admit's rule |
 | Council staff can withdraw an application at any time. | Admit's rule |
 | Withdrawing frees the application's places. A withdrawn application can be sent again later. | Admit's rule |
 | An application closed because the child moved age group (reallocated) can't be withdrawn. | Admit's rule |
@@ -95,7 +96,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | Whether the council offers extra hours at all (**Buy extra nursery hours**). | Your council decides |
-| Which nurseries offer extra hours, for which school year, and from which date. | Your council decides |
+| Only council nurseries can offer extra hours, not partner providers or childminders. | Admit's rule |
+| Which council nurseries offer extra hours, for which school year, and from which date. | Your council decides |
 | The sessions and prices on offer, and any combination price for 2 sessions on the same day. | Your council decides |
 | A child needs a granted place for that school year before extra hours can be booked. | Admit's rule |
 | Extra hours can't be booked before the child's start date. | Admit's rule |
