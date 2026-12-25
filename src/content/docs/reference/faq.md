@@ -49,7 +49,7 @@ Admit doesn't show a position to parents and carers. Children waiting are ranked
 
 ### Can I change my application after I send it?
 
-Yes, while your council is taking changes. Open **Applications** and select **Update application**. Your council decides whether you can still change it after the deadline. After that, select **Ask for a change** to send the council a message. You can still add documents after the deadline.
+Yes, while your council is taking changes. Open **Applications** and select **Update application**. Your council decides whether you can still change it after the deadline, and can pause changes before then. When you can't change it, select **Ask for a change** to send the council a message. You can still add documents.
 
 ### Can someone else help with my child?
 

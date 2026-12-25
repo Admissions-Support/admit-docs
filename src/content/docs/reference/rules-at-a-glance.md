@@ -25,6 +25,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Parents and carers can't start an application for a school year that has ended. | Admit's rule |
 | The application deadline for each school year and intake. | Your council decides |
 | Whether families can still change an application after the deadline (**Freeze applications after deadline**). | Your council decides |
+| Whether to pause families' changes before the deadline, for a whole school year or one nursery intake. Families can still add documents, and withdraw until the deadline. | Your council decides |
 | An application started after the council first runs matching for that school year is flagged for staff. | Admit's rule |
 | A parent or carer can delete a draft application. Once it is sent, it can't be deleted, only withdrawn. | Admit's rule |
 | A parent or carer can only send an application when every required answer and document is there. Council staff can send one with answers missing. | Admit's rule |
@@ -44,7 +45,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | --- | --- |
 | An application has up to 3 choices, added in order. | Admit's rule |
 | Staff can add one prescribed choice, a place the family didn't choose. It doesn't count towards the 3. Families can't add one. | Admit's rule |
-| A choice that holds a place can't be removed, and a sent application must keep at least one choice. | Admit's rule |
+| A parent or carer can't remove a choice that holds a place. Council staff can, which frees the place. A granted place must have its status changed first. | Admit's rule |
+| A sent application must keep at least one of the family's own choices. | Admit's rule |
 | A split placement uses 2 settings, never more. | Admit's rule |
 | Which session types allow a split placement (**Enable split placements**), and the fewest days a child must spend at each setting. | Your council decides |
 
@@ -54,6 +56,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | --- | --- |
 | When matching runs, and for which choice (first, second or third). | Your council decides |
 | Only one matching run can happen at a time for a school year. | Admit's rule |
+| Whether a nursery matching run covers every cohort and intake, or only some. Applications it doesn't cover aren't changed. | Your council decides |
 | Within a run, children are placed in order of score. | Admit's rule |
 | What counts towards a child's score, and how much, for each application form. | Your council decides |
 | Whether a random tie-breaker (the ballot) separates children with the same score. It is off unless the council turns it on. | Your council decides |
@@ -79,7 +82,19 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | If the parent or carer changes something that affects the score of a moved-on application, it goes to the waiting list. | Admit's rule |
 | A child who turns 5 between the start of the school year in August and the end of February is marked as able to defer. | Admit's rule |
 | Whether any other child can defer. | Your council decides |
-| Admit checks nursery applications for possible duplicates every night at 3am. It skips granted, withdrawn and rejected ones. | Admit's rule |
+| Admit checks for possible duplicates every night at 3am, within nursery, primary and secondary. The dates of birth and first names must be the same or nearly the same. It skips withdrawn and rejected applications. | Admit's rule |
+| Council staff can move a nursery application to another school year while it is a draft, submitted or not placed, and no choice holds a place. | Admit's rule |
+
+## Moving to another nursery
+
+| Rule | Who decides |
+| --- | --- |
+| Only council staff can transfer a child with a granted nursery place to another nursery. | Admit's rule |
+| The move must be after the child's start date and inside the school year. | Admit's rule |
+| The new nursery holds the place from the day of the move. The child keeps the old place until then. | Admit's rule |
+| The child's funded hours for the year are shared between the 2 nurseries. A move doesn't add any. | Admit's rule |
+| Extra hours booked at the old nursery aren't cancelled by the move. | Admit's rule |
+| Whether the family is emailed about the move. Staff choose each time; it is off unless they turn it on. | Your council decides |
 
 ## Withdrawing
 
@@ -162,6 +177,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Nobody can change their own role, or suspend or delete their own account. | Admit's rule |
 | A parent or carer can't change the email of a trusted contact who has an account. Council staff who can manage users can, and the contact is then signed out everywhere. | Admit's rule |
 | Which nurseries and schools a member of staff can see. Staff with none set see them all. | Your council decides |
+| A link to confirm an email address works for a day. A link to set a new password works for 1 hour, once. | Admit's rule |
 | To claim a child the council added, a parent or carer gives the child's date of birth and postcode. Both must match the child's application. | Admit's rule |
 
 ## Trusted contacts
@@ -171,6 +187,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | A trusted contact helps with one child. They can be allowed to manage applications, book extra hours, or both. | Admit's rule |
 | Parents and carers add their own trusted contacts. Council staff can add them too. | Admit's rule |
 | A trusted contact can't add, change or remove other trusted contacts. | Admit's rule |
+| When staff move a child to another parent, whether the trusted contacts the first parent added lose their access. They do unless staff untick it. | Your council decides |
 
 ## Messages
 

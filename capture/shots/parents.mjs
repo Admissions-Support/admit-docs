@@ -3,9 +3,10 @@
 
 /** The tabs at the top of a parent page that pick which child it is about */
 async function chooseChild(page, name) {
-  const tabs = page.getByRole('tablist', { name: 'Choose a child' });
-  await tabs.getByRole('tab', { name }).click();
-  await tabs.getByRole('tab', { name, selected: true }).waitFor();
+  const list = page.getByRole('combobox', { name: 'Choose a child' });
+  await list.click();
+  await page.getByRole('option', { name }).click();
+  await list.filter({ hasText: name }).waitFor();
   // The page's title or its line under it names the child once their page has loaded
   await page.waitForFunction(
     (n) => (document.querySelector('main')?.innerText ?? '').slice(0, 400).match(new RegExp(`${n}’s|for ${n}\\.`)),
@@ -145,6 +146,8 @@ export const SHOTS = [
     as: 'parent:rahman',
     path: '/',
     viewport: 'phone',
+    // Putting the What's new card away leaves the page part way down
+    steps: (page) => page.evaluate(() => window.scrollTo(0, 0)),
   },
 
   // Add a child

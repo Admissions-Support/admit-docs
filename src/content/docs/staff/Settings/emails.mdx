@@ -14,7 +14,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 **Emails** lists every email Admit sends, with the wording the council uses. The council can change the wording of most of them. Admit adds the council's logo and footer to every email.
 
-![The Emails list, grouped into Applications and Bookings and payments, each email with what sends it and its subject](./img/emails-list.png)
+![The Emails list, starting with the Applications emails, each with what sends it and its subject](./img/emails-list.png)
 
 ## Before you start
 
@@ -24,13 +24,15 @@ You need a role that can see and change emails, such as **Admin** in some counci
 
 Each email says who it goes to and what sends it. They are grouped as on the screen:
 
-- **Applications**: **Application submitted**, **Unfinished application reminder**, **Document not accepted**, **Place granted**, **Place refused**, **Invite to apply for a school place**, **Application progressed**, **New application added**, **Invite parent to an application**, **Funding request**, **Funding request rejected** (to the council) and **Custom message** (the layout around a message staff write in **Message applicants**).
-- **Bookings and payments**: **Booking confirmation**, **Payment reminder**, **Payment received**, **Account statement**, **Session cancelled**, **Extra bookings summary** (to a nursery) and **Unmatched payment** (to council staff).
-- **Account and security**: **Welcome**, **Confirm email address**, **Password reset**, **Staff invitation** and **New message**. These are marked **View only**: they can't be changed.
+- **Applications**: **Application submitted**, **Unfinished application reminder**, **Document not accepted**, **Transfer arranged**, **School year changed**, **Place granted**, **Place refused**, **Invite to apply for a school place**, **Application progressed**, **New application added**, **Invite parent to an application**, **Funding request**, **Funding request rejected** (to the council) and **Custom message** (the layout around a message staff write in **Message applicants**).
+- **Bookings and payments**: **Booking confirmation**, **Basket hold expired**, **Payment reminder**, **Payment received**, **Account statement**, **Session cancelled**, **Extra bookings summary** (to a nursery) and **Unmatched payment** (to council staff).
+- **Account and security**: **Welcome**, **Confirm email address**, **Password reset**, **Staff invitation** and **New message**. These, and **Basket hold expired**, are marked **View only**: they can't be changed.
 
 ## When the application emails go
 
 - **Application submitted** goes to the parent or carer who sends an application. Nobody is emailed when staff submit one for a family.
+- **Transfer arranged** goes to the child's parents when staff arrange a move to another nursery and choose to email them. See [Transfer a child to another nursery](/staff/the-application-quick-view/#transfer-a-child-to-another-nursery).
+- **School year changed** goes to the child's parents when staff move a nursery application to another school year, unless staff choose not to email them. See [Move an application to another school year](/staff/children/#move-an-application-to-another-school-year).
 - **Document not accepted** goes to the child's parents when staff send a document back and choose to email them. It gives the reason staff wrote. See [Check the documents](/staff/the-application-quick-view/#check-the-documents).
 - **Unfinished application reminder** goes only if your council turns it on (below).
 - **Funding request rejected** goes to the council's contact email when a partner provider or childminder rejects a child's funded hours, even after accepting them. It names the child and the nursery, gives the nursery's reason and links to the application. If 2 nurseries share a child's week, each one that rejects sends its own email. If the council has no contact email, nothing is sent.
