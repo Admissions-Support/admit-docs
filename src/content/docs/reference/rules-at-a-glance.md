@@ -67,7 +67,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Whether a nursery or school sends every child to the waiting list instead of giving places (**Defer to waiting list**). | Your council decides |
 | Only council staff grant or refuse a place. Families can't change a choice's status. | Admit's rule |
 | Whether the family is emailed when staff grant or refuse a place. Staff choose each time; it is on unless they turn it off. | Your council decides |
-| When staff refuse a place, they choose the reasons from the list Admit gives. | Admit's rule |
+| When staff refuse a place, they choose an act, then one or more of the council's reasons under it. | Admit's rule |
+| The reasons staff choose from, for each stage and act ([Refusal reasons](/staff/settings/refusal-reasons/)). | Your council decides |
 | When every choice on an application is refused, whether Admit puts the first choice back on the waiting list (**Put refused applications on the waiting list**). It is off unless the council turns it on. | Your council decides |
 
 ## Moving on and deferring

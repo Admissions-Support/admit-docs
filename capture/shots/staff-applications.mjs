@@ -265,7 +265,9 @@ export const SHOTS = [
       await openQuickView(page, 'Leo Kowalska', 'Olivia Kowalska');
       await openChoiceStatusMenu(page);
       await page.getByRole('menuitemradio', { name: 'Placement rejected' }).click();
-      await page.getByText('Reasons for refusal').waitFor();
+      const reasons = page.getByRole('dialog', { name: 'Reasons for refusal' });
+      await reasons.getByRole('radio', { name: 'Standard' }).click();
+      await reasons.getByRole('checkbox').first().waitFor();
     },
   },
 
