@@ -80,5 +80,5 @@ A prescribed placement is a place the council offers that the parent didn't choo
 ## Rules
 
 - A child can have only one live application for each school year. Drafts and withdrawn applications don't count.
-- Parents can withdraw until the school year's application deadline. After it, they have to ask the council.
+- Parents can withdraw until the school year's application deadline, unless the child already has a place. After that, they have to ask the council.
 - For nursery choices, Admit checks there is still room before a choice can take up a space. For primary and secondary choices changed by hand, it doesn't: check the school's numbers first.
