@@ -223,12 +223,13 @@ Not seen on 13 December 2026, because the demo council can't show it:
 Not seen on 25 December 2026 (read in the code only):
 
 - Everything in the **Late December refresh** table above.
+- **Signing out when unused** (GA-358) has merged since the note below was written, so those pages match Admit again. Still not timed in the app.
 - **Baptism on a school upload**, and a choice allocated in the file with no room for it (bulk upload): no file was uploaded.
 - **What a trusted contact sees with only one kind of access** (trusted contacts): read in the API's rules, not signed in as one.
 
 Not seen on 16 December 2026 (read in the code only):
 
 - Everything in the **Mid-December refresh** table above.
-- **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). It has merged since, in admit-web #2341 and admit-backend #2551.
+- **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). Those pages are ahead of Admit: admit-web #2341 and admit-backend #2551 hadn't merged on 16 December.
 
 Left out on purpose: Welsh. Dev offers it to every council, but no live council does.
