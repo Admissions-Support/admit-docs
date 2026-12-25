@@ -185,5 +185,6 @@ Not seen on 16 December 2026 (read in the code only):
 
 - Everything in the **Mid-December refresh** table above.
 - **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). Those pages are ahead of Admit: admit-web #2341 and admit-backend #2551 hadn't merged on 16 December.
+- **Shared conversations** (messages, messaging, GA-7253): opening files in one, and that someone given access later sees it from the start. Both are checked in code and tests only, not yet on dev.
 
 Left out on purpose: Welsh. Dev offers it to every council, but no live council does.
