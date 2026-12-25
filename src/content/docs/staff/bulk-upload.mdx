@@ -77,7 +77,7 @@ The values must be in these forms:
 - UPRN, Eastings and Northings are optional.
 - **Choice allocated (1/2/3/P)** places the child at that choice, or at the prescribed school, if it has room. If it doesn't, that row comes back to fix and the others carry on.
 - Admit ignores the catchment columns and "Address is in Local Authority". It works these out from the address.
-- A row that says baptism is confirmed but not indicated comes back to fix.
+- A row that says Yes to baptism confirmed but No to baptism indicated comes back to fix.
 
 ## Children already in Admit
 
@@ -86,7 +86,7 @@ Admit adds the application to a child it already holds only when it is sure. Tha
 - the same SEEMiS number, name and date of birth
 - the same name and date of birth, and the same postcode or carer email
 
-When only the name and date of birth match, the row comes back to fix. It names the child and says: "Check it is the same child, then add the application by hand."
+When only the name and date of birth match, the row comes back to fix. It names the child and says: "Check it is the same child, then add the application by hand." Staff limited to some locations may not see the child's name. They are told to ask a colleague with council-wide access to check.
 
 If the child already has an application for that school year, the row is left out. The application they have is never changed.
 
@@ -124,4 +124,4 @@ Files uploaded before this list was added aren't shown.
 
 - One import runs at a time for each school year and stage. If someone else is importing, Admit says **An import is already running**.
 - An import that stops making progress for 15 minutes is marked as stopped.
-- Staff limited to their own nurseries can only upload applications for those nurseries. A row for another nursery comes back to fix.
+- Staff limited to their own nurseries or schools can only upload applications for those. A row that chooses another one comes back to fix.

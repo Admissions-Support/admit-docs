@@ -174,7 +174,7 @@ A check of every pull request merged into `develop` after the mid-December refre
 
 | What changed in Admit | Pages |
 | --- | --- |
-| Transfer a child to another nursery during the year (GA-7010, GA-7542) | The application quick view, statuses, applications lists, locations, emails, after you apply, home, partner provider guide, glossary, rules at a glance |
+| Transfer a child to another nursery during the year (GA-7010, GA-7542) | The application quick view, statuses, applications lists, locations, emails, after you apply, partner provider guide, glossary, rules at a glance |
 | Move a nursery application to another school year (GA-7009) | Children, emails, rules at a glance |
 | Freeze one intake, or the year, before the deadline (GA-7015) | School years, after you apply, rules at a glance, FAQ |
 | Match by cohort and intake, and past runs (GA-7015); the flexible step only fits in children with no place (GA-7753) | Matching and placing, rules at a glance |

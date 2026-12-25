@@ -33,7 +33,7 @@ Use **School year** at the top of the page. ELC lists use the nursery school yea
 | **Stage/start** (primary and secondary) | The year stage, such as Primary 1, and the start date |
 | **First choice**, **Second choice**, **Third choice** | The nursery or school, and that choice's status |
 | **Prescribed placement** | A place the council offered that the parent didn't choose |
-| **Transfer** (ELC) | Where the child is moving to, and when, if staff have [arranged a transfer](/staff/the-application-quick-view/#transfer-a-child-to-another-nursery) |
+| **Transfer** (ELC) | The nursery the child has moved to, or is moving to and when, if staff [transfer them](/staff/the-application-quick-view/#transfer-a-child-to-another-nursery) |
 | **Created at** | When the application was started |
 
 **Columns** adds more, such as **To do**, **Parent/carer**, **Notes**, **Additional needs**, **Home language**, **Current setting**, **Siblings** and **Last updated**. [Tables](/staff/tables/) explains how to show, hide and order them.
