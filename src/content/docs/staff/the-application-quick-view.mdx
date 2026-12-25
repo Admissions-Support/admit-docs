@@ -24,7 +24,7 @@ The quick view opens over an applications list when you select a row. It shows w
 
 At the top, the quick view lists what is still to do, grouped by whose move it is:
 
-- **Needs attention**: your move. For example **Confirm placement at** a matched nursery, **Grant or refuse placement at** a placed one, **Check 2 documents**, **Verify qualifying criteria evidence**, **Address couldn't be looked up**, **Resolve a suspected duplicate** or **Open message**. **Go to** takes you to the part of the quick view that deals with it, and **Open** opens the message.
+- **Needs attention**: your move. For example **Confirm placement at** a matched nursery, **Grant or refuse placement at** a placed one, **Check 2 documents**, **Complete the transfer to** a new nursery, **Verify qualifying criteria evidence**, **Address couldn't be looked up**, **Resolve a suspected duplicate** or **Open message**. **Go to** takes you to the part of the quick view that deals with it, and **Open** opens the message.
 - **Waiting on parent**: such as **Confirm the place at** a nursery, when the application was moved on from last year, or **Add** a document **again** after you sent it back.
 - **Waiting on partner provider**: a partner provider still has to approve the placement, or has rejected it.
 
@@ -89,6 +89,8 @@ Select **Address lookup** to see what was found, where the answers came from and
 
 </Steps>
 
+If the child already has a parent, the confirmation also has **Also remove trusted contacts added by this parent**, already ticked. [Children](/staff/children/#assign-a-child-to-a-parent) explains it.
+
 When the email has no account yet, **Send invitation** (or **Resend invitation**) emails them an invitation to take over the application.
 
 ## Choices
@@ -113,9 +115,49 @@ Refused choices, and the other choices once one is placed, fold down to one line
 
 Change what is wrong and select **Save score**. The application isn't changed, but matching scores the choice on your answers. Every change is logged. Where the address lookup gave the answer, the row says so, and **Use the lookup** goes back to it.
 
+### Remove a choice
+
+The quick view doesn't remove choices. Select **View application**, open **Placement preferences** and select **Remove** on the choice.
+
+- If the choice is matched, placed or reserved, Admit says removing it releases the place. Any choices after it move up. This can't be undone.
+- A **Granted** choice can't be removed until you change its status in the quick view. A **Transferred** one can't be removed at all.
+- A submitted application keeps at least one of the family's own choices.
+
 ### Prescribed placement
 
 A prescribed placement is a place the council offers that the parent didn't choose. Select **Add** under **Prescribed placement**, choose the nursery, childminder or school, then **Add prescribed choice**. [Start an application for a family](/staff/start-an-application-for-a-family/) has the rules.
+
+### Transfer a child to another nursery
+
+When a child with a granted nursery place moves to another nursery during the year, transfer them. Don't withdraw the application or start another. The child keeps one application and one yearly total of funded hours.
+
+<Steps>
+
+1. On the granted choice, select **Transfer**.
+
+2. In **Transfer to another nursery**, choose the nursery or childminder, then the sessions.
+
+3. Choose the **First day at the new nursery**. It must be after the child's first day where they are now, and inside the school year.
+
+4. Tick **Notify parents by email** to email them. It starts unticked. Parents see the move when they sign in either way.
+
+5. Select **Arrange transfer**.
+
+6. On or after the day the child moves, open the quick view again and select **Complete transfer**, then confirm. **Needs attention** reminds you.
+
+</Steps>
+
+![The Transfer to another nursery dialog, asking for the nursery or childminder, the first day there and whether to email parents](./img/the-application-quick-view-transfer.png)
+
+Until you complete it, the quick view shows **Transfer arranged** and the date. The new nursery holds the place from that date, and the child keeps the place they have. Nobody can change the choices or the start date until you complete or cancel the transfer. **Cancel transfer** gives the held place back, and doesn't email the parents.
+
+When you complete it:
+
+- The new nursery becomes **Granted**, and the old one **Transferred**, with the dates the child attended. This can't be undone.
+- Funded hours count at the old nursery up to the day before the move, and at the new one from that day.
+- Extra hours booked at the old nursery from the day of the move aren't cancelled. Admit lists them once, when you complete the transfer: check each one with the family.
+
+You can arrange a transfer only when the child has one granted choice with a start date, and no other choice is matched or placed. Staff limited to their own nurseries need access to both nurseries.
 
 ## Activity
 
@@ -143,5 +185,5 @@ Select the flag beside the child's name to flag the application, and again to un
 ## Rules
 
 - Staff whose role can't change applications see the quick view without the controls that change things.
-- Withdrawing frees any place the application held: every choice becomes **Not matched**.
+- Withdrawing frees any place the application held: every choice becomes **Not matched**, except a **Transferred** one, which stays as it is. A transfer that hasn't happened yet is dropped.
 - Parents can withdraw their own application until the school year's application deadline. After it, they have to ask the council. Staff can withdraw at any time.

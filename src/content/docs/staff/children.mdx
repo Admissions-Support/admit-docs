@@ -13,7 +13,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 ## Before you start
 
-- Every member of staff can open **All Children**.
+- **All Children** needs a role that can see applications.
 - A child's page needs a role that can change applications (see [Platform users](/staff/platform-users/)).
 
 ## All Children
@@ -33,6 +33,7 @@ import { Steps } from '@astrojs/starlight/components';
 - When your search and filters hide everyone, Admit suggests the one change that brings some children back.
 - **Filters** has **Needs attention**, **Stage**, **School year**, **Application status**, **Applied to**, **Choice status**, **Assigned**, **Baptised** and **Date of birth**.
 - **Export to CSV** downloads every child that matches your filters, not only the page on screen.
+- Staff limited to their own nurseries or schools see, and export, only the children with an application there.
 - **Add child** starts a new application with a new child. See [Start an application for a family](/staff/start-an-application-for-a-family/).
 
 ### Needs attention
@@ -62,9 +63,44 @@ Select a child's name to open their page. At the top, **Message parent** starts 
 | **Purchase Extra Hours** | Extra hours bookings, when the child has a granted nursery place |
 | **Logs** | Everything that happened, filtered by **All**, **Child**, **Application**, **Bookings** or **Funded hours** |
 
-On **Overview**, an address that hasn't been checked shows **Review address**.
+On **Overview**, an address that hasn't been checked shows **Review address**. Under **Source reviewed (optional)**, choose what you checked it against, such as **Council tax** or **Seen in person**, then select **Mark as reviewed**. This also marks the proof of address as verified on the child's current application. The source is kept in the log, and parents don't see it.
 
 **Logs** includes bookings, payments, refunds and credits, as well as application changes.
+
+### Correct a date of birth
+
+A new date of birth can put the child in a different cohort. Admit then changes the cohort and the ratio on their nursery application. If the date fits no cohort in the school year, Admit asks you to choose the **Cohort** and, for nursery, the **Ratio to use**. A place the child already holds keeps its ratio.
+
+### Move an application to another school year
+
+If a nursery application was started for the wrong year, move it instead of starting again.
+
+<Steps>
+
+1. On **Overview**, under **Applications**, open the application's menu (⋮) and select **Change school year**.
+
+2. In **Move to**, choose the school year. A year you can't choose says why.
+
+3. Check the **Cohort** and **Ratio to use**, then read **What changes**.
+
+4. Check **Choices**. Each session becomes the matching one in the new year. Where none matches, or more than one does, choose the session to use.
+
+5. **Email the parent about the new school year** is ticked. Untick it to move the application without the email.
+
+6. Select **Change school year**.
+
+</Steps>
+
+![The Change school year dialog for Layla's draft, with the new year chosen and what changes](./img/children-change-school-year.png)
+
+The application keeps its history, and the move is logged. A submitted application is scored again. A choice on a waiting list comes off it and goes back to **Scored**.
+
+You can move an application that is **Draft**, **Submitted** or **Not placed**. You can't move one while:
+
+- one of its choices holds a place, or the child has transferred from a nursery on it
+- the family has an open waiting list offer
+- the child already has another application for the new year
+- its application form isn't used for the new year
 
 ### Parents and trustees
 
@@ -74,20 +110,27 @@ The **Access** tab lists the parent and any trusted contacts, which the staff sc
 
 - **Update email**: changes the email address the person signs in with. For someone with an account, only staff who can manage users see this, such as **Admin**. The person is signed out everywhere and signs in with the new email. Check with them first: Admit doesn't ask them to confirm. Any staff can correct the email on an invitation nobody has accepted.
 - **Delegate access**: lets you act for the parent. See [Acting for a parent](/staff/acting-for-a-parent/)
-- **Reset MFA**: resets the person's two-factor authentication. Only staff who can suspend users see this, such as **Admin**
+- **Reset MFA**: signs the person out. They choose a new password, then set up two-factor authentication again. Only staff who can suspend users see this, such as **Admin**
 - **Manage trustee** (trusted contacts only): changes what they can do
 
 ## Assign a child to a parent
 
 A child belongs to one parent account. To assign one, use **Assigned to** in the application's [quick view](/staff/the-application-quick-view/#assign-the-application-to-a-parent).
 
-- If the email already has an account, the child moves to it straight away. The parent is emailed unless you untick it. Any other parent account loses the child; trusted contacts keep their access.
-- If the email has no account yet, nothing is sent. When someone signs up with that email, the child moves to their account. **Send invitation** emails them now.
+- If the email already has an account, the child moves to it straight away. The parent is emailed unless you untick it. Any other parent account loses the child.
+- **Also remove trusted contacts added by this parent** is ticked when the child already has a parent. Those contacts lose access to the child, and see why when they next sign in. Untick it to let them keep it. Trusted contacts the council added always stay.
+- If the email has no account yet, nothing is sent. **Send invitation** emails them now. They create an account, then claim the child with the child's date of birth and postcode.
 - Clearing the email unassigns the child.
 
 ## Possible duplicates
 
-Every night at 3am, Admit compares the council's nursery applications and flags pairs that look like the same child. It compares the home language, the address and postcode, the status, and the carers' names, emails and addresses. It doesn't compare the child's name or date of birth.
+Every night at 3am, Admit looks for children who may have 2 applications for the same school year. It compares nursery applications with nursery, primary with primary, and secondary with secondary.
+
+It flags 2 applications only when all of these are true:
+
+- The first names are alike.
+- The dates of birth are the same, or look like a typing slip: the day and month swapped, or one digit different.
+- Enough of the family's details match: the home language, the address and the carers' names and emails. A detail that is blank on either application isn't compared.
 
 When any child is flagged, **All Children** shows a button with the number of potential duplicates. Select it to list them.
 
@@ -130,5 +173,6 @@ If Admit says **These children can't be merged yet**, it gives the reason. Deal 
 
 ## Rules
 
-- Applications that are **Granted**, **Marked as rejected** or **Withdrawn** aren't checked for duplicates.
+- Applications that are **Marked as rejected** or **Withdrawn** aren't checked for duplicates. A new application is still compared with **Granted** ones, in case the child already has a place.
+- Once you say a match is **Not a duplicate**, Admit doesn't raise it again.
 - The matching result lists matched children who may be duplicates, or aren't linked to a parent. See [Matching and placing](/staff/matching-and-placing/).
