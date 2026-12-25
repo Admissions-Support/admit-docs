@@ -44,7 +44,7 @@ The status menu on a choice (in the [quick view](/staff/the-application-quick-vi
 | Status | What it means |
 | --- | --- |
 | **Scored** | Scored, and not matched yet. |
-| **Not matched** | Matching didn't match it. Withdrawing an application also sets every choice to this. |
+| **Not matched** | Matching didn't match it. Withdrawing an application also sets its choices to this, except a **Transferred** one. |
 | **Waiting list** | No room this round. If your council uses ordered [waiting lists](/staff/waiting-lists/), the child has a position on that location's list. If not, the list is a pool, not a queue. |
 | **Marked as rejected** | Refused, but the parent hasn't been told through Admit. |
 | **Placement rejected** | Refused, with reasons the parent can see. See [Refusing a choice](/staff/refusing-a-choice/). |
