@@ -81,7 +81,9 @@ Places and spaces left at each council nursery, now or after matching.
 
 **How to read it:** places come from the nursery's [resource groups](/staff/locations/#resource) in force on the matching date, or today. Places left are places minus children allocated. Amber means full, red means over.
 
-You can try out changes to a nursery's places in the expanded row. The row shows **Unpublished changes** until you select **Publish changes** or **Reset changes**. Publishing changes the nursery's places.
+If your role can run matching, such as **Admin**, you can try out changes to a nursery's places in the expanded row. The row shows **Unpublished changes** until you select **Publish changes** or **Reset changes**. Publishing changes the nursery's places.
+
+Other roles see the same figures but can't change them, and **Run report** is their only button to run it.
 
 :::caution[Run matching runs matching for real]
 With **Future**, **Run matching** runs matching for the school year and saves the result, as **Run matching** on the applications list does. It is not a preview. To see the figures without matching, select **Run without matching**.
