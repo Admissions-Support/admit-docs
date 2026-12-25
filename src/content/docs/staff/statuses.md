@@ -49,6 +49,7 @@ The status menu on a choice (in the [quick view](/staff/the-application-quick-vi
 | **Marked as rejected** | Refused, but the parent hasn't been told through Admit. |
 | **Placement rejected** | Refused, with reasons the parent can see. See [Refusing a choice](/staff/refusing-a-choice/). |
 | **Reallocated** | Moved to another application. Can't be changed. |
+| **Transferred** | The child had a place here, then moved to another nursery during the year. Kept as a record: it can't be changed or removed. See [Transfer a child to another nursery](/staff/the-application-quick-view/#transfer-a-child-to-another-nursery). |
 
 ### Takes up a space
 
@@ -69,7 +70,9 @@ A prescribed placement is a place the council offers that the parent didn't choo
 - **Placing a choice**: the parent's earlier choices go to **Waiting list**, and later ones go back to **Scored**. Any place they held is freed. With ordered [waiting lists](/staff/waiting-lists/), your council can keep only the first choice waiting.
 - **A waiting list offer**: the choice stays **Waiting list** while you contact the family. It becomes **Placed** if you accept for them, or **Not matched** if they decline.
 - **Taking a place away**: the application goes back to **Submitted** when a **Placed** or **Granted** choice moves to **Matched** or to a status that doesn't take up a space.
-- **Withdrawing**: every choice becomes **Not matched** and the application **Withdrawn**. A **Reallocated** application can't be withdrawn.
+- **Trying a choice again**: a **Not placed** application goes back to **Submitted** when staff set one of its choices to **Scored**.
+- **Transferring** a child to another nursery: the new nursery is **Reserved** from the day the child moves. When staff complete the transfer, it becomes **Granted** and the old one **Transferred**.
+- **Withdrawing**: every choice becomes **Not matched** and the application **Withdrawn**. A **Transferred** choice stays as it is, and a transfer that hasn't happened yet is dropped. A **Reallocated** application can't be withdrawn.
 - **Progressing** a child to the next school year: the new application starts as **Submitted**, with its first choice **Placed**. See [Acting on several applications](/staff/acting-on-several-applications/).
 
 ## Who is emailed

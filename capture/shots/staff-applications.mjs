@@ -318,7 +318,7 @@ export const SHOTS = [
     path: '/applications-primary',
     steps: async (page) => {
       await openNewApplicationMenu(page, 'Bulk upload');
-      await page.getByRole('dialog', { name: 'Upload applications' }).waitFor();
+      await page.getByRole('dialog', { name: 'Upload primary applications' }).waitFor();
     },
     crop: '[role="dialog"]',
   },

@@ -41,7 +41,7 @@ A check by council staff of something the family gave, such as their address or 
 
 ### Possible duplicate
 
-Two applications that look like the same child, from the name, date of birth and address. Admit checks nursery applications for these every night. Staff decide whether they are the same child.
+Two applications for the same school year that look like the same child, from the name, the date of birth and the family's details. Admit checks nursery, primary and secondary applications for these every night. Staff decide whether they are the same child.
 
 ## Places and matching
 
@@ -94,6 +94,10 @@ The family no longer wants the place, and the application has been withdrawn. It
 ### Reallocated
 
 An application closed because the child moved to a new age group during the school year. For example, a 2 year old turned 3. Their place carries on in a new application.
+
+### Transfer
+
+A child with a nursery place moves to another nursery during the year. The council arranges it on the child's one application. The choice they left becomes **Transferred**, and is kept as a record.
 
 ### Progression
 
@@ -249,7 +253,7 @@ Another adult a parent or carer lets help with one child, such as a grandparent.
 
 ### Claim
 
-When the council adds a child, it can invite a parent or carer by email to link the child to their account. To claim the child, the parent or carer gives the child's date of birth and postcode. This means only the right family can claim them.
+When the council adds a child, it can invite a parent or carer by email to link the child to their account. Signing up with the right email isn't enough. To claim the child, the parent or carer gives the child's date of birth and postcode. This means only the right family can claim them.
 
 ### Role
 

@@ -33,6 +33,7 @@ Use **School year** at the top of the page. ELC lists use the nursery school yea
 | **Stage/start** (primary and secondary) | The year stage, such as Primary 1, and the start date |
 | **First choice**, **Second choice**, **Third choice** | The nursery or school, and that choice's status |
 | **Prescribed placement** | A place the council offered that the parent didn't choose |
+| **Transfer** (ELC) | Where the child is moving to, and when, if staff have [arranged a transfer](/staff/the-application-quick-view/#transfer-a-child-to-another-nursery) |
 | **Created at** | When the application was started |
 
 **Columns** adds more, such as **To do**, **Parent/carer**, **Notes**, **Additional needs**, **Home language**, **Current setting**, **Siblings** and **Last updated**. [Tables](/staff/tables/) explains how to show, hide and order them.
@@ -67,6 +68,10 @@ Each list has **Filters**:
 **Supporting information** finds applications where it is **New**, **Important** or **Dismissed**. Where the council looks addresses up, **Address lookup** finds applications whose address couldn't be looked up.
 
 The search box finds an applicant by name. When your search and filters hide every application, Admit suggests the one change that brings some back.
+
+## Upload history
+
+Select **New application**, then **Upload history**, to see the files staff have uploaded to this list for the school year. **View applications** shows only the applications one file added. **Clear upload filter** brings the rest back. [Bulk upload](/staff/bulk-upload/#upload-history) explains it.
 
 ## Who sees what
 
