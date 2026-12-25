@@ -248,6 +248,7 @@ export const SHOTS = [
     as: 'admin',
     path: '/reporting/query-builder/new',
     steps: async (page) => {
+      await page.getByRole('tab', { name: 'Step by step' }).click();
       await page.getByRole('combobox', { name: 'Data source' }).click();
       await page.getByRole('option', { name: /^Applications/ }).first().click();
       await page.getByRole('button', { name: 'Save template' }).click();
