@@ -201,6 +201,18 @@ export const SHOTS = [
 
   // Statuses
   {
+    page: 'staff/the-application-quick-view',
+    name: 'transfer',
+    as: 'admin',
+    path: '/applications',
+    steps: async (page) => {
+      await openQuickView(page, 'Ruby Mackenzie', 'Tom Mackenzie');
+      await page.getByRole('button', { name: 'Transfer', exact: true }).click();
+      await page.getByRole('dialog', { name: 'Transfer to another nursery' }).waitFor();
+      await page.waitForTimeout(800);
+    },
+  },
+  {
     page: 'staff/statuses',
     name: 'choice-menu',
     as: 'admin',
@@ -224,6 +236,23 @@ export const SHOTS = [
       await page.getByRole('button', { name: 'Run matching' }).click();
       await page.getByRole('dialog', { name: 'Run matching' }).waitFor();
       await hideTestTools(page);
+    },
+    crop: '[role="dialog"]',
+  },
+  {
+    page: 'staff/matching-and-placing',
+    name: 'advanced',
+    as: 'admin',
+    path: '/applications',
+    steps: async (page) => {
+      await nextSchoolYear(page, 'Leo Kowalska');
+      await page.getByRole('button', { name: 'Run matching' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Run matching' });
+      await dialog.waitFor();
+      await hideTestTools(page);
+      await dialog.getByRole('button', { name: 'Advanced settings' }).click();
+      await dialog.getByText('All intakes').first().waitFor();
+      await page.waitForTimeout(800);
     },
     crop: '[role="dialog"]',
   },
@@ -311,17 +340,6 @@ export const SHOTS = [
     },
     crop: '[role="dialog"]',
   },
-  {
-    page: 'staff/bulk-upload',
-    name: 'school',
-    as: 'admin',
-    path: '/applications-primary',
-    steps: async (page) => {
-      await openNewApplicationMenu(page, 'Bulk upload');
-      await page.getByRole('dialog', { name: 'Upload primary applications' }).waitFor();
-    },
-    crop: '[role="dialog"]',
-  },
 
   // Start an application for a family
   {
@@ -386,6 +404,25 @@ export const SHOTS = [
       await page.getByRole('row').filter({ hasText: 'Kirsty Duncan' }).waitFor();
     },
     crop: 'main',
+  },
+
+  {
+    page: 'staff/children',
+    name: 'change-school-year',
+    as: 'admin',
+    path: '/children',
+    steps: async (page) => {
+      await openChild(page, 'Layla Al-Sayed', 'Mohammed Al-Sayed');
+      const row = page.getByRole('row').filter({ hasText: 'Draft' }).first();
+      await row.getByRole('button').last().click();
+      await page.getByRole('menuitem', { name: 'Change school year' }).click();
+      const dialog = page.getByRole('dialog', { name: 'Change school year' });
+      await dialog.getByRole('combobox', { name: 'Move to' }).click();
+      await page.getByRole('option', { name: /^Nursery 2026-27/ }).click();
+      await dialog.getByText('What changes').waitFor();
+      await page.waitForTimeout(800);
+    },
+    crop: '[role="dialog"]',
   },
 
   // Acting for a parent
