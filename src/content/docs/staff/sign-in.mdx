@@ -1,6 +1,6 @@
 ---
 title: Sign in and two-factor authentication
-description: How council staff accept an invitation, sign in with a password and a code, and reset a forgotten password.
+description: How council staff accept an invitation, sign in with a password and a code, change how they get their codes, and reset a forgotten password.
 audience: staff
 appRoutes: ["/auth/sign-in", "/auth/verify", "/auth/mfa-setup", "/auth/create-account", "/auth/forgotten-password", "/auth/reset-password", "/user-profile"]
 sidebar:
@@ -67,6 +67,24 @@ The first time you sign in, Admit asks how you want to get your code, on **Set u
 
 Follow the steps that open under your choice. If you choose an authenticator app, keep the phone: you need it every time you sign in.
 
+### Change how you get your codes
+
+Do this while you are signed in. If you are getting a new phone, do it before you give up the old one.
+
+<Steps>
+
+1. Select your name at the bottom of the sidebar, then your email address at the top of the menu. **Your Details** opens.
+
+2. Under **Two-factor authentication**, the way you use now is marked **In use**.
+   - To use another way, choose it.
+   - To move your authenticator app to a new phone, select **Set up again**.
+
+3. Follow the steps that open under the list. They are the same as the first time.
+
+</Steps>
+
+Admit says **Two-factor authentication updated.** You use the new way the next time you sign in. Codes from an app you replaced no longer work.
+
 ## Passwords
 
 Your password must have:
@@ -109,7 +127,7 @@ The link works for 1 hour, and only once. An old or used link shows **This link 
 - Admit signs you out after 30 minutes with no activity in any of your Admit tabs. This also applies if you close the browser and come back later. Your other devices stay signed in.
 - 2 minutes before, every Admit tab asks **Are you still there?** Select **Stay signed in** to carry on. If you don't answer, Admit signs you out and you lose any unsaved changes.
 - **Log out** signs you out on all your devices.
-- If you lose the phone or email you get codes on, ask an Admin to reset your two-factor authentication, from **Platform Users**.
+- If you can't get a code to sign in, because you lost the phone or email it goes to, ask an Admin to reset your two-factor authentication, from **Platform Users**.
 - Your role decides what you see. A change to your role applies straight away: refresh the page to see it.
 
 ## If something goes wrong
@@ -117,4 +135,5 @@ The link works for 1 hour, and only once. An old or used link shows **This link 
 - **Invalid invitation code**: the invitation expired (after 7 days) or was used. Ask for a new one.
 - **Are you still there?**: you haven't used Admit for nearly 30 minutes. Select **Stay signed in**.
 - **You're logged out on this device, but we couldn't log you out on your others**: sign in and log out again.
+- **Couldn't load the QR code**: select **Try again**.
 - **This link doesn't work**: the password reset link is over an hour old or was used. Ask for a new one.
