@@ -168,6 +168,53 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 
 - (none: answered 30 November 2026, see Decided)
 
+## Late December refresh (25 December 2026)
+
+A check of every pull request merged into `develop` after the mid-December refresh (admit-web up to `31bbd6545`, admit-backend up to `dfc02a914`): 73 and 105. The full list, with what each one changed, is on the pull request. Rules and labels were read in the code, and the screens listed under Screenshots were seen in the app. No page had every step done, so none has a new `lastVerified`.
+
+| What changed in Admit | Pages |
+| --- | --- |
+| Transfer a child to another nursery during the year (GA-7010, GA-7542) | The application quick view, statuses, applications lists, locations, emails, after you apply, partner provider guide, glossary, rules at a glance |
+| Move a nursery application to another school year (GA-7009) | Children, emails, rules at a glance |
+| Freeze one intake, or the year, before the deadline (GA-7015) | School years, after you apply, rules at a glance, FAQ |
+| Match by cohort and intake, and past runs (GA-7015); the flexible step only fits in children with no place (GA-7753) | Matching and placing, rules at a glance |
+| Remove a choice that holds a place (GA-7038); Not placed goes back to Submitted | The application quick view, statuses, rules at a glance |
+| Primary and secondary uploads use the nursery steps, and Upload history (GA-7023, GA-7024, GA-7027) | Bulk upload (rewritten), applications lists |
+| Signing up doesn't give a parent the child: they claim it (GA-7018, GA-7106) | Bulk upload, children, glossary |
+| Trusted contacts when a child changes parent, and what each kind of access shows (GA-7106, GA-7108) | Children, the application quick view, trusted contacts, rules at a glance |
+| Duplicates: all stages, date of birth and first name, granted places (GA-483, GA-7016, GA-7537) | Children, glossary, rules at a glance |
+| A new date of birth asks for the ratio (GA-6992); where an address was checked | Children |
+| Who can open Settings, forms, areas, All Children and the Funded Hours Report (GA-7254, GA-7255, GA-7107) | Platform users, application forms, location grouping, children, reports, locations |
+| Staff limited to some locations see only what belongs there (GA-7107, GA-7239) | Platform users, messaging, children, bulk upload, reports |
+| Extra Question Answers report (GA-7012); at least one column in Query Builder (GA-7747) | Reports, Query Builder |
+| Full and over capacity, and session types in use (GA-7030, GA-7521) | Locations, start an application for a family |
+| Confirmation and reset links, and an account at another council (GA-7106, GA-7524, GA-7659) | Create an account, sign in, rules at a glance |
+| Parents open **Your account** and **Log out** from one menu (GA-7562); **What you can do next** | Home, your account, create an account, two-factor authentication |
+
+Waiting on another pull request, so the lines don't clash:
+
+- **Platform users**: Reset MFA also makes the person choose a new password (GA-7221). #26 changes that line. Add it once #26 has merged.
+- **Reports**: nothing about who can try out changes in Capacity Planning. #21 has it.
+
+### Screenshots
+
+Retaken on 25 December against the demo council, on admit-web `31bbd6545`. These are done, so ignore them in the mid-December list above:
+
+- **Home**: both. **After you apply**: all four. **Apply for a place**: `steps`.
+- **Applications lists**: both. **The application quick view**: `leo`, and a new `transfer`. **Children**: `list`, and a new `change-school-year`. **Matching and placing**: `run-matching`, and a new `advanced`. **Waiting lists**: the council's, a location's, `why-here` and `accept`.
+- **Locations**: `resources`. **Reports**: `list`. **School years**: `intake`. **Emails**: `list`.
+
+`bulk-upload-school` was removed: all three lists use the same dialog. Choosing a child in the capture script now uses the list, not tabs.
+
+Still to take:
+
+- **Your child's details**: `page`. The step that chooses a child worked for the other pages, but not for this one.
+- **Waiting lists**: a new one of **Children**.
+- **Apply for a place**: **Check your answers**. **Create an account**: `form`. **Application forms**: **Documents** and **Help with each question**. **The application quick view**: **Documents**.
+- **Messages** and **Messaging**: after #25 has merged.
+- The demo council has nothing to show for these yet: **Upload history** and a checked upload file, **Transfer arranged** and a parent's view of a move, **Past runs**, frozen applications as a parent sees them, and the **Extra Question Answers** report.
+- **Query Builder**: `results` (**Columns** is in the table's toolbar; it needs **Step by step** first, see #23). **Book extra hours** and **Cancel extra hours**: the status and **Cancel** moved on each booking. **Extra hours** (staff) and the other reports: look for changed colours.
+
 ## Unconfirmed
 
 Anything written from the code or the changelog but not yet seen in the app. Clear each item before release.
@@ -180,6 +227,13 @@ Not seen on 13 December 2026, because the demo council can't show it:
 - **Sign in with mygovscot myaccount** (create an account, your account, two-factor authentication): no council has it on yet.
 - **Bulk upload's "things to check before you import"** (bulk upload): no file was uploaded.
 - **There's no way to pay online yet** and ePay Capita's nightly payments (pay for extra hours, rules at a glance).
+
+Not seen on 25 December 2026 (read in the code only):
+
+- Everything in the **Late December refresh** table above, except the screens listed under its Screenshots.
+- **Signing out when unused** (GA-358) has merged since the note below was written, so those pages match Admit again. Still not timed in the app.
+- **Baptism on a school upload**, and a choice allocated in the file with no room for it (bulk upload): no file was uploaded.
+- **What a trusted contact sees with only one kind of access** (trusted contacts): read in the API's rules, not signed in as one.
 
 Not seen on 16 December 2026 (read in the code only):
 

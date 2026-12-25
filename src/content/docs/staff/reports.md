@@ -17,6 +17,7 @@ appRoutes:
   - /reporting/performance
   - /reporting/applications-by-school
   - /reporting/decision-analysis
+  - /reporting/extra-question-answers
 sidebar:
   order: 65
 lastVerified: 2026-11-30
@@ -99,7 +100,7 @@ First-choice demand for each nursery on a chosen date.
 
 ### Funded Hours Report
 
-Each child's funded hours at a partner provider, by term.
+Each child's funded hours at a partner provider, by term. You need a role that can change applications as well as run reports.
 
 **Options:** **Location** (a partner provider) and **School year**.
 
@@ -202,3 +203,15 @@ One school's granted and refused requests, by catchment and siblings.
 **What it shows:** **Accepted** and **Refused**, each split by catchment and by siblings at the school. For a secondary school, also by baptism and by attending an associated primary school.
 
 **How to read it:** accepted means the application is granted. Refused means the placement was rejected.
+
+## Reports for every stage
+
+### Extra Question Answers
+
+The answers families gave to the council's own questions on one application form.
+
+**Options:** **Application form**, **School year** and **Application status**. Every status except draft and withdrawn is chosen to start with.
+
+**What it shows:** a row for each application, and a column for each of the form's extra questions.
+
+**How to read it:** draft and withdrawn applications are left out unless you add them. If a question was taken off the form after families answered it, its answers show as **Removed question 1**, and so on. Staff limited to some locations see only the applications there.

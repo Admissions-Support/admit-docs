@@ -6,6 +6,8 @@ written so an agent can follow it on its own; it will become a skill. Read `AGEN
 
 Status of each part: **Ready** works today. **Building** is in progress (see the plan in `plans/`).
 
+**The rule:** a pull request that changes what people see in Admit, or a rule they follow, brings its docs change with it. Open the docs pull request into `develop` at the same time, and link the two. The cycle below catches what was missed.
+
 ## What you need
 
 - Node 24 (`.nvmrc`), and `npm ci` in this repo.
@@ -110,9 +112,12 @@ Admit does when a role changes.
 ### 1. Find what changed
 
 - The release's pull requests and Admit's What's new content
-  (`src/components/whats-new/whats-new-content.tsx` in admit-web) say what changed for people.
+  (`src/locales/en/whatsNew.json` in admit-web, with its releases in
+  `src/components/whats-new/releases.json`) say what changed for people.
 - Each page lists the Admit pages it describes in `appRoutes`. A change to one of those routes
-  means the page needs checking. (A script that lists the pages a release touched: Building.)
+  means the page needs checking. In admit-web, this lists the pages a release may have touched:
+  `node scripts/docs-impact.mjs --base <branch or commit> --docs ../admit-docs`. It matches screens,
+  not rules, so read the backend's pull requests as well.
 - Make a plan in `plans/` with a row per page: New, Rewrite, Draft or Done, like
   `plans/2026-12-docs-update.md`.
 
