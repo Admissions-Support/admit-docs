@@ -159,7 +159,7 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 
 - **Apply for a place**: `steps` and `phone` show the old step list and **Back to home**. `before-you-submit` was removed; take one of **Check your answers** in its place.
 - **After you apply**: `processing`, `granted`. **Home**: `home-page`, `home-phone`. **Your child's details**: `page`. They show the old way to switch child.
-- **Messages** and **Messaging**: the conversation, and the new message form. **Create an account**: `form` (the old password rules).
+- **Messages** and **Messaging**: the conversation, and the new message form (with **Who can see this conversation?**, GA-7253). **Create an account**: `form` (the old password rules).
 - **Waiting lists**: all of them, and a new one of **Children**.
 - **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
 - **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.

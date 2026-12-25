@@ -178,6 +178,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | --- | --- |
 | A parent or carer can reply to a closed conversation. It stays closed, and the admissions team still sees the reply. | Admit's rule |
 | Families see the council's name on replies, never the name of the member of staff. They see changes of status, and no other changes. | Admit's rule |
+| A parent or carer who starts a conversation about one child chooses who sees it: them and the council, or everyone with access to that child too, who can all reply. The choice can't be changed. | Admit's rule |
 
 ## Council set-up
 
