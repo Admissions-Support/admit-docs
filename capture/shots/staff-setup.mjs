@@ -73,7 +73,18 @@ export const SHOTS = [
     name: 'overview',
     as: 'admin',
     path: '/locations',
-    steps: (page) => openLocation(page, 'Meadowbank Nursery'),
+    steps: (page) => openLocation(page, 'Riverside Early Learning Centre'),
+    crop: 'main',
+  },
+  {
+    page: 'staff/locations',
+    name: 'capacity',
+    as: 'admin',
+    path: '/locations',
+    steps: async (page) => {
+      await openLocation(page, 'Meadowbank Nursery', 'Capacity');
+      await page.getByText('Max physical capacity').first().waitFor();
+    },
     crop: 'main',
   },
   {
@@ -180,7 +191,7 @@ export const SHOTS = [
     path: '/messaging',
     steps: async (page) => {
       await openRow(page, "Finn's place on the waiting list");
-      await page.getByRole('heading', { level: 1, name: 'View message' }).waitFor();
+      await page.getByRole('heading', { level: 1, name: /Finn's place on the waiting list/ }).waitFor();
     },
     crop: 'main',
   },
@@ -226,7 +237,11 @@ export const SHOTS = [
     name: 'results',
     as: 'admin',
     path: '/reporting',
+    viewport: 'tall', // the heading and every result in one picture
     steps: async (page) => {
+      // The sentence is a beta that is off in production: switched off in this shot's browser too
+      await page.evaluate(() => localStorage.setItem('admit-beta-features', '{"reportSentence":false}'));
+      await page.reload();
       await page.getByRole('button', { name: 'Launch query builder' }).or(page.getByRole('link', { name: 'Launch query builder' })).first().click();
       await page.getByRole('heading', { level: 1, name: 'Query Builder' }).waitFor();
       await page.getByRole('combobox', { name: 'Data source' }).click();
@@ -239,6 +254,10 @@ export const SHOTS = [
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: /Run query/ }).click();
       await page.getByRole('columnheader', { name: 'Child first name' }).waitFor({ timeout: 30_000 });
+      // Running the query scrolls down to the results: back to the top, from the page's empty margin
+      await page.mouse.move(264, 500);
+      await page.mouse.wheel(0, -2000);
+      await page.waitForTimeout(500);
     },
     crop: 'main',
   },
@@ -300,6 +319,20 @@ export const SHOTS = [
   },
   {
     page: 'staff/waiting-lists',
+    name: 'children',
+    as: 'admin',
+    path: '/waiting-lists',
+    settings: ['orderedWaitingLists'],
+    steps: async (page) => {
+      await waitingListYear(page, 'Meadowbank Nursery');
+      await tab(page, 'Children').click();
+      await page.getByRole('row').filter({ hasText: 'Finn Kelly' }).first().waitFor();
+      await page.waitForTimeout(800);
+    },
+    crop: 'main',
+  },
+  {
+    page: 'staff/waiting-lists',
     name: 'location',
     as: 'admin',
     path: '/waiting-lists',
@@ -339,7 +372,8 @@ export const SHOTS = [
     after: async (page) => {
       await openMeadowbankWaitingList(page);
       const finn = page.getByRole('row').filter({ hasText: 'Finn Kelly' });
-      await finn.getByRole('button', { name: 'Cancel offer' }).click();
+      await finn.getByRole('button', { name: /^Open actions menu for/ }).click();
+      await page.getByRole('menuitem', { name: 'Cancel offer' }).click();
       await finn.getByRole('button', { name: 'Offer place' }).waitFor();
     },
     crop: ':is([role=dialog], [role=alertdialog])',
@@ -361,11 +395,14 @@ export const SHOTS = [
     name: 'switches',
     as: 'admin',
     path: '/settings/organisation-details',
-    settings: ['orderedWaitingLists'],
     steps: async (page) => {
       const first = page.getByRole('switch', { name: /Buy extra nursery hours/i });
       await first.waitFor();
       await first.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      // Down to the top of the page, so the notice periods below it show too. Scrolling with the
+      // wheel moves the page's own content only; block: 'start' also pushes its top bar away.
+      await page.mouse.move(500, 400);
+      await page.mouse.wheel(0, 300);
       await page.waitForTimeout(500);
     },
   },
@@ -470,6 +507,33 @@ export const SHOTS = [
     name: 'list',
     as: 'admin',
     path: '/settings/application-templates',
+    crop: 'main',
+  },
+  {
+    page: 'staff/Settings/application-forms',
+    name: 'help',
+    as: 'admin',
+    path: '/settings/application-templates',
+    steps: async (page) => {
+      await openRow(page, 'Nursery application');
+      await tab(page, 'Questions').click();
+      await page.getByText('Help with each question').first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(500);
+    },
+    crop: 'main',
+  },
+  {
+    page: 'staff/Settings/application-forms',
+    name: 'documents',
+    as: 'admin',
+    path: '/settings/application-templates',
+    steps: async (page) => {
+      await openRow(page, 'Nursery application');
+      await tab(page, 'Questions').click();
+      await page.getByRole('navigation', { name: 'Question categories' }).getByRole('button', { name: 'Documents' }).click();
+      await page.getByRole('radiogroup', { name: 'Proof of address' }).waitFor();
+      await page.waitForTimeout(500);
+    },
     crop: 'main',
   },
   {

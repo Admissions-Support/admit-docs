@@ -157,13 +157,7 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 
 ### Screenshots to retake
 
-- **Apply for a place**: `steps` and `phone` show the old step list and **Back to home**. `before-you-submit` was removed; take one of **Check your answers** in its place.
-- **After you apply**: `processing`, `granted`. **Home**: `home-page`, `home-phone`. **Your child's details**: `page`. They show the old way to switch child.
-- **Messages** and **Messaging**: the conversation, and the new message form (with **Who can see this conversation?**, GA-7253). **Create an account**: `form` (the old password rules).
-- **Waiting lists**: all of them, and a new one of **Children**.
-- **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
-- **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.
-- **Refusal reasons**: `list`, a new one. **Refusing a choice**: `reasons` was removed, as it showed the old dialog. Take both once dev has admit-web #2514, then add them to the pages.
+All done: retaken on 25 and 27 December 2026. See [Screenshots](#screenshots) under the late December refresh.
 
 ## Refusal reasons (25 December 2026, GA-7013)
 
@@ -211,14 +205,21 @@ Retaken on 25 December against the demo council, on admit-web `31bbd6545`. These
 
 `bulk-upload-school` was removed: all three lists use the same dialog. Choosing a child in the capture script now uses the list, not tabs.
 
+The whole capture was run again on 27 December 2026, on admit-web `1da5a98cd`, and every picture that had changed was looked at and kept. Pictures that differed only in dates or a faint shade were left as they were. New ones that day:
+
+- **Apply for a place**: `check-your-answers`. **The application quick view**: `documents`. **Refusing a choice**: `reasons`.
+- **Waiting lists**: `children`. **Locations**: `capacity`.
+- **Refusal reasons**: `list`. **Application forms**: `help` and `documents`.
+
+Two shots work around something:
+
+- **Locations** `overview` shows Riverside Early Learning Centre. Meadowbank's **Area** has a group left over from a check ("Verify area…"). **Location grouping** doesn't show it.
+- **Query Builder** `results` is taken with the sentence builder switched off. It is a beta that councils don't have, so the page keeps **Step 1** and **Step 2**.
+
 Still to take:
 
-- **Your child's details**: `page`. The step that chooses a child worked for the other pages, but not for this one.
-- **Waiting lists**: a new one of **Children**, and `location` again: its rows now have one button and a menu (admit-web #2535).
-- **Apply for a place**: **Check your answers**. **Create an account**: `form`. **Application forms**: **Documents** and **Help with each question**. **The application quick view**: **Documents**.
-- **Messages** and **Messaging**: after #25 has merged.
+- **Query Builder**: `save-template`. #23 changes that dialog, its picture and its words.
 - The demo council has nothing to show for these yet: **Upload history** and a checked upload file, **Transfer arranged** and a parent's view of a move, **Past runs**, frozen applications as a parent sees them, and the **Extra Question Answers** report.
-- **Query Builder**: `results` (**Columns** is in the table's toolbar; it needs **Step by step** first, see #23). **Book extra hours** and **Cancel extra hours**: the status and **Cancel** moved on each booking. **Extra hours** (staff) and the other reports: look for changed colours.
 
 ## Unconfirmed
 

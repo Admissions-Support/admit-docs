@@ -18,7 +18,7 @@ A shot is an object:
   after     optional: async (page) => { ... } puts back anything the steps saved, once the
             shot is taken, or has failed
   crop      optional: a selector to crop to; the whole window when left out
-  viewport  'desktop' (default, 1440 × 900) or 'phone' (390 × 844)
+  viewport  'desktop' (default, 1440 × 900), 'tall' (1440 × 1040) or 'phone' (390 × 844)
   settings  optional: council settings the screen needs on, such as ['orderedWaitingLists'] or
             ['bookingHold'] (see capture/council-settings.mjs). The run switches them on in the
             demo council for that shot only, then puts them back
@@ -32,6 +32,9 @@ live council offers it yet. When one does, take `englishOnly` out of `capture/ru
 
 Two capture runs can go at once (for two sections): give each its own port,
 `ADMIT_WEB_PORT=8092 npm run capture -- staff/`.
+
+To take the shots in parts without building Admit each time, build it on the first run and add
+`ADMIT_WEB_BUILD=reuse` to the later ones. Leave it off after updating the admit-web checkout.
 
 `ADMIT_API_URL=http://localhost:<port>` points the app and the scripts at an admit-backend running on
 this machine with dev's settings (same database, same accounts), for checking a backend change dev
