@@ -6,7 +6,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { API_URL, DEMO, DEV } from '../config.mjs';
+import { API_URL, DEMO, DEV, SENTRY_DSN } from '../config.mjs';
 import { checkApiReadsDev } from './api.mjs';
 import { ssm } from './secrets.mjs';
 
@@ -47,9 +47,7 @@ async function webEnv() {
     VITE_DASHBOARD: 'admin',
     VITE_REDIRECT_SIGN_IN_URL: `${PARENT_URL}/auth/sign-in`,
     VITE_APPLICATIONS_PATH: 'applications',
-    // Reports nothing, unless a journey reads the reports itself and sets an address that doesn't
-    // exist. Never a real one: a local run must not reach our Sentry project
-    VITE_SENTRY_DSN: process.env.VITE_SENTRY_DSN ?? '',
+    VITE_SENTRY_DSN: SENTRY_DSN,
   };
 }
 
