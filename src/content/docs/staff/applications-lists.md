@@ -48,7 +48,7 @@ Each mark has its own icon. Hover over one to see what it means:
 
 - A speech bubble: the parent wrote **Supporting information**. It is blue for new, red for important and grey for dismissed. See [Supporting information](/staff/the-application-quick-view/#supporting-information).
 - **Address needs reviewing**, **Moving to area** and **Looked after**. Looked after means a child who is looked after because of a court decision or children's hearing.
-- A red flag: **Flagged**. Staff flag an application from its quick view. Admit also flags an application submitted after matching has first run for its school year. It flags a primary or secondary application when the child has additional support needs.
+- A red flag: **Flagged**. Staff flag an application from its quick view. Admit also flags an application submitted after matching has first run for its school year. It flags a primary or secondary application when its form is saved with additional support needs, but not one added by bulk upload.
 - An arrow: the child has been progressed to another school year, such as **Progressed to "Nursery 2027-28"**.
 
 To see the marks in words, turn on **Choice days and times** (ELC) or **Choice details** (primary and secondary) in **Layout**.
