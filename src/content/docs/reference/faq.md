@@ -65,7 +65,7 @@ It becomes credit for your child. Admit uses the credit to pay for their next bo
 
 ### Can I withdraw my application?
 
-Yes, until your council's application deadline. After the deadline, send the council a message and ask them to withdraw it.
+Yes, until your council's application deadline, unless your child already has a place. After that, send the council a message and ask them to withdraw it.
 
 ### Can I cancel extra hours?
 
