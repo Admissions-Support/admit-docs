@@ -10,7 +10,7 @@ lastVerified: 2026-11-30
 
 The **Overview** is the first page you see after you sign in. It counts what is waiting for you, lists the work where the next move is yours, and shows the dates coming up. Select **Overview** in the sidebar to come back to it.
 
-![The Overview with At a glance figures, Needs attention, Your conversations and Coming up](./img/overview-page.png)
+![The Overview with At a glance figures, Needs attention and Your conversations](./img/overview-page.png)
 
 ## The opening line
 

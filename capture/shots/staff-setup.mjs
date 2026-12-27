@@ -237,6 +237,7 @@ export const SHOTS = [
     name: 'results',
     as: 'admin',
     path: '/reporting',
+    viewport: 'tall', // the heading and every result in one picture
     steps: async (page) => {
       // The sentence is a beta that is off in production: switched off in this shot's browser too
       await page.evaluate(() => localStorage.setItem('admit-beta-features', '{"reportSentence":false}'));
@@ -253,6 +254,10 @@ export const SHOTS = [
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: /Run query/ }).click();
       await page.getByRole('columnheader', { name: 'Child first name' }).waitFor({ timeout: 30_000 });
+      // Running the query scrolls down to the results: back to the top, from the page's empty margin
+      await page.mouse.move(264, 500);
+      await page.mouse.wheel(0, -2000);
+      await page.waitForTimeout(500);
     },
     crop: 'main',
   },
@@ -390,7 +395,6 @@ export const SHOTS = [
     name: 'switches',
     as: 'admin',
     path: '/settings/organisation-details',
-    settings: ['orderedWaitingLists'],
     steps: async (page) => {
       const first = page.getByRole('switch', { name: /Buy extra nursery hours/i });
       await first.waitFor();

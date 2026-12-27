@@ -95,6 +95,9 @@ export const SHOTS = [
       await page.getByRole('button', { name: 'Create an account with email' }).click();
       await page.getByRole('heading', { name: 'Create an account', exact: true }).waitFor();
       await page.getByRole('heading', { name: 'Create an account', exact: true }).scrollIntoViewIfNeeded();
+      // Cloudflare draws Verify you are human in a frame of its own, and its tick box comes last
+      await page.locator('[name="cf-turnstile-response"]').waitFor({ state: 'attached' });
+      await page.waitForTimeout(4_000);
     },
   },
 

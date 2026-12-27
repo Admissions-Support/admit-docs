@@ -18,7 +18,7 @@ A shot is an object:
   after     optional: async (page) => { ... } puts back anything the steps saved, once the
             shot is taken, or has failed
   crop      optional: a selector to crop to; the whole window when left out
-  viewport  'desktop' (default, 1440 × 900) or 'phone' (390 × 844)
+  viewport  'desktop' (default, 1440 × 900), 'tall' (1440 × 1040) or 'phone' (390 × 844)
   settings  optional: council settings the screen needs on, such as ['orderedWaitingLists'] or
             ['bookingHold'] (see capture/council-settings.mjs). The run switches them on in the
             demo council for that shot only, then puts them back
