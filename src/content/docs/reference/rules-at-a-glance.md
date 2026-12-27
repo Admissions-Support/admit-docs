@@ -36,6 +36,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | When reminders are on, they go 3 days after the parent's last change and 7 days before the deadline, once each. | Admit's rule |
 | A child's date of birth can't be changed once they have been matched to a place. | Admit's rule |
 | A primary or secondary application can't be sent without a year stage. | Admit's rule |
+| A school place can't be given while the application has no year stage. | Admit's rule |
 | The year stage can't be changed while one of the application's choices holds a place. | Admit's rule |
 | The questions on the application form. | Your council decides |
 
@@ -70,7 +71,8 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Whether a nursery or school sends every child to the waiting list instead of giving places (**Defer to waiting list**). | Your council decides |
 | Only council staff grant or refuse a place. Families can't change a choice's status. | Admit's rule |
 | Whether the family is emailed when staff grant or refuse a place. Staff choose each time; it is on unless they turn it off. | Your council decides |
-| When staff refuse a place, they choose the reasons from the list Admit gives. | Admit's rule |
+| When staff refuse a place, they can tick the council's reasons for it, all under one act. They can also refuse without giving a reason. | Admit's rule |
+| The reasons staff choose from, for each stage and act ([Refusal reasons](/staff/settings/refusal-reasons/)). | Your council decides |
 | When every choice on an application is refused, whether Admit puts the first choice back on the waiting list (**Put refused applications on the waiting list**). It is off unless the council turns it on. | Your council decides |
 
 ## Moving on and deferring
@@ -195,6 +197,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | --- | --- |
 | A parent or carer can reply to a closed conversation. It stays closed, and the admissions team still sees the reply. | Admit's rule |
 | Families see the council's name on replies, never the name of the member of staff. They see changes of status, and no other changes. | Admit's rule |
+| A parent or carer who starts a conversation about one child chooses who sees it: them and the council, or everyone with access to that child too, who can all reply. The choice can't be changed. | Admit's rule |
 
 ## Council set-up
 

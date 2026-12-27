@@ -70,14 +70,34 @@ export const DEV = Object.freeze({
  */
 export const API_URL = apiUrl(process.env.ADMIT_API_URL);
 
+function isThisMachine(host) {
+  return ['localhost', '127.0.0.1'].includes(host);
+}
+
 function apiUrl(override) {
   if (!override) return DEV.apiUrl;
   const url = new URL(override);
-  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname) && url.port;
+  const local = url.protocol === 'http:' && isThisMachine(url.hostname) && url.port;
   if (!local || url.pathname !== '/') {
     throw new Error(`ADMIT_API_URL must be an API on this machine, such as http://localhost:3120, not ${override}`);
   }
   return url.origin;
+}
+
+/**
+ * Where the local web app reports errors: nowhere, unless VITE_SENTRY_DSN names a stand-in on this
+ * machine or a host that can't exist. A real one would send a demo run's errors to our Sentry project.
+ */
+export const SENTRY_DSN = sentryDsn(process.env.VITE_SENTRY_DSN);
+
+function sentryDsn(override) {
+  if (!override) return '';
+  const host = URL.parse(override)?.hostname;
+  if (!host || !(isThisMachine(host) || /\.(invalid|test|localhost)$/.test(host))) {
+    // Without the address itself, which holds a key
+    throw new Error(`VITE_SENTRY_DSN must be on this machine, or end in .invalid, .test or .localhost: ${host || 'it has no host'}. Unset it to report nothing`);
+  }
+  return override;
 }
 
 /** 1Password: sign-ins for every demo account, and the test mailbox's token */

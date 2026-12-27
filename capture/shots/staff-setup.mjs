@@ -493,6 +493,13 @@ export const SHOTS = [
     crop: 'main',
   },
   {
+    page: 'staff/Settings/refusal-reasons',
+    name: 'list',
+    as: 'admin',
+    path: '/settings/refusal-reasons',
+    crop: 'main',
+  },
+  {
     page: 'staff/Settings/emails',
     name: 'list',
     as: 'admin',

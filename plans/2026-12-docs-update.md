@@ -78,7 +78,7 @@ Written to parents ("you"), in the plainest English on the site, for staff to sh
 | Query Builder | Building, running, saving and exporting a query | Done |
 | Waiting lists | Ordered waiting lists: ranking, offering a place (`/waiting-lists`, each location's **Waiting List** tab) | Done |
 | Platform users | Inviting staff, roles (`/platform-users/*`). User groups are gone | Done |
-| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails (`/settings/*`) | Done |
+| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails, refusal reasons (`/settings/*`) | Done |
 
 ### Partner providers
 
@@ -159,10 +159,15 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 
 - **Apply for a place**: `steps` and `phone` show the old step list and **Back to home**. `before-you-submit` was removed; take one of **Check your answers** in its place.
 - **After you apply**: `processing`, `granted`. **Home**: `home-page`, `home-phone`. **Your child's details**: `page`. They show the old way to switch child.
-- **Messages** and **Messaging**: the conversation, and the new message form. **Create an account**: `form` (the old password rules).
+- **Messages** and **Messaging**: the conversation, and the new message form (with **Who can see this conversation?**, GA-7253). **Create an account**: `form` (the old password rules).
 - **Waiting lists**: all of them, and a new one of **Children**.
 - **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
 - **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.
+- **Refusal reasons**: `list`, a new one. **Refusing a choice**: `reasons` was removed, as it showed the old dialog. Take both once dev has admit-web #2514, then add them to the pages.
+
+## Refusal reasons (25 December 2026, GA-7013)
+
+Councils write their own reasons for refusal. New page: Refusal reasons. Changed: Refusing a choice, rules at a glance. Seen in the app against a local build of the API, not on dev. Checked in the code only: the limits, and what a colleague sees when the list changes under them.
 
 ## Open questions (for Josh)
 
@@ -209,7 +214,7 @@ Retaken on 25 December against the demo council, on admit-web `31bbd6545`. These
 Still to take:
 
 - **Your child's details**: `page`. The step that chooses a child worked for the other pages, but not for this one.
-- **Waiting lists**: a new one of **Children**.
+- **Waiting lists**: a new one of **Children**, and `location` again: its rows now have one button and a menu (admit-web #2535).
 - **Apply for a place**: **Check your answers**. **Create an account**: `form`. **Application forms**: **Documents** and **Help with each question**. **The application quick view**: **Documents**.
 - **Messages** and **Messaging**: after #25 has merged.
 - The demo council has nothing to show for these yet: **Upload history** and a checked upload file, **Transfer arranged** and a parent's view of a move, **Past runs**, frozen applications as a parent sees them, and the **Extra Question Answers** report.
@@ -239,5 +244,6 @@ Not seen on 16 December 2026 (read in the code only):
 
 - Everything in the **Mid-December refresh** table above.
 - **Signing out after 30 minutes or 2 hours** (GA-358: sign in, create an account, partner provider guide, rules at a glance). Those pages are ahead of Admit: admit-web #2341 and admit-backend #2551 hadn't merged on 16 December.
+- **Shared conversations** (messages, messaging, GA-7253): opening files in one, and that someone given access later sees it from the start. Both are checked in code and tests only, not yet on dev.
 
 Left out on purpose: Welsh. Dev offers it to every council, but no live council does.
