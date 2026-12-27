@@ -6,7 +6,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { API_URL, DEMO, DEV } from '../config.mjs';
+import { API_URL, DEMO, DEV, SENTRY_DSN } from '../config.mjs';
 import { checkApiReadsDev } from './api.mjs';
 import { ssm } from './secrets.mjs';
 
@@ -27,7 +27,7 @@ function webDir() {
   return dir;
 }
 
-/** The app's settings for dev, as a local run: every value is dev's, none is secret */
+/** The app's settings for dev, as a local run: every value but Sentry's is dev's, none is secret */
 async function webEnv() {
   const parentClientId = await ssm(DEV.ssm.parentClientId);
   return {
@@ -47,7 +47,7 @@ async function webEnv() {
     VITE_DASHBOARD: 'admin',
     VITE_REDIRECT_SIGN_IN_URL: `${PARENT_URL}/auth/sign-in`,
     VITE_APPLICATIONS_PATH: 'applications',
-    VITE_SENTRY_DSN: '',
+    VITE_SENTRY_DSN: SENTRY_DSN,
   };
 }
 
