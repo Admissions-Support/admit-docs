@@ -78,7 +78,7 @@ Written to parents ("you"), in the plainest English on the site, for staff to sh
 | Query Builder | Building, running, saving and exporting a query | Done |
 | Waiting lists | Ordered waiting lists: ranking, offering a place (`/waiting-lists`, each location's **Waiting List** tab) | Done |
 | Platform users | Inviting staff, roles (`/platform-users/*`). User groups are gone | Done |
-| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails (`/settings/*`) | Done |
+| Settings | One page per settings area: organisation details and branding, catchment areas, week models, school years, session types, ratios, location grouping, cohorts, application forms, application tags, emails, refusal reasons (`/settings/*`) | Done |
 
 ### Partner providers
 
@@ -163,6 +163,11 @@ Ratios said they can't be deleted. The code deletes one that no location uses, s
 - **Waiting lists**: all of them, and a new one of **Children**.
 - **The application quick view**: `leo`. `waiting-on-parent` was removed: a placed application now waits on staff. Add one of **Documents**. **Applications lists**: `elc`, `primary`.
 - **Application forms**: new ones of **Documents** and **Help with each question**. **Emails**: `list`.
+- **Refusal reasons**: `list`, a new one. **Refusing a choice**: `reasons` was removed, as it showed the old dialog. Take both once dev has admit-web #2514, then add them to the pages.
+
+## Refusal reasons (25 December 2026, GA-7013)
+
+Councils write their own reasons for refusal. New page: Refusal reasons. Changed: Refusing a choice, rules at a glance. Seen in the app against a local build of the API, not on dev. Checked in the code only: the limits, and what a colleague sees when the list changes under them.
 
 ## Open questions (for Josh)
 
