@@ -27,7 +27,7 @@ function webDir() {
   return dir;
 }
 
-/** The app's settings for dev, as a local run: every value is dev's, none is secret */
+/** The app's settings for dev, as a local run: every value but Sentry's is dev's, none is secret */
 async function webEnv() {
   const parentClientId = await ssm(DEV.ssm.parentClientId);
   return {
@@ -47,7 +47,9 @@ async function webEnv() {
     VITE_DASHBOARD: 'admin',
     VITE_REDIRECT_SIGN_IN_URL: `${PARENT_URL}/auth/sign-in`,
     VITE_APPLICATIONS_PATH: 'applications',
-    VITE_SENTRY_DSN: '',
+    // Reports nothing, unless a journey reads the reports itself and sets an address that doesn't
+    // exist. Never a real one: a local run must not reach our Sentry project
+    VITE_SENTRY_DSN: process.env.VITE_SENTRY_DSN ?? '',
   };
 }
 
