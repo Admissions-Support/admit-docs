@@ -36,6 +36,7 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | When reminders are on, they go 3 days after the parent's last change and 7 days before the deadline, once each. | Admit's rule |
 | A child's date of birth can't be changed once they have been matched to a place. | Admit's rule |
 | A primary or secondary application can't be sent without a year stage. | Admit's rule |
+| A school place can't be given while the application has no year stage. | Admit's rule |
 | The year stage can't be changed while one of the application's choices holds a place. | Admit's rule |
 | The questions on the application form. | Your council decides |
 
