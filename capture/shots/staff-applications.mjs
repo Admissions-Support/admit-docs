@@ -199,7 +199,20 @@ export const SHOTS = [
     },
   },
 
-  // Statuses
+  {
+    page: 'staff/the-application-quick-view',
+    name: 'documents',
+    as: 'admin',
+    path: '/applications',
+    steps: async (page) => {
+      await nextSchoolYear(page, 'Leo Kowalska');
+      await openQuickView(page, 'Leo Kowalska', 'Olivia Kowalska');
+      await page.getByRole('button', { name: /^Documents/ }).click();
+      await page.getByRole('dialog', { name: 'Documents' }).getByText('Proof of address').waitFor();
+      await page.waitForTimeout(800);
+    },
+    crop: 'internal:role=dialog[name="Documents"s]',
+  },
   {
     page: 'staff/the-application-quick-view',
     name: 'transfer',
@@ -212,6 +225,8 @@ export const SHOTS = [
       await page.waitForTimeout(800);
     },
   },
+
+  // Statuses
   {
     page: 'staff/statuses',
     name: 'choice-menu',
@@ -364,6 +379,9 @@ export const SHOTS = [
       await openNewApplicationMenu(page, 'Single application');
       await page.getByRole('button', { name: 'Existing child' }).click();
       await page.getByLabel('Birth certificate or passport number').waitFor();
+      // The pointer is where the button was, over Continue
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(400);
     },
     crop: '[role="dialog"]',
   },

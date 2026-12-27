@@ -12,8 +12,9 @@ async function chooseChild(page, name) {
     (n) => (document.querySelector('main')?.innerText ?? '').slice(0, 400).match(new RegExp(`${n}’s|for ${n}\\.`)),
     name,
   );
-  // Grey placeholders stand in for the page until it has loaded; its sidebar comes with it
-  await page.getByRole('region', { name: 'Related' }).waitFor();
+  // Grey placeholders stand in for the page until it has loaded; its sidebar comes with it. The
+  // child's details have Help there, the other pages Related
+  await page.getByRole('region', { name: 'Related' }).or(page.getByRole('region', { name: 'Help' })).first().waitFor();
   await page.waitForLoadState('networkidle');
 }
 
@@ -37,6 +38,9 @@ async function emptyBasket(page) {
 async function openLaylasDraft(page) {
   await page.getByRole('button', { name: /^Continue application for Layla/ }).click();
   await page.getByRole('textbox', { name: 'First name*' }).waitFor();
+  // The pointer is where the button was: over a box here, which shades it
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(400);
 }
 
 /**
@@ -213,6 +217,18 @@ export const SHOTS = [
     viewport: 'phone',
     steps: openLaylasDraft,
   },
+  {
+    page: 'parents/apply-for-a-place',
+    name: 'check-your-answers',
+    as: 'parent:alsayed',
+    path: '/applications',
+    steps: async (page) => {
+      await openLaylasDraft(page);
+      await page.getByRole('link', { name: /Check your answers/ }).first().click();
+      await page.getByRole('button', { name: 'Submit application' }).waitFor();
+      await page.waitForTimeout(800);
+    },
+  },
 
   // After you apply
   {
@@ -341,6 +357,7 @@ export const SHOTS = [
       await page.getByRole('heading', { level: 1, name: 'Book extra hours' }).waitFor();
       await chooseFirstSessions(page);
       await page.getByRole('button', { name: 'Book 2', exact: true }).waitFor();
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(600);
     },
   },
@@ -361,9 +378,10 @@ export const SHOTS = [
       await emptyBasket(page);
       // One at a time: each is held before the next is ticked
       const sessions = page.getByRole('checkbox', { name: /\d\d:\d\d - \d\d:\d\d/ }).filter({ visible: true });
-      await sessions.nth(0).check();
+      // (a click, not check(): the box fills in only once the session is held)
+      await sessions.nth(0).click();
       await page.getByText('left to book 1 session held for you').first().waitFor();
-      await sessions.nth(1).check();
+      await sessions.nth(1).click();
       await page.getByText('left to book 2 sessions held for you').first().waitFor();
       await page.getByRole('button', { name: 'Book 2 sessions', disabled: false }).first().waitFor();
       await page.mouse.move(0, 0);
@@ -447,5 +465,14 @@ export const SHOTS = [
     name: 'new',
     as: 'parent:kelly',
     path: '/messaging/new',
+    steps: async (page) => {
+      // Who can see the conversation is asked once it is about a child
+      await page.getByRole('combobox', { name: /^Which child is it about/ }).click();
+      await page.getByRole('option', { name: /Finn/ }).click();
+      await page.getByText('Who can see this conversation?').waitFor();
+      await page.mouse.move(0, 0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(600);
+    },
   },
 ];

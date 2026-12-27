@@ -33,6 +33,9 @@ live council offers it yet. When one does, take `englishOnly` out of `capture/ru
 Two capture runs can go at once (for two sections): give each its own port,
 `ADMIT_WEB_PORT=8092 npm run capture -- staff/`.
 
+To take the shots in parts without building Admit each time, build it on the first run and add
+`ADMIT_WEB_BUILD=reuse` to the later ones. Leave it off after updating the admit-web checkout.
+
 `ADMIT_API_URL=http://localhost:<port>` points the app and the scripts at an admit-backend running on
 this machine with dev's settings (same database, same accounts), for checking a backend change dev
 doesn't run yet. admit-web's `verify-admit` skill uses it. Publish only screenshots taken against

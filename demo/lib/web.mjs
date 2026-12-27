@@ -97,8 +97,11 @@ export async function startWeb({ mode = process.env.ADMIT_WEB_MODE ?? 'productio
   } else {
     // One build folder per port, so two capture runs at once don't overwrite each other's build
     const outDir = `${dir}/dist-docs-capture-${PORT}`;
-    const build = run(dir, ['vite', 'build', '--outDir', outDir, '--emptyOutDir'], { ...env, NODE_ENV: 'production' });
-    await waitFor(build.child, /built in/i, 'Building the web app', build.output, 600_000);
+    // Taking the shots a section at a time needs one build, not one for each section
+    if (!(process.env.ADMIT_WEB_BUILD === 'reuse' && existsSync(`${outDir}/index.html`))) {
+      const build = run(dir, ['vite', 'build', '--outDir', outDir, '--emptyOutDir'], { ...env, NODE_ENV: 'production' });
+      await waitFor(build.child, /built in/i, 'Building the web app', build.output, 600_000);
+    }
     server = run(dir, ['vite', 'preview', '--outDir', outDir, ...serve], env);
   }
   await waitFor(server.child, /Local:|ready in/i, 'Starting the web app', server.output, 120_000);

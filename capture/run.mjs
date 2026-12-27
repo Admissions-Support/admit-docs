@@ -108,6 +108,9 @@ async function take(browser, shot) {
     await loaded(page);
     await page.evaluate(() => document.fonts.ready);
     if (!shot.video) {
+      // The first picture of a long page can be drawn in the fallback font, though Admit's own has
+      // loaded. The next one is right, so throw one away.
+      await page.screenshot();
       const file = outputPath(shot, 'png');
       mkdirSync(dirname(file), { recursive: true });
       const target = shot.crop ? page.locator(shot.crop).first() : page;

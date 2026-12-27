@@ -22,7 +22,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 | Column | What it shows |
 | --- | --- |
-| **Child** | The child's name, with a mark for anything that needs attention, such as **Message** for an open message |
+| **Child** | The child's name, with an icon for anything that needs attention, such as an open message |
 | **Date of birth** | With the child's age |
 | **Parent** | The parent account the child belongs to, with its email |
 | **Application** | The school year, stage (**ELC**, **Primary** or **Secondary**) and status of the child's application |
@@ -38,16 +38,16 @@ import { Steps } from '@astrojs/starlight/components';
 
 ### Needs attention
 
-The **Needs attention** filter, and the marks beside a child's name, show:
+The **Needs attention** filter finds the children who are waiting on staff. Each of them has an orange icon beside their name. Hover over it to see the reason:
 
-| Filter | Mark | When |
-| --- | --- | --- |
-| **Not assigned to a parent** | **No parent** | No parent account has the child, and nobody has been invited |
-| **Proof of baptism to validate** | **Baptism proof** | A parent uploaded proof of baptism that nobody has checked |
-| **Additional criteria to verify** | **Criteria** | A submitted, placed or not placed application has criteria answers to verify |
-| **Open message** | **Message** | A conversation about the child isn't closed |
-| **Potential duplicate** | **Duplicate** | The nightly check thinks the child may be in Admit twice (below) |
-| **Address couldn’t be looked up** | **Address lookup** | Admit couldn't find the address to check its catchment. Shows where the council looks addresses up |
+| Reason | When |
+| --- | --- |
+| **Not assigned to a parent** | No parent account has the child, and nobody has been invited |
+| **Proof of baptism to validate** | A parent uploaded proof of baptism that nobody has checked |
+| **Additional criteria to verify** | A submitted, placed or not placed application has criteria answers to verify |
+| **Open message** | A conversation about the child isn't closed |
+| **Potential duplicate** | The nightly check thinks the child may be in Admit twice (below) |
+| **Address couldn’t be looked up** | Admit couldn't find the address to check its catchment. Shows where the council looks addresses up |
 
 ## A child's page
 
