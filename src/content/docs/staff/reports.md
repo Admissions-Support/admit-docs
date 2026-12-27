@@ -90,6 +90,8 @@ Other roles see the same figures but can't change them, and **Run report** is th
 With **Future**, **Run matching** runs matching for the school year and saves the result, as **Run matching** on the applications list does. It is not a preview. To see the figures without matching, select **Run without matching**.
 :::
 
+Only an Admin can try out or publish fewer places than are already used. Publishing warns first. See [Go over capacity](/staff/matching-and-placing/#go-over-capacity).
+
 ### Demand Summary
 
 First-choice demand for each nursery on a chosen date.
