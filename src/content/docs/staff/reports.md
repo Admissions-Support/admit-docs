@@ -87,7 +87,7 @@ If your role can run matching, such as **Admin**, you can try out changes to a n
 Other roles see the same figures but can't change them, and **Run report** is their only button to run it.
 
 :::caution[Run matching runs matching for real]
-With **Future**, **Run matching** runs matching for the school year and saves the result, as **Run matching** on the applications list does. It is not a preview. To see the figures without matching, select **Run without matching**.
+With **Future**, **Run matching** runs matching for the school year and saves the result, as **Run matching** on the applications list does. It is not a preview. To see the figures without matching, select **Run without matching**. You can't select **Run matching** while you have **Unpublished changes**: publish or reset them first.
 :::
 
 Only an Admin can try out or publish fewer places than are already used. Publishing warns first. See [Go over capacity](/staff/matching-and-placing/#go-over-capacity).

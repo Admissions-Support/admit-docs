@@ -22,6 +22,8 @@ Admit keeps applications in three lists, one for each stage of education. A list
 
 Use **School year** at the top of the page. ELC lists use the nursery school years, and the primary and secondary lists use the schools years. Admit remembers your choice for each list in this browser, and the [Overview](/staff/overview/) counts the same year.
 
+Changing the year clears the search and the filters, but keeps the nurseries or schools you are filtering by.
+
 ## The columns
 
 | Column | What it shows |
