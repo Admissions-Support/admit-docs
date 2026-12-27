@@ -209,7 +209,7 @@ Retaken on 25 December against the demo council, on admit-web `31bbd6545`. These
 Still to take:
 
 - **Your child's details**: `page`. The step that chooses a child worked for the other pages, but not for this one.
-- **Waiting lists**: a new one of **Children**.
+- **Waiting lists**: a new one of **Children**, and `location` again: its rows now have one button and a menu (admit-web #2535).
 - **Apply for a place**: **Check your answers**. **Create an account**: `form`. **Application forms**: **Documents** and **Help with each question**. **The application quick view**: **Documents**.
 - **Messages** and **Messaging**: after #25 has merged.
 - The demo council has nothing to show for these yet: **Upload history** and a checked upload file, **Transfer arranged** and a parent's view of a move, **Past runs**, frozen applications as a parent sees them, and the **Extra Question Answers** report.
