@@ -103,9 +103,9 @@ Words in these rules are explained in the [Glossary](/reference/glossary/).
 | Rule | Who decides |
 | --- | --- |
 | A parent or carer can withdraw an application until the school year's application deadline. After it, they ask the council. | Admit's rule |
-| Council staff can withdraw an application at any time. | Admit's rule |
+| Council staff can still withdraw an application after the deadline. | Admit's rule |
 | Withdrawing frees the application's places. A withdrawn application can be sent again later. | Admit's rule |
-| An application closed because the child moved age group (reallocated) can't be withdrawn. | Admit's rule |
+| An application closed because the child moved age group (reallocated), or with a reallocated choice, can't be withdrawn. | Admit's rule |
 
 ## Booking extra hours
 

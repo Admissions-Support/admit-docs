@@ -72,7 +72,7 @@ A prescribed placement is a place the council offers that the parent didn't choo
 - **Taking a place away**: the application goes back to **Submitted** when a **Placed** or **Granted** choice moves to **Matched** or to a status that doesn't take up a space.
 - **Trying a choice again**: a **Not placed** application goes back to **Submitted** when staff set one of its choices to **Scored**.
 - **Transferring** a child to another nursery: the new nursery is **Reserved** from the day the child moves. When staff complete the transfer, it becomes **Granted** and the old one **Transferred**.
-- **Withdrawing**: every choice becomes **Not matched** and the application **Withdrawn**. A **Transferred** choice stays as it is, and a transfer that hasn't happened yet is dropped. A **Reallocated** application can't be withdrawn.
+- **Withdrawing**: every choice becomes **Not matched** and the application **Withdrawn**. A **Transferred** choice stays as it is, and a transfer that hasn't happened yet is dropped. An application that is **Reallocated**, or has a **Reallocated** choice, can't be withdrawn.
 - **Progressing** a child to the next school year: the new application starts as **Submitted**, with its first choice **Placed**. See [Acting on several applications](/staff/acting-on-several-applications/).
 
 ## Who is emailed
