@@ -115,7 +115,10 @@ export async function startWeb({ mode = process.env.ADMIT_WEB_MODE ?? 'productio
 
 /** A browser that reaches the local app at the demo council's names */
 export function launchBrowser() {
-  return chromium.launch({ args: ['--host-resolver-rules=MAP *.admit.test 127.0.0.1'] });
+  const args = ['--host-resolver-rules=MAP *.admit.test 127.0.0.1'];
+  // On a Mac its graphics process can hang as it starts, and then no page is drawn
+  if (process.platform === 'darwin') args.push('--in-process-gpu');
+  return chromium.launch({ args });
 }
 
 export async function newContext(browser, options = {}) {
