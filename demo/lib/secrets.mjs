@@ -15,7 +15,8 @@ function opEnvironment() {
     }).trim();
   }
   if (!token) throw new Error('Set OP_SERVICE_ACCOUNT_TOKEN to the "Admit E2E (dev)" service account token');
-  opEnv = { ...process.env, OP_SERVICE_ACCOUNT_TOKEN: token };
+  // `op` can freeze reading the 1Password app's settings, and a service account needs none of them
+  opEnv = { ...process.env, OP_SERVICE_ACCOUNT_TOKEN: token, OP_LOAD_DESKTOP_APP_SETTINGS: 'false' };
   return opEnv;
 }
 
